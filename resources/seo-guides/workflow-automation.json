@@ -3,6 +3,14 @@
   "scenario": "An enquiry should be recorded, assigned and acknowledged without a team member copying information between tools.",
   "sections": [
     {
+      "title": "WhatsApp Business API integration and automation",
+      "paragraphs": [
+        "Businesses exploring WhatsApp automation services in India should distinguish the WhatsApp Business app from the WhatsApp Business Platform. WhatsApp Business API integration can connect opted-in customer conversations with CRM workflows, enquiry routing and approved message templates, subject to platform requirements.",
+        "WhatsApp chatbot development and WhatsApp CRM integration can help route support requests, collect enquiries and hand conversations to staff. Define consent, opt-out handling, human escalation and customer data retention before implementing automated messaging.",
+        "WhatsApp automation cost depends on integration scope, provider fees, applicable messaging charges and ongoing maintenance. Confirm current platform pricing and eligibility before choosing a solution."
+      ]
+    },
+    {
       "title": "When this solution is worth considering",
       "paragraphs": [
         "Teams performing repetitive manual work across applications often need to make a decision when copying data and waiting for approvals consumes time and creates mistakes. An enquiry should be recorded, assigned and acknowledged without a team member copying information between tools. The important question is not whether a tool is popular or whether another company uses it. It is whether a specific improvement can remove an obstacle that matters to the people actually doing the work. A practical starting point is to identify the current journey, where it fails, and the outcome that would justify a change.",
@@ -118,5 +126,5 @@
       "check": "confirm failures are visible without exposing secrets"
     }
   ],
-  "wordCount": 2070
+  "wordCount": 2174
 }
