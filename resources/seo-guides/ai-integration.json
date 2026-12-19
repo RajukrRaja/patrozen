@@ -3,6 +3,14 @@
   "scenario": "A support team wants draft responses grounded in approved documentation, with human review before sending.",
   "sections": [
     {
+      "title": "AI integration services and business automation",
+      "paragraphs": [
+        "When comparing an AI integration company in India, identify which business tasks could benefit from AI-assisted processing. AI automation services can support document processing, customer support, internal knowledge retrieval and repetitive workflows where suitable safeguards and human review are available.",
+        "For AI chatbot development, generative AI integration or AI API integration, define the intended users, approved data sources, accuracy requirements and escalation process. Custom AI solutions should be evaluated against representative tasks before production deployment.",
+        "AI integration cost depends on the scope, model usage, existing software integrations, data preparation, security requirements and ongoing monitoring. Ask for a clear implementation plan and recurring operating cost estimate."
+      ]
+    },
+    {
       "title": "When this solution is worth considering",
       "paragraphs": [
         "Product and operations teams considering AI-assisted tasks often need to make a decision when generic AI outputs do not match business requirements or create unnecessary risk. A support team wants draft responses grounded in approved documentation, with human review before sending. The important question is not whether a tool is popular or whether another company uses it. It is whether a specific improvement can remove an obstacle that matters to the people actually doing the work. A practical starting point is to identify the current journey, where it fails, and the outcome that would justify a change.",
@@ -118,5 +126,5 @@
       "check": "confirm reviewer acceptance and rollback path"
     }
   ],
-  "wordCount": 2096
+  "wordCount": 2207
 }
