@@ -3,6 +3,14 @@
   "scenario": "A business wants distinct pages around the services it genuinely offers rather than one overloaded homepage.",
   "sections": [
     {
+      "title": "SEO services and digital marketing for businesses",
+      "paragraphs": [
+        "When comparing an SEO company or digital marketing agency in India, look for a clear plan connecting organic search visibility to qualified enquiries. Patrozen's SEO services focus on search intent, technical SEO, on-page SEO and measurable improvements rather than guaranteed rankings.",
+        "Local SEO services can help businesses reach customers in their actual service areas. Start with accurate business information, relevant service pages and consistent contact details. For ecommerce SEO, prioritize product and category discoverability, canonical URLs, internal linking and useful product information.",
+        "Ask for an SEO audit covering crawlability, indexing, mobile performance and content gaps. Compare SEO packages by deliverables, reporting frequency and implementation responsibilities rather than promises of immediate first-page rankings."
+      ]
+    },
+    {
       "title": "When this solution is worth considering",
       "paragraphs": [
         "Business owners seeking organic search visibility often need to make a decision when important website pages are hard to discover or do not answer customer searches. A business wants distinct pages around the services it genuinely offers rather than one overloaded homepage. The important question is not whether a tool is popular or whether another company uses it. It is whether a specific improvement can remove an obstacle that matters to the people actually doing the work. A practical starting point is to identify the current journey, where it fails, and the outcome that would justify a change.",
@@ -118,5 +126,5 @@
       "check": "compare seasonality and baseline rather than guaranteeing rankings"
     }
   ],
-  "wordCount": 2094
+  "wordCount": 2213
 }
