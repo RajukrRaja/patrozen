@@ -97,6 +97,12 @@
         "How will the result be checked? Use the acceptance criteria established for the actual workstreams and test representative normal and exceptional scenarios. Success measures such as completed workflows, authorization tests and maintainable release cycles help assess the impact after release. The tests establish agreed behavior; they do not guarantee a future business result.",
         "What should we include in our enquiry? A short description of your business, the issue you want to address, the current tools and the desired outcome is enough for the first conversation. If you already have relevant examples or reports, mention that they are available. Do not include confidential customer records or credentials in the initial form."
       ]
+    },
+    {
+      "title": "Laravel development cost",
+      "paragraphs": [
+        "Laravel development cost depends on business workflows, integrations, database complexity, security testing and maintenance. Request a scope-based estimate with clear milestones."
+      ]
     }
   ],
   "flow": [
@@ -125,5 +131,5 @@
       "check": "run tests against a separate database"
     }
   ],
-  "wordCount": 2178
+  "wordCount": 2202
 }
