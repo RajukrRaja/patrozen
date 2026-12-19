@@ -97,6 +97,14 @@
         "How will the result be checked? Use the acceptance criteria established for the actual workstreams and test representative normal and exceptional scenarios. Success measures such as qualified enquiries, mobile task completion and page loading performance help assess the impact after release. The tests establish agreed behavior; they do not guarantee a future business result.",
         "What should we include in our enquiry? A short description of your business, the issue you want to address, the current tools and the desired outcome is enough for the first conversation. If you already have relevant examples or reports, mention that they are available. Do not include confidential customer records or credentials in the initial form."
       ]
+    },
+    {
+      "title": "Website development cost in India: what affects your quote?",
+      "paragraphs": [
+        "If you are researching web design cost in India or asking how much does a website cost in India, begin by comparing the same project scope. A small informational website, a custom business portal and an ecommerce store have different design, content, integration and testing requirements.",
+        "Website cost in India also depends on domain registration, hosting, content preparation, maintenance and third-party subscriptions. Request an itemized quotation that distinguishes one-time development charges from recurring expenses.",
+        "Website banwane ka kharcha kitna hai? Website ka budget pages, design, features aur maintenance par depend karta hai. Apni requirements share karke written quotation lein; domain aur hosting ka recurring kharcha bhi confirm karein."
+      ]
     }
   ],
   "flow": [
@@ -125,5 +133,5 @@
       "check": "compare live URLs with the approved inventory"
     }
   ],
-  "wordCount": 2226
+  "wordCount": 2343
 }
