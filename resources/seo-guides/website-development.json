@@ -3,6 +3,13 @@
   "scenario": "A business with scattered service descriptions wants a site where each offering is easy to discover, compare and contact.",
   "sections": [
     {
+      "title": "Website development and design services for businesses",
+      "paragraphs": [
+        "Choosing a website development company starts with identifying the purpose of your website: generating enquiries, selling products or helping customers access services. Patrozen can discuss responsive website design, custom web development and ecommerce website development according to your business requirements.",
+        "When comparing a website design company, ask about mobile usability, accessible navigation, content management, hosting ownership, technical SEO and post-launch maintenance. For an ecommerce project, also define product management, checkout, payment integration and order workflows before requesting a quotation."
+      ]
+    },
+    {
       "title": "When this solution is worth considering",
       "paragraphs": [
         "Business owners, service companies and teams replacing an outdated site often need to make a decision when visitors cannot find the right information or complete an enquiry. A business with scattered service descriptions wants a site where each offering is easy to discover, compare and contact. The important question is not whether a tool is popular or whether another company uses it. It is whether a specific improvement can remove an obstacle that matters to the people actually doing the work. A practical starting point is to identify the current journey, where it fails, and the outcome that would justify a change.",
@@ -118,5 +125,5 @@
       "check": "compare live URLs with the approved inventory"
     }
   ],
-  "wordCount": 2140
+  "wordCount": 2226
 }
