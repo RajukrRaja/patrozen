@@ -103,6 +103,13 @@
       "paragraphs": [
         "CRM software pricing in India depends on whether you choose a subscription product or a custom implementation. Compare per-user fees, setup, migration, integrations and ongoing support over the expected lifetime."
       ]
+    },
+    {
+      "title": "Industry-specific CRM and lead management systems",
+      "paragraphs": [
+        "A hospital CRM can support non-clinical enquiries and appointment follow-ups, with appropriate access controls and patient privacy safeguards. CRM for real estate teams can organize property enquiries, site visits and sales follow-ups; real estate CRM software should match the team's actual lead assignment workflow.",
+        "A lead management system or CRM for small business should prioritize enquiry capture, ownership, follow-up reminders and reporting. An AI CRM may assist with classification and summaries, with human review and appropriate data safeguards."
+      ]
     }
   ],
   "flow": [
@@ -131,5 +138,5 @@
       "check": "reconcile counts with CRM records"
     }
   ],
-  "wordCount": 2194
+  "wordCount": 2278
 }
