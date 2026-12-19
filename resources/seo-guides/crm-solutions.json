@@ -3,6 +3,13 @@
   "scenario": "A small sales team receives enquiries from multiple channels and needs to assign and follow up with leads consistently.",
   "sections": [
     {
+      "title": "Custom CRM development and business automation",
+      "paragraphs": [
+        "When evaluating a CRM development company in India, identify how your team captures enquiries, assigns leads, follows up and reports sales activity. Custom CRM software development can address business-specific workflows, role-based access, lead management and integrations.",
+        "CRM software for small businesses, real estate CRM and education CRM have different requirements. Discuss property enquiries, admissions pipelines or customer follow-ups as appropriate to your industry. CRM development cost depends on workflows, user permissions, data migration, reporting and integrations."
+      ]
+    },
+    {
       "title": "When this solution is worth considering",
       "paragraphs": [
         "Sales teams and businesses handling incoming enquiries often need to make a decision when leads are missed, duplicated or not followed up consistently. A small sales team receives enquiries from multiple channels and needs to assign and follow up with leads consistently. The important question is not whether a tool is popular or whether another company uses it. It is whether a specific improvement can remove an obstacle that matters to the people actually doing the work. A practical starting point is to identify the current journey, where it fails, and the outcome that would justify a change.",
@@ -118,5 +125,5 @@
       "check": "reconcile counts with CRM records"
     }
   ],
-  "wordCount": 2077
+  "wordCount": 2159
 }
