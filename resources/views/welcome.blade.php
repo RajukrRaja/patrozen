@@ -62,7 +62,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-13">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-1">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=2"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -72,7 +72,36 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <section class="pz-hero pz-motion-scene" id="top"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>
  <div class="shell pz-hero-grid">
   <div><p class="pz-kicker">Software · Commerce · Growth</p><h1>Digital products.<br><em>Remarkable growth.</em></h1><p class="pz-sub">Website · App · Software · Digital Marketing</p><p>Build digital products, simplify business operations and make it easier for your customers to find you.</p><div class="hero-actions"><a class="btn btn-primary" href="#project-quote">Get a project quote</a><a class="btn btn-outline" href="#solution-finder">Explore development services</a></div><div class="pz-tags"><span>Custom engineering</span><span>Business automation</span><span>Digital growth</span></div></div>
-  <div class="pz-hero-art pz-hero-editorial"><figure class="pz-photo"><img src="{{ asset('images/agency/hero.webp') }}" alt="Illustrative modern software development office" width="1200" height="800" fetchpriority="high"></figure><div class="pz-hero-image-links"><a href="{{ route('services.show','website-development') }}">Build digital products</a><a href="{{ route('services.show','workflow-automation') }}">Connect workflows</a><a href="{{ route('services.show','seo-services') }}">Grow online</a></div></div>
+  <div class="pz-hero-slider" data-pz-hero-slider role="region" aria-roledescription="carousel" aria-label="Featured Patrozen services">
+   @php
+    $featuredHeroServices = [
+     ['website-development','Website development','Build a better online experience','Responsive websites designed around your business goals.','core-website-development','Illustrative website development workspace','#63b3ff','#26d9d0'],
+     ['mobile-app-development','App development','Launch your next mobile app','Customer-facing apps and connected mobile workflows.','core-mobile-app-development','Illustrative mobile application development workspace','#ffab57','#ff7f91'],
+     ['shopify-development','Shopify & ecommerce','Turn browsing into buying','Online stores, product discovery and checkout experiences.','core-shopify-development','Illustrative ecommerce design workspace','#8ce88a','#f5d16b'],
+     ['ai-integration','AI & automation','Make everyday work simpler','Connect systems and automate repetitive tasks.','core-ai-integration','Illustrative AI and automation workspace','#cc9bff','#62bfff'],
+     ['seo-services','SEO & digital marketing','Get found by the right audience','Search visibility, content and measurable digital growth.','core-seo-services','Illustrative digital marketing workspace','#ff97c8','#ffd778'],
+    ];
+   @endphp
+   <div class="pz-hero-slide-stage" id="pz-hero-slides">
+    @foreach($featuredHeroServices as $heroService)
+    <article class="pz-hero-banner" data-pz-hero-slide id="pz-hero-slide-{{ $loop->iteration }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ count($featuredHeroServices) }}: {{ $heroService[1] }}" style="--pz-banner-accent:{{ $heroService[6] }};--pz-banner-secondary:{{ $heroService[7] }}" @unless($loop->first) hidden @endunless>
+     <img src="{{ asset('images/agency/'.$heroService[4].'.webp') }}" alt="{{ $heroService[5] }}" width="1200" height="800" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+     <div class="pz-hero-banner-copy"><p class="pz-hero-banner-label">{{ $heroService[1] }}</p><h2>{{ $heroService[2] }}</h2><p>{{ $heroService[3] }}</p><a href="{{ route('services.show',$heroService[0]) }}" class="pz-hero-banner-link">Explore {{ $heroService[1] }}</a></div>
+    </article>
+    @endforeach
+   </div>
+   <div class="pz-hero-slider-controls" data-pz-hero-controls hidden>
+    <div class="pz-hero-slider-navigation"><button type="button" data-pz-hero-prev aria-controls="pz-hero-slides" aria-label="Previous featured service">Previous</button><span data-pz-hero-count aria-hidden="true">1 / 5</span><button type="button" data-pz-hero-next aria-controls="pz-hero-slides" aria-label="Next featured service">Next</button></div>
+    <button type="button" data-pz-hero-play aria-label="Pause featured service slideshow">Pause</button>
+   </div>
+   <div class="pz-hero-service-selectors" data-pz-hero-selectors hidden aria-label="Choose a featured service">
+    @foreach($featuredHeroServices as $heroService)
+    <button type="button" data-pz-hero-select="{{ $loop->index }}" aria-controls="pz-hero-slide-{{ $loop->iteration }}" @if($loop->first) aria-current="true" @endif style="--pz-banner-accent:{{ $heroService[6] }}">{{ $heroService[1] }}</button>
+    @endforeach
+   </div>
+   <p class="pz-hero-slide-status" data-pz-hero-status aria-live="polite" aria-atomic="true"></p>
+   <noscript><p>Explore: @foreach($featuredHeroServices as $heroService)<a href="{{ route('services.show',$heroService[0]) }}">{{ $heroService[1] }}</a>@unless($loop->last) · @endunless @endforeach</p></noscript>
+  </div>
  </div>
  <div class="shell pz-motion-controls"><button type="button" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button></div>
  </section>
@@ -293,7 +322,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script defer src="{{ asset('vendor/gsap/ScrambleTextPlugin.min.js') }}?v=3.13.0"></script>
 <script defer src="{{ asset('vendor/gsap/Observer.min.js') }}?v=3.13.0"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261219-7"></script>
-<script defer src="{{ asset('js/agency-motion.js') }}?v=2"></script>
+<script defer src="{{ asset('js/agency-motion.js') }}?v=3"></script>
 <script defer src="{{ asset('js/agency-gsap.js') }}?v=1"></script>
+<script defer src="{{ asset('js/agency-hero.js') }}?v=1"></script>
 </body>
 </html>

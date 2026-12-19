@@ -767,3 +767,136 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 .pz-gallery-slide img{transition:filter .35s,transform .35s}
 .pz-gallery-slide:hover img{filter:saturate(1.12);transform:scale(.985)}
 @media(prefers-reduced-motion:reduce){.pz-tags span,.pz-gallery-slide img{transition:none}}
+
+/* Expanded spectrum: section-level color wash and individual readable accents. */
+.pz-home .pz-expanded-heading h2,.pz-home .pz-center h2,.pz-page .section>h2{color:#f7f8ff}
+.pz-home .pz-expanded-heading h2:after,.pz-home .pz-center h2:after,.pz-page .section>h2:after{content:'';display:block;width:45px;height:3px;margin:11px auto 0;border-radius:3px;background:var(--pz-section-accent,#62c5ff)}
+.pz-page .section>h2:after{margin-left:0}
+.pz-home .pz-topic-section,.pz-home .pz-workplace,.pz-home .pz-feature{background-image:radial-gradient(ellipse at 88% 8%,color-mix(in srgb,var(--pz-section-accent,#62c5ff) 11%,transparent),transparent 58%)}
+.pz-home .pz-service-index a:nth-child(n){border-top-color:var(--pz-item-accent,#62c5ff)}
+.pz-home .pz-service-index a strong,.pz-home .pz-service-index a .pz-service-card-action{color:var(--pz-item-accent,#62c5ff)}
+.pz-home .pz-service-index a:nth-child(96n+1){--pz-item-accent:#62c5ff}
+.pz-home .pz-service-index a:nth-child(96n+2){--pz-item-accent:#ff914d}
+.pz-home .pz-service-index a:nth-child(96n+3){--pz-item-accent:#ff9838}
+.pz-home .pz-service-index a:nth-child(96n+4){--pz-item-accent:#58a6ff}
+.pz-home .pz-service-index a:nth-child(96n+5){--pz-item-accent:#50e3c2}
+.pz-home .pz-service-index a:nth-child(96n+6){--pz-item-accent:#ffc857}
+.pz-home .pz-service-index a:nth-child(96n+7){--pz-item-accent:#c6a0ff}
+.pz-home .pz-service-index a:nth-child(96n+8){--pz-item-accent:#63d8ff}
+.pz-home .pz-service-index a:nth-child(96n+9){--pz-item-accent:#f7cc65}
+.pz-home .pz-service-index a:nth-child(96n+10){--pz-item-accent:#ff80b5}
+.pz-home .pz-service-index a:nth-child(96n+11){--pz-item-accent:#ff83a1}
+.pz-home .pz-service-index a:nth-child(96n+12){--pz-item-accent:#a5ed76}
+.pz-home .pz-service-index a:nth-child(96n+13){--pz-item-accent:#8be4f7}
+.pz-home .pz-service-index a:nth-child(96n+14){--pz-item-accent:#a99aff}
+.pz-home .pz-service-index a:nth-child(96n+15){--pz-item-accent:#b5ed65}
+.pz-home .pz-service-index a:nth-child(96n+16){--pz-item-accent:#2dd4bf}
+.pz-home .pz-service-index a:nth-child(96n+17){--pz-item-accent:#ed9bff}
+.pz-home .pz-service-index a:nth-child(96n+18){--pz-item-accent:#ff7a7a}
+.pz-home .pz-service-index a:nth-child(96n+19){--pz-item-accent:#ffa18a}
+.pz-home .pz-service-index a:nth-child(96n+20){--pz-item-accent:#8bb7ff}
+.pz-home .pz-service-index a:nth-child(96n+21){--pz-item-accent:#9aaeff}
+.pz-home .pz-service-index a:nth-child(96n+22){--pz-item-accent:#f4d35e}
+.pz-home .pz-service-index a:nth-child(96n+23){--pz-item-accent:#73e8cf}
+.pz-home .pz-service-index a:nth-child(96n+24){--pz-item-accent:#d59aff}
+.pz-home .pz-service-index a:nth-child(96n+25){--pz-item-accent:#eec37f}
+.pz-home .pz-service-index a:nth-child(96n+26){--pz-item-accent:#75e2bd}
+.pz-home .pz-service-index a:nth-child(96n+27){--pz-item-accent:#f5a5ce}
+.pz-home .pz-service-index a:nth-child(96n+28){--pz-item-accent:#ffaf72}
+.pz-home .pz-service-index a:nth-child(96n+29){--pz-item-accent:#68b9f2}
+.pz-home .pz-service-index a:nth-child(96n+30){--pz-item-accent:#7dd3fc}
+.pz-home .pz-service-index a:nth-child(96n+31){--pz-item-accent:#b6c9ff}
+.pz-home .pz-service-index a:nth-child(96n+32){--pz-item-accent:#f9a8d4}
+.pz-home .pz-service-index a:nth-child(96n+33){--pz-item-accent:#97eeae}
+.pz-home .pz-service-index a:nth-child(96n+34){--pz-item-accent:#bbf77d}
+.pz-home .pz-service-index a:nth-child(96n+35){--pz-item-accent:#f2cf92}
+.pz-home .pz-service-index a:nth-child(96n+36){--pz-item-accent:#a5b4fc}
+.pz-home .pz-service-index a:nth-child(96n+37){--pz-item-accent:#ffb06a}
+.pz-home .pz-service-index a:nth-child(96n+38){--pz-item-accent:#ffb4a2}
+.pz-home .pz-service-index a:nth-child(96n+39){--pz-item-accent:#c7a4f7}
+.pz-home .pz-service-index a:nth-child(96n+40){--pz-item-accent:#5eead4}
+.pz-home .pz-service-index a:nth-child(96n+41){--pz-item-accent:#75c8e8}
+.pz-home .pz-service-index a:nth-child(96n+42){--pz-item-accent:#e9b8ff}
+.pz-home .pz-service-index a:nth-child(96n+43){--pz-item-accent:#fb95ba}
+.pz-home .pz-service-index a:nth-child(96n+44){--pz-item-accent:#fca65e}
+.pz-home .pz-service-index a:nth-child(96n+45){--pz-item-accent:#d9ed80}
+.pz-home .pz-service-index a:nth-child(96n+46){--pz-item-accent:#9bd6ff}
+.pz-home .pz-service-index a:nth-child(96n+47){--pz-item-accent:#92d2b7}
+.pz-home .pz-service-index a:nth-child(96n+48){--pz-item-accent:#f9e07f}
+.pz-home .pz-service-index a:nth-child(96n+49){--pz-item-accent:#ffcf9e}
+.pz-home .pz-service-index a:nth-child(96n+50){--pz-item-accent:#ec8fff}
+.pz-home .pz-service-index a:nth-child(96n+51){--pz-item-accent:#8cdbfa}
+.pz-home .pz-service-index a:nth-child(96n+52){--pz-item-accent:#6ee7a8}
+.pz-home .pz-service-index a:nth-child(96n+53){--pz-item-accent:#d9bcff}
+.pz-home .pz-service-index a:nth-child(96n+54){--pz-item-accent:#c4b5fd}
+.pz-home .pz-service-index a:nth-child(96n+55){--pz-item-accent:#f88d7c}
+.pz-home .pz-service-index a:nth-child(96n+56){--pz-item-accent:#ff99a9}
+.pz-home .pz-service-index a:nth-child(96n+57){--pz-item-accent:#9ceecf}
+.pz-home .pz-service-index a:nth-child(96n+58){--pz-item-accent:#93c5fd}
+.pz-home .pz-service-index a:nth-child(96n+59){--pz-item-accent:#f4ccff}
+.pz-home .pz-service-index a:nth-child(96n+60){--pz-item-accent:#f2d1a0}
+.pz-home .pz-service-index a:nth-child(96n+61){--pz-item-accent:#f2dc99}
+.pz-home .pz-service-index a:nth-child(96n+62){--pz-item-accent:#b4f2e1}
+.pz-home .pz-service-index a:nth-child(96n+63){--pz-item-accent:#8cc9f9}
+.pz-home .pz-service-index a:nth-child(96n+64){--pz-item-accent:#ffb3e6}
+.pz-home .pz-service-index a:nth-child(96n+65){--pz-item-accent:#e8ad7a}
+.pz-home .pz-service-index a:nth-child(96n+66){--pz-item-accent:#cbd77b}
+.pz-home .pz-service-index a:nth-child(96n+67){--pz-item-accent:#c8dc83}
+.pz-home .pz-service-index a:nth-child(96n+68){--pz-item-accent:#81e4fa}
+.pz-home .pz-service-index a:nth-child(96n+69){--pz-item-accent:#e9a6d0}
+.pz-home .pz-service-index a:nth-child(96n+70){--pz-item-accent:#ffcc91}
+.pz-home .pz-service-index a:nth-child(96n+71){--pz-item-accent:#77e1f5}
+.pz-home .pz-service-index a:nth-child(96n+72){--pz-item-accent:#a1a9fc}
+.pz-home .pz-service-index a:nth-child(96n+73){--pz-item-accent:#a9e9a3}
+.pz-home .pz-service-index a:nth-child(96n+74){--pz-item-accent:#f4a1a1}
+.pz-home .pz-service-index a:nth-child(96n+75){--pz-item-accent:#cfafff}
+.pz-home .pz-service-index a:nth-child(96n+76){--pz-item-accent:#82d6aa}
+.pz-home .pz-service-index a:nth-child(96n+77){--pz-item-accent:#ffcd70}
+.pz-home .pz-service-index a:nth-child(96n+78){--pz-item-accent:#e0c2ff}
+.pz-home .pz-service-index a:nth-child(96n+79){--pz-item-accent:#a2c3e8}
+.pz-home .pz-service-index a:nth-child(96n+80){--pz-item-accent:#febf54}
+.pz-home .pz-service-index a:nth-child(96n+81){--pz-item-accent:#ed7fa9}
+.pz-home .pz-service-index a:nth-child(96n+82){--pz-item-accent:#71bfff}
+.pz-home .pz-service-index a:nth-child(96n+83){--pz-item-accent:#abd8d0}
+.pz-home .pz-service-index a:nth-child(96n+84){--pz-item-accent:#f0abfc}
+.pz-home .pz-service-index a:nth-child(96n+85){--pz-item-accent:#eec0fd}
+.pz-home .pz-service-index a:nth-child(96n+86){--pz-item-accent:#c2ef9f}
+.pz-home .pz-service-index a:nth-child(96n+87){--pz-item-accent:#ffa66e}
+.pz-home .pz-service-index a:nth-child(96n+88){--pz-item-accent:#ffa8ce}
+.pz-home .pz-service-index a:nth-child(96n+89){--pz-item-accent:#86e5bd}
+.pz-home .pz-service-index a:nth-child(96n+90){--pz-item-accent:#80e0dd}
+.pz-home .pz-service-index a:nth-child(96n+91){--pz-item-accent:#b1bafa}
+.pz-home .pz-service-index a:nth-child(96n+92){--pz-item-accent:#fbd38d}
+.pz-home .pz-service-index a:nth-child(96n+93){--pz-item-accent:#f9d39d}
+.pz-home .pz-service-index a:nth-child(96n+94){--pz-item-accent:#abbcff}
+.pz-home .pz-service-index a:nth-child(96n+95){--pz-item-accent:#93e0ee}
+.pz-home .pz-service-index a:nth-child(96n+96){--pz-item-accent:#f5a76c}
+/* Five featured service banners, full-width visual stage with no fixed image height. */
+.pz-home .pz-hero-grid{grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:clamp(24px,4vw,58px);align-items:center;padding-block:clamp(36px,5vw,72px)}
+.pz-hero-slider{min-width:0;position:relative}
+.pz-hero-slide-stage{position:relative;min-width:0;border-radius:20px;overflow:hidden;background:#101b2c;box-shadow:0 18px 70px #0006}
+.pz-hero-banner{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:clamp(330px,31vw,455px);overflow:hidden;border:1px solid color-mix(in srgb,var(--pz-banner-accent) 65%,#24324b);border-radius:20px;background:#101b2c}
+.pz-hero-banner[hidden],.pz-hero-slider-controls[hidden],.pz-hero-service-selectors[hidden]{display:none!important}
+.pz-hero-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-2}
+.pz-hero-banner:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080d18 1%,#080d18e8 23%,#080d1890 56%,#080d180a 100%);box-shadow:inset 0 -3px 0 var(--pz-banner-accent)}
+.pz-hero-banner-copy{padding:clamp(20px,3vw,34px);width:100%;min-width:0}
+.pz-home .pz-hero-banner .pz-hero-banner-label{display:inline-block;font-size:12px;line-height:1.3;letter-spacing:.06em;font-weight:800;text-transform:uppercase;color:var(--pz-banner-accent);margin:0 0 8px}
+.pz-hero-banner h2{font-size:clamp(24px,2.6vw,37px);line-height:1.12;letter-spacing:-.025em;color:#fff;margin:0 0 7px;max-width:19ch}
+.pz-home .pz-hero-banner-copy>p:not(.pz-hero-banner-label){font-size:14px;line-height:1.5;color:#e0e7f0;margin:0 0 16px}
+.pz-hero-banner-link{display:inline-flex;align-items:center;justify-content:center;padding:10px 16px;min-height:44px;border-radius:7px;background:linear-gradient(110deg,var(--pz-banner-accent),var(--pz-banner-secondary));color:#081321!important;font-weight:800;font-size:13px;text-decoration:none;transition:filter .2s}
+.pz-hero-banner-link:hover{filter:brightness(1.12)}
+.pz-hero-slider-controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 10px}
+.pz-hero-slider-navigation{display:flex;align-items:center;gap:8px}
+.pz-hero-slider-controls button,.pz-hero-service-selectors button{font:inherit;font-size:12px;font-weight:650;color:#e3edff;background:#192538;border:1px solid #43516a;border-radius:7px;min-height:40px;padding:8px 12px;cursor:pointer}
+.pz-hero-slider-controls button:disabled{opacity:.5;cursor:default}
+.pz-hero-slider-controls button:not(:disabled):hover,.pz-hero-service-selectors button:hover{border-color:#7bb8f7}
+.pz-hero-slider-navigation span{min-width:42px;text-align:center;font-size:12px;color:#bacde5;font-variant-numeric:tabular-nums}
+.pz-hero-service-selectors{display:flex;flex-wrap:wrap;gap:7px}
+.pz-hero-service-selectors button{flex:1 1 auto;min-width:0;padding:8px 9px;text-align:center}
+.pz-hero-service-selectors button[aria-current=true]{color:var(--pz-banner-accent);background:#132339;border-color:var(--pz-banner-accent);box-shadow:inset 0 -2px 0 var(--pz-banner-accent)}
+.pz-hero-slider button:focus-visible,.pz-hero-banner-link:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pz-hero-slide-status{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:900px){.pz-home .pz-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}.pz-hero-banner{min-height:360px}.pz-hero-banner h2{font-size:26px}}
+@media(max-width:720px){.pz-home .pz-hero-grid{grid-template-columns:1fr;gap:25px;padding-block:30px 38px}.pz-hero-banner{min-height:clamp(300px,65vw,420px)}.pz-hero-banner-copy{padding:20px}.pz-hero-service-selectors button{flex:1 1 29%;font-size:11px;min-height:44px}.pz-hero-slider-controls button{min-height:44px}.pz-hero-slide-stage,.pz-hero-banner{border-radius:14px}}
+@media(max-width:380px){.pz-hero-banner{min-height:320px}.pz-hero-banner-copy>p:not(.pz-hero-banner-label){font-size:13px}.pz-hero-service-selectors button{flex-basis:42%}}
+@media(prefers-reduced-motion:reduce){.pz-hero-banner-link{transition:none}}

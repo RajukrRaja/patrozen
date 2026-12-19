@@ -38,7 +38,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-13">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-1">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=2">
 </head>
 <body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
@@ -221,7 +221,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <script defer src="{{ asset('vendor/gsap/SplitText.min.js') }}?v=3.13.0"></script>
 <script defer src="{{ asset('vendor/gsap/Flip.min.js') }}?v=3.13.0"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261219-7"></script>
-<script defer src="{{ asset('js/agency-motion.js') }}?v=2"></script>
+<script defer src="{{ asset('js/agency-motion.js') }}?v=3"></script>
 <script defer src="{{ asset('js/agency-gsap.js') }}?v=1"></script>
 @isset($projectWorksheet)<script defer src="{{ asset('js/project-worksheet.js') }}?v=1"></script>@endisset
 </body>
