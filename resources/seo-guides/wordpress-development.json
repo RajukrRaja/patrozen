@@ -103,6 +103,13 @@
       "paragraphs": [
         "Compare theme customization, custom plugins, content migration, hosting, licenses and ongoing maintenance when requesting a WordPress website quote."
       ]
+    },
+    {
+      "title": "WordPress customization, migration and maintenance",
+      "paragraphs": [
+        "When comparing custom WordPress theme development, Elementor website development and WordPress plugin development, identify which features need custom code and which can use maintained components. WordPress website redesign services should preserve useful URLs and existing content.",
+        "WordPress migration services, WordPress speed optimization services, WordPress security maintenance and WooCommerce payment gateway integration require backups, staging tests and clear ownership of updates."
+      ]
     }
   ],
   "flow": [
@@ -131,5 +138,5 @@
       "check": "rehearse updates on staging"
     }
   ],
-  "wordCount": 2215
+  "wordCount": 2280
 }
