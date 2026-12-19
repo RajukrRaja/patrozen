@@ -3,6 +3,13 @@
   "scenario": "An operations team maintains the same customer and order records in several spreadsheets and needs a single source of truth.",
   "sections": [
     {
+      "title": "Custom software development services for businesses",
+      "paragraphs": [
+        "When comparing a custom software development company in India, start with the business process that needs improvement. Custom web application development, enterprise software development and business process automation can address requirements that standard products do not meet.",
+        "Software development cost depends on functionality, integrations, data migration, security and maintenance. Evaluate software development services by documented scope, testing, deployment and source code ownership rather than price alone."
+      ]
+    },
+    {
       "title": "When this solution is worth considering",
       "paragraphs": [
         "Organizations with specialized operational needs often need to make a decision when information is copied between tools and business rules are poorly documented. An operations team maintains the same customer and order records in several spreadsheets and needs a single source of truth. The important question is not whether a tool is popular or whether another company uses it. It is whether a specific improvement can remove an obstacle that matters to the people actually doing the work. A practical starting point is to identify the current journey, where it fails, and the outcome that would justify a change.",
@@ -118,5 +125,5 @@
       "check": "compare migrated totals and critical records"
     }
   ],
-  "wordCount": 2100
+  "wordCount": 2172
 }
