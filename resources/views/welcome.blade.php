@@ -62,7 +62,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-12">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-13">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=2"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -136,7 +136,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
  ['automation','crm-solutions','Your business, connected.','Lead capture, customer records and reporting in one connected workflow.',['Enquiry','CRM','Reporting']],
  ['development','custom-software-development','Software built for your exact process.','Purpose-built workflows, portals and integrations.',['Plan','Build','Launch']]
  ] as $demo)
- <article class="pz-showcase-panel" data-pz-category="{{ $demo[0] }}"><div class="pz-showcase-copy"><h3>{{ $demo[2] }}</h3><p>{{ $demo[3] }}</p><div class="pz-workflow" aria-label="Example workflow">@foreach($demo[4] as $step)<span>{{ $step }}</span>@endforeach</div><a class="btn btn-primary" href="{{ route('services.show',$demo[1]) }}">Explore this solution</a></div><figure class="pz-showcase-picture" data-pz-tilt><img src="{{ asset('images/agency/showcase-'.$demo[0].'.webp') }}" alt="Illustrative workspace for {{ $demo[0] }} projects" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Illustrative project concept</figcaption></figure></article>
+ <article class="pz-showcase-panel" data-pz-category="{{ $demo[0] }}"><div class="pz-showcase-copy"><h3>{{ $demo[2] }}</h3><p>{{ $demo[3] }}</p><div class="pz-workflow" aria-label="Example workflow">@foreach($demo[4] as $step)<span>{{ $step }}</span>@endforeach</div><svg class="pz-workflow-path" viewBox="0 0 240 30" aria-hidden="true"><path data-pz-path d="M 5 15 C 55 15 65 4 120 15 S 185 26 235 15" fill="none" stroke="#65b7ff" stroke-width="2"/><circle data-pz-path-dot cx="5" cy="15" r="4" fill="#ff914d"/></svg><a class="btn btn-primary" href="{{ route('services.show',$demo[1]) }}">Explore this solution</a></div><figure class="pz-showcase-picture" data-pz-tilt><img src="{{ asset('images/agency/showcase-'.$demo[0].'.webp') }}" alt="Illustrative workspace for {{ $demo[0] }} projects" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Illustrative project concept</figcaption></figure></article>
  @endforeach
  </div><a class="text-link pz-showcase-link" href="{{ route('portfolio') }}">Explore our project types</a></div></section><section class="section approach" id="workflow-map">
     <div class="shell approach-layout">
@@ -164,6 +164,19 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
  <div class="pz-workplace-copy" data-aos="fade-up"><p class="pz-kicker">How we collaborate</p><h2>Good software begins with people.</h2><p>We approach each engagement as a collaboration: discuss requirements, define a practical scope, then build, test and review the solution together.</p><ul><li>Clear project milestones and deliverables</li><li>Purposeful design and engineering</li><li>Communication throughout delivery</li></ul><a class="btn btn-primary" href="{{ route('contact') }}">Discuss your project</a></div>
  <div class="pz-workplace-photos" data-aos="fade-up" data-aos-delay="90"><figure><img src="{{ asset('images/agency/team.webp') }}" alt="Stock photograph of people collaborating around a desk" width="900" height="600" loading="lazy" decoding="async"></figure><figure><img src="{{ asset('images/agency/office.webp') }}" alt="Stock photograph of a modern office meeting space" width="900" height="675" loading="lazy" decoding="async"></figure></div>
  </div><p class="pz-image-disclosure">Illustrative workplace photography; not photographs of Patrozen personnel or premises.</p></div></section>
+  <section class="shell pz-expanded-section pz-motion-gallery" id="project-gallery">
+    <div class="section-heading"><div><p class="eyebrow">Digital possibilities</p><h2>Explore what we can build.</h2></div><p>Illustrative project imagery, not client case studies.</p></div>
+    <div class="pz-gallery-controls"><button type="button" data-pz-gallery-prev aria-label="Previous project" hidden>Previous</button><button type="button" data-pz-gallery-next aria-label="Next project" hidden>Next</button></div>
+    <div class="pz-gallery-viewport" tabindex="0" aria-label="Project gallery"><div class="pz-gallery-track">
+    @foreach([['showcase-development','Custom applications','custom-software-development'],['showcase-commerce','Commerce experiences','ecommerce-development'],['showcase-automation','Connected workflows','crm-solutions'],['core-seo-services','Digital visibility','seo-services']] as $galleryItem)
+      <article class="pz-gallery-slide"><a href="{{ route('services.show',$galleryItem[2]) }}"><img src="{{ asset('images/agency/'.$galleryItem[0].'.webp') }}" width="900" height="600" alt="" loading="lazy" decoding="async"><h3>{{ $galleryItem[1] }}</h3></a></article>
+    @endforeach
+    </div></div>
+  </section>
+  <section class="shell pz-expanded-section pz-comparison-section" id="workspace-comparison"><div class="pz-expanded-heading"><h2>Explore two collaborative workspaces</h2><p>Drag the slider to compare illustrative workspace photographs.</p></div>
+    <div class="pz-image-comparison" data-pz-comparison><img src="{{ asset('images/agency/office.webp') }}" alt="Illustrative office meeting space" width="900" height="600" loading="lazy"><img class="pz-comparison-overlay" src="{{ asset('images/agency/team.webp') }}" alt="Illustrative team collaboration" width="900" height="600" loading="lazy"><div class="pz-comparison-divider" aria-hidden="true"></div></div>
+    <label class="pz-comparison-label">Compare workspaces <input type="range" min="0" max="100" value="50" data-pz-compare-range aria-controls="workspace-comparison"></label>
+  </section>
   @include('public.partials.home-expansion',['expansionPart'=>'growth'])
  <section class="section pricing" id="pricing"><div class="shell">
     <div class="section-heading"><div><p class="eyebrow">Pricing &amp; plans</p><h2>Clear scope.<br>Transparent pricing.</h2></div><div><p>Choose an available plan or ask us to prepare a quote that fits your actual requirements.</p><a class="text-link" href="{{ route('pricing') }}">Pricing information</a></div></div>
@@ -268,7 +281,19 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script defer src="{{ asset('js/homepage.js') }}?v=2"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-6"></script>
-<script defer src="{{ asset('js/agency-motion.js') }}?v=1"></script>
+<script defer src="{{ asset('vendor/gsap/gsap.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/ScrollTrigger.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/SplitText.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/Flip.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/Draggable.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/InertiaPlugin.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/MorphSVGPlugin.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/DrawSVGPlugin.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/MotionPathPlugin.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/ScrambleTextPlugin.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('vendor/gsap/Observer.min.js') }}?v=3.13.0"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-7"></script>
+<script defer src="{{ asset('js/agency-motion.js') }}?v=2"></script>
+<script defer src="{{ asset('js/agency-gsap.js') }}?v=1"></script>
 </body>
 </html>

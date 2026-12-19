@@ -4,7 +4,7 @@ document.querySelectorAll('[data-pz-filter]').forEach(group=>{
  const container=document.getElementById(group.dataset.pzFilter);
  if(!container||!buttons.length)return;
  const panels=[...container.querySelectorAll('[data-pz-category]')];
- const select=value=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));panels.forEach(p=>{const wasHidden=p.hidden;p.hidden=value!=='all'&&p.dataset.pzCategory!==value;if(wasHidden&&!p.hidden){p.classList.remove('pz-switch-in');requestAnimationFrame(()=>p.classList.add('pz-switch-in'));}});};
+ const select=value=>{const F=window.Flip,G=window.gsap;const state=F&&G&&!document.body.classList.contains('pz-motion-paused')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?F.getState(panels.filter(p=>!p.hidden)):null;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===value)));panels.forEach(p=>{const wasHidden=p.hidden;p.hidden=value!=='all'&&p.dataset.pzCategory!==value;if(wasHidden&&!p.hidden){p.classList.remove('pz-switch-in');requestAnimationFrame(()=>{if(!window.gsap)p.classList.add('pz-switch-in');else if(!document.body.classList.contains('pz-motion-paused')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches)window.gsap.fromTo(p,{opacity:.25,y:12},{opacity:1,y:0,duration:.38,clearProps:'opacity,transform',overwrite:'auto'});});}});if(state&&state.targets.length)F.from(state,{duration:.35,ease:'power2.out',absolute:false,prune:true});};
  buttons.forEach(b=>b.addEventListener('click',()=>select(b.dataset.value)));
  group.hidden=false;select(buttons[0].dataset.value);
 });
@@ -71,9 +71,10 @@ document.querySelectorAll('[data-pz-planner]').forEach(planner=>{
 document.querySelectorAll('[data-pz-directory]').forEach(directory=>{
  const input=directory.querySelector('[data-pz-search]'),status=directory.querySelector('[data-pz-search-status]'),entries=[...directory.querySelectorAll('[data-pz-service-entry]')],more=directory.querySelector('[data-pz-show-more]');if(!input||!status)return;
  const pageSize=Number(directory.dataset.pzPageSize)||entries.length;let expanded=false;
- const filter=()=>{const query=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);const matches=entries.filter(entry=>query.every(word=>entry.textContent.toLowerCase().includes(word)));const visible=new Set(query.length||expanded?matches:matches.slice(0,pageSize));
+ const filter=()=>{const query=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);const F=window.Flip;const state=F&&!document.body.classList.contains('pz-motion-paused')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches?F.getState(entries.filter(entry=>!entry.hidden)):null;const matches=entries.filter(entry=>query.every(word=>entry.textContent.toLowerCase().includes(word)));const visible=new Set(query.length||expanded?matches:matches.slice(0,pageSize));
  entries.forEach(entry=>{entry.hidden=!visible.has(entry);});status.textContent=matches.length===0?'No matching services — try another search.':visible.size+' of '+matches.length+(query.length?' matching':'')+' services';
  if(more){more.hidden=!!query.length||matches.length<=pageSize;more.setAttribute('aria-expanded',String(expanded));more.textContent=expanded?'Show fewer services':'Show all '+matches.length+' services';}
+ if(state&&state.targets.length)F.from(state,{duration:.32,ease:'power2.out',absolute:false,prune:true});
  };
  input.addEventListener('input',filter);more?.addEventListener('click',()=>{expanded=!expanded;filter();});filter();
 });
