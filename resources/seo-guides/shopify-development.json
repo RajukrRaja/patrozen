@@ -98,6 +98,12 @@
         "How will the result be checked? Use the acceptance criteria established for the actual workstreams and test representative normal and exceptional scenarios. Success measures such as product discovery, add-to-cart rate and completed checkout help assess the impact after release. The tests establish agreed behavior; they do not guarantee a future business result.",
         "What should we include in our enquiry? A short description of your business, the issue you want to address, the current tools and the desired outcome is enough for the first conversation. If you already have relevant examples or reports, mention that they are available. Do not include confidential customer records or credentials in the initial form."
       ]
+    },
+    {
+      "title": "Shopify website development cost in India",
+      "paragraphs": [
+        "When comparing ecommerce website development cost in India, separate store setup, theme customization, product migration, payment integration and testing from recurring platform and app charges. Ask for an itemized quote based on your catalogue and checkout requirements."
+      ]
     }
   ],
   "flow": [
@@ -126,5 +132,5 @@
       "check": "demonstrate product updates and order workflows"
     }
   ],
-  "wordCount": 2218
+  "wordCount": 2261
 }
