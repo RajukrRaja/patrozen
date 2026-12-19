@@ -97,6 +97,12 @@
         "How will the result be checked? Use the acceptance criteria established for the actual workstreams and test representative normal and exceptional scenarios. Success measures such as processing time, data accuracy and reduced repeated work help assess the impact after release. The tests establish agreed behavior; they do not guarantee a future business result.",
         "What should we include in our enquiry? A short description of your business, the issue you want to address, the current tools and the desired outcome is enough for the first conversation. If you already have relevant examples or reports, mention that they are available. Do not include confidential customer records or credentials in the initial form."
       ]
+    },
+    {
+      "title": "Custom software development cost in India",
+      "paragraphs": [
+        "Compare estimates against the same functional requirements, integration scope, testing, security and maintenance obligations. Request milestone-based deliverables and clarify recurring infrastructure costs."
+      ]
     }
   ],
   "flow": [
@@ -125,5 +131,5 @@
       "check": "compare migrated totals and critical records"
     }
   ],
-  "wordCount": 2172
+  "wordCount": 2200
 }
