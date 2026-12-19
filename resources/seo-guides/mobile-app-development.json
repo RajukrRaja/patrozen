@@ -98,6 +98,12 @@
         "How will the result be checked? Use the acceptance criteria established for the actual workstreams and test representative normal and exceptional scenarios. Success measures such as successful task completion, error rates and retention help assess the impact after release. The tests establish agreed behavior; they do not guarantee a future business result.",
         "What should we include in our enquiry? A short description of your business, the issue you want to address, the current tools and the desired outcome is enough for the first conversation. If you already have relevant examples or reports, mention that they are available. Do not include confidential customer records or credentials in the initial form."
       ]
+    },
+    {
+      "title": "App development cost in India",
+      "paragraphs": [
+        "Mobile app development cost in India varies with the number of screens, supported platforms, backend complexity and testing. Compare quotes for the same feature list, including app store release, hosting and maintenance."
+      ]
     }
   ],
   "flow": [
@@ -126,5 +132,5 @@
       "check": "test an install and upgrade path"
     }
   ],
-  "wordCount": 2220
+  "wordCount": 2257
 }
