@@ -62,17 +62,16 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-1">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=2"></head>
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-2">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=3"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
 @include('public.partials.navigation')
-<aside class="pz-announcement" aria-label="Project announcement"><div class="shell"><span><strong>Planning a website or app?</strong> Build a project brief and explore published starting prices.</span><a href="#project-planner">Try the project planner</a></div></aside>
 <main id="main">
   <section class="pz-hero pz-motion-scene" id="top"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>
- <div class="shell pz-hero-grid">
-  <div><p class="pz-kicker">Software · Commerce · Growth</p><h1>Digital products.<br><em>Remarkable growth.</em></h1><p class="pz-sub">Website · App · Software · Digital Marketing</p><p>Build digital products, simplify business operations and make it easier for your customers to find you.</p><div class="hero-actions"><a class="btn btn-primary" href="#project-quote">Get a project quote</a><a class="btn btn-outline" href="#solution-finder">Explore development services</a></div><div class="pz-tags"><span>Custom engineering</span><span>Business automation</span><span>Digital growth</span></div></div>
-  <div class="pz-hero-slider" data-pz-hero-slider role="region" aria-roledescription="carousel" aria-label="Featured Patrozen services">
+ <div class="pz-hero-grid pz-hero-full">
+  <h1 class="pz-hero-sr-heading">Patrozen — Website, App, Software &amp; Digital Marketing Services</h1>
+  <div class="pz-hero-slider" tabindex="0" data-pz-hero-slider role="region" aria-roledescription="carousel" aria-label="Featured Patrozen services">
    @php
     $featuredHeroServices = [
      ['website-development','Website development','Build a better online experience','Responsive websites designed around your business goals.','core-website-development','Illustrative website development workspace','#63b3ff','#26d9d0'],
@@ -90,20 +89,10 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     </article>
     @endforeach
    </div>
-   <div class="pz-hero-slider-controls" data-pz-hero-controls hidden>
-    <div class="pz-hero-slider-navigation"><button type="button" data-pz-hero-prev aria-controls="pz-hero-slides" aria-label="Previous featured service">Previous</button><span data-pz-hero-count aria-hidden="true">1 / 5</span><button type="button" data-pz-hero-next aria-controls="pz-hero-slides" aria-label="Next featured service">Next</button></div>
-    <button type="button" data-pz-hero-play aria-label="Pause featured service slideshow">Pause</button>
-   </div>
-   <div class="pz-hero-service-selectors" data-pz-hero-selectors hidden aria-label="Choose a featured service">
-    @foreach($featuredHeroServices as $heroService)
-    <button type="button" data-pz-hero-select="{{ $loop->index }}" aria-controls="pz-hero-slide-{{ $loop->iteration }}" @if($loop->first) aria-current="true" @endif style="--pz-banner-accent:{{ $heroService[6] }}">{{ $heroService[1] }}</button>
-    @endforeach
-   </div>
    <p class="pz-hero-slide-status" data-pz-hero-status aria-live="polite" aria-atomic="true"></p>
    <noscript><p>Explore: @foreach($featuredHeroServices as $heroService)<a href="{{ route('services.show',$heroService[0]) }}">{{ $heroService[1] }}</a>@unless($loop->last) · @endunless @endforeach</p></noscript>
   </div>
  </div>
- <div class="shell pz-motion-controls"><button type="button" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button></div>
  </section>
   <div class="capability-strip"><div class="shell capability-inner">
     <a href="{{ route('services.show','website-development') }}">Websites &amp; apps</a>
@@ -306,7 +295,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <form id="panChatForm"><label class="sr-only" for="panChatInput">Your message</label><textarea id="panChatInput" rows="2" maxlength="4000" required placeholder="Type your message…"></textarea><button class="btn btn-primary" type="submit" id="panChatSend">Send</button></form>
   <small class="chat-disclaimer">AI may make mistakes. Please don't share sensitive information.</small>
 </section>
-<script defer src="{{ asset('js/public-navigation.js') }}?v=2"></script>
+<script defer src="{{ asset('js/public-navigation.js') }}?v=3"></script>
 <script defer src="{{ asset('js/homepage.js') }}?v=2"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
@@ -324,6 +313,6 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261219-7"></script>
 <script defer src="{{ asset('js/agency-motion.js') }}?v=3"></script>
 <script defer src="{{ asset('js/agency-gsap.js') }}?v=1"></script>
-<script defer src="{{ asset('js/agency-hero.js') }}?v=1"></script>
+<script defer src="{{ asset('js/agency-hero.js') }}?v=2"></script>
 </body>
 </html>

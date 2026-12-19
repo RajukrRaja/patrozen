@@ -21,6 +21,8 @@
     if (!open) closeGroups();
   };
   header.classList.add('pz-nav-enhanced');
+  const sizeHeader=()=>header.style.setProperty('--pz-header-height',header.offsetHeight+'px');
+  sizeHeader();if('ResizeObserver' in window)new ResizeObserver(sizeHeader).observe(header);else window.addEventListener('resize',sizeHeader,{passive:true});
   toggle.addEventListener('click', () => setMobile(toggle.getAttribute('aria-expanded') !== 'true'));
   groups.forEach(group => {
     update(group);
@@ -40,14 +42,14 @@
         closeGroups(group);
         group.open = true;
         update(group);
-      }, 500));
+      }, 100));
     });
     group.addEventListener('pointerleave', event => {
       clear(group);
       if (!desktop.matches || !hover.matches || event.pointerType !== 'mouse' || !group.open) return;
       timers.set(group, setTimeout(() => {
         if (!group.contains(document.activeElement)) { group.open = false; update(group); }
-      }, 500));
+      }, 220));
     });
     group.addEventListener('focusout', event => {
       if (event.relatedTarget && !group.contains(event.relatedTarget)) {
