@@ -90,6 +90,13 @@
         "How will the result be checked? Use the acceptance criteria established for the actual workstreams and test representative normal and exceptional scenarios. Success measures such as qualified enquiries, conversion rate and acquisition cost help assess the impact after release. The tests establish agreed behavior; they do not guarantee a future business result.",
         "What should we include in our enquiry? A short description of your business, the issue you want to address, the current tools and the desired outcome is enough for the first conversation. If you already have relevant examples or reports, mention that they are available. Do not include confidential customer records or credentials in the initial form."
       ]
+    },
+    {
+      "title": "Digital marketing for small businesses: scope and cost",
+      "paragraphs": [
+        "A Noida or Delhi NCR business comparing digital marketing agencies should first decide whether the immediate need is local visibility, qualified enquiries, paid acquisition, or measurement. Ask for a channel plan, a landing-page review and a definition of an enquiry that the sales team can actually follow up. Treat lead volume and lead quality as separate measures.",
+        "Digital marketing cost in India depends on scope, campaign complexity, creative production, tracking and media spend. Separate the agency’s fee from advertising budget and third-party subscriptions. Agree how genuine form submissions and phone or WhatsApp enquiries are measured, and what happens when tracking is incomplete."
+      ]
     }
   ],
   "flow": [
@@ -118,5 +125,5 @@
       "check": "compare like-for-like reporting periods"
     }
   ],
-  "wordCount": 2090
+  "wordCount": 2200
 }

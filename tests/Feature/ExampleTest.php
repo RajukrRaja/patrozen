@@ -10,7 +10,7 @@ class ExampleTest extends TestCase
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('Build a better online experience')
+            ->assertSee('Website Development Company in Noida | Patrozen')
             ->assertSee(route('testimonials'))
             ->assertDontSee('title="Google"', false)
             ->assertDontSee('Business Client')

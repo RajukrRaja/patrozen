@@ -20,8 +20,8 @@ class LightDesignTest extends TestCase
         $this->get('/')
             ->assertOk()
             ->assertSee('data-theme="dark"', false)
-            ->assertSee('Build a better online experience')
-            ->assertSee('Get found by the right audience')
+            ->assertSee('Website Development Company in Noida | Patrozen')
+            ->assertSee('pz-hero-clean', false)
             ->assertSee('patrozen-logo-light.svg')
             ->assertSee('images/patrozen-logo.svg')
             ->assertSee('images/seo/automation.webp')
@@ -84,7 +84,7 @@ class LightDesignTest extends TestCase
         foreach (['capability-strip', 'pz-service-marquee', 'pz-nav-utility', 'pz-utility-actions', 'pz-nav-cta'] as $class) {
             $this->assertSame(0, $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " '.$class.' ")]')->length);
         }
-        $this->assertSame(5, $xpath->query('//*[@data-pz-hero-slide]')->length);
+        $this->assertSame(0, $xpath->query('//*[@data-pz-hero-slide]')->length);
         $this->assertSame(1, $xpath->query('//*[@id="project-quote"]')->length);
         $this->assertSame(1, $xpath->query('//*[@data-pz-motion-toggle and contains(concat(" ", normalize-space(@class), " "), " pz-motion-accessible ")]')->length);
         $this->get('/industries/retail-ecommerce')->assertOk();

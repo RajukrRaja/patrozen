@@ -75,11 +75,15 @@ class PublicSeoTest extends TestCase
 
     public function test_noida_city_page_and_public_cache_headers(): void
     {
-        $this->get('/website-development-company-in-noida')
+        $response = $this->get('/website-development-company-in-noida')
             ->assertOk()
             ->assertSee('Website Development Company in Noida | Patrozen')
-            ->assertSee('FAQPage')
-            ->assertHeader('Cache-Control', 'public, max-age=0, s-maxage=300, stale-while-revalidate=600');
+            ->assertSee('FAQPage');
+        $headers = $response->baseResponse->headers;
+        $this->assertTrue($headers->hasCacheControlDirective('public'));
+        $this->assertSame('0', (string) $headers->getCacheControlDirective('max-age'));
+        $this->assertSame('300', (string) $headers->getCacheControlDirective('s-maxage'));
+        $this->assertSame('600', (string) $headers->getCacheControlDirective('stale-while-revalidate'));
         $this->get('/sitemap.xml')->assertOk()->assertSee('/website-development-company-in-noida');
         $this->get('/about')->assertOk()->assertSee('Web Development &amp; Digital Agency in Noida | Patrozen', false);
     }

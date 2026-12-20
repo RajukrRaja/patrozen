@@ -1,0 +1,1268 @@
+{
+  "research_date": "2026-12-20",
+  "source_file": "Patrozen Keyword Research.html",
+  "verification": "Supplied research only; no independent Keyword Planner verification. Local, national phrase, modeled difficulty and CPC observations are not interchangeable.",
+  "source_arrays": {
+    "KEYWORDS": [
+      {
+        "kw": "digital marketing agency",
+        "vol": 49500,
+        "cat": "marketing",
+        "intent": "Buyer + job/course mixed",
+        "src": "[1] Keyword Planner India, avg Nov 2025–Oct 2026, read 18–19 Nov 2026 · veridiancode.com",
+        "tone": "red"
+      },
+      {
+        "kw": "crm software",
+        "vol": 60500,
+        "volLabel": "49,500–60,500",
+        "cat": "crm",
+        "intent": "Product buyer (mostly SaaS comparison, custom-build nahi)",
+        "src": "[2] Semrush India 18 Nov 2026: 49,500 · [3] Keyword Planner 10 Nov 2026: 60,500 — methods disagree, range use karo",
+        "tone": "red"
+      },
+      {
+        "kw": "seo services",
+        "vol": 27100,
+        "cat": "marketing",
+        "intent": "Buyer + student mixed",
+        "src": "[1][3] Keyword Planner India (dono agree)",
+        "tone": "amber"
+      },
+      {
+        "kw": "digital marketing services",
+        "vol": 14800,
+        "cat": "marketing",
+        "intent": "Buyer",
+        "src": "[1] Keyword Planner India",
+        "tone": "amber"
+      },
+      {
+        "kw": "website development company",
+        "vol": 9900,
+        "cat": "website",
+        "intent": "Buyer",
+        "src": "[1] Keyword Planner India",
+        "tone": "teal"
+      },
+      {
+        "kw": "software development company",
+        "vol": 6600,
+        "cat": "crm",
+        "intent": "Buyer (aksar outsourcing/enterprise)",
+        "src": "[1] Keyword Planner India",
+        "tone": ""
+      },
+      {
+        "kw": "influencer marketing agency",
+        "vol": 6600,
+        "cat": "marketing",
+        "intent": "Buyer (adjacent)",
+        "src": "[1] Keyword Planner India",
+        "tone": ""
+      },
+      {
+        "kw": "app development company",
+        "vol": 5400,
+        "cat": "app",
+        "intent": "Buyer",
+        "src": "[1] Keyword Planner India",
+        "tone": "teal"
+      },
+      {
+        "kw": "social media marketing agency / management",
+        "vol": 5400,
+        "volLabel": "5,400 each",
+        "cat": "marketing",
+        "intent": "Buyer",
+        "src": "[1] Keyword Planner India",
+        "tone": ""
+      },
+      {
+        "kw": "seo company",
+        "vol": 4400,
+        "cat": "marketing",
+        "intent": "Buyer",
+        "src": "[1] Keyword Planner India",
+        "tone": ""
+      },
+      {
+        "kw": "website design company",
+        "vol": 4400,
+        "cat": "website",
+        "intent": "Buyer",
+        "src": "[1][3] Keyword Planner India",
+        "tone": "teal"
+      },
+      {
+        "kw": "best seo company india",
+        "vol": 4400,
+        "cat": "compare",
+        "intent": "Buyer comparison",
+        "src": "[5] Ubersuggest Google India, Oct–Nov 2026 · aimarketinglab.in",
+        "tone": "amber"
+      },
+      {
+        "kw": "shopify developer",
+        "vol": 3600,
+        "cat": "app",
+        "intent": "Buyer/hire (freelancer + agency)",
+        "src": "[1] Keyword Planner India",
+        "tone": "teal"
+      },
+      {
+        "kw": "whatsapp automation for business",
+        "vol": 3600,
+        "volLabel": "~3,600",
+        "cat": "crm",
+        "intent": "Buyer (SMB automation)",
+        "src": "[4] Keyword Planner India via Brand Chutney, checked 11 Dec 2026",
+        "tone": "lime"
+      },
+      {
+        "kw": "performance marketing agency",
+        "vol": 3600,
+        "cat": "marketing",
+        "intent": "Buyer",
+        "src": "[1] Keyword Planner India",
+        "tone": ""
+      },
+      {
+        "kw": "best seo company in india",
+        "vol": 2900,
+        "cat": "compare",
+        "intent": "Buyer comparison",
+        "src": "[5] Ubersuggest Google India, Oct–Nov 2026",
+        "tone": "amber"
+      },
+      {
+        "kw": "local seo services",
+        "vol": 1900,
+        "cat": "marketing",
+        "intent": "Buyer (SMB, high fit)",
+        "src": "[1] Keyword Planner India",
+        "tone": "lime"
+      },
+      {
+        "kw": "google ads agency",
+        "vol": 1600,
+        "cat": "marketing",
+        "intent": "Buyer",
+        "src": "[1] Keyword Planner India",
+        "tone": ""
+      },
+      {
+        "kw": "best seo company",
+        "vol": 1600,
+        "cat": "compare",
+        "intent": "Buyer comparison",
+        "src": "[5] Ubersuggest Google India, Oct–Nov 2026",
+        "tone": "amber"
+      },
+      {
+        "kw": "ecommerce website development",
+        "vol": 1300,
+        "cat": "website",
+        "intent": "Buyer",
+        "src": "[1] Keyword Planner India",
+        "tone": "teal"
+      },
+      {
+        "kw": "top website development company",
+        "vol": 1300,
+        "volLabel": "~1,300",
+        "cat": "compare",
+        "intent": "Buyer comparison",
+        "src": "[6] Ubersuggest Google India, Sep–Nov 2026 · aimarketinglab.in",
+        "tone": "amber"
+      },
+      {
+        "kw": "best website development company",
+        "vol": 1300,
+        "volLabel": "~1,300",
+        "cat": "compare",
+        "intent": "Buyer comparison",
+        "src": "[6] Ubersuggest Google India, Sep–Nov 2026",
+        "tone": "amber"
+      },
+      {
+        "kw": "best website development company in india",
+        "vol": 1000,
+        "volLabel": "~1,000",
+        "cat": "compare",
+        "intent": "Buyer comparison (listicle SERP)",
+        "src": "[6] Ubersuggest Google India, Sep–Nov 2026",
+        "tone": "amber"
+      }
+    ],
+    "PHRASE": [
+      {
+        "kw": "digital marketing agency in delhi",
+        "vol": 8100,
+        "diff": 69,
+        "tone": "red"
+      },
+      {
+        "kw": "digital marketing agency in delhi ncr",
+        "vol": 8100,
+        "diff": 69,
+        "tone": "red"
+      },
+      {
+        "kw": "best seo company india",
+        "vol": 4400,
+        "diff": null,
+        "tone": "amber"
+      },
+      {
+        "kw": "digital marketing agency in gurgaon",
+        "vol": 2900,
+        "diff": 36,
+        "tone": "amber"
+      },
+      {
+        "kw": "digital marketing agency in noida",
+        "vol": 2900,
+        "diff": 15,
+        "tone": "teal"
+      },
+      {
+        "kw": "best website development company in india",
+        "vol": 1000,
+        "volLabel": "~1,000",
+        "diff": null,
+        "tone": ""
+      },
+      {
+        "kw": "best digital marketing agency in delhi ncr",
+        "vol": 720,
+        "diff": 38,
+        "tone": "amber"
+      },
+      {
+        "kw": "performance marketing agency in delhi",
+        "vol": 390,
+        "diff": 8,
+        "tone": "lime"
+      }
+    ],
+    "DELHI_LOCAL": [
+      [
+        "digital marketing agency",
+        6600
+      ],
+      [
+        "digital marketing agency in delhi",
+        4400
+      ],
+      [
+        "seo services in delhi",
+        3600
+      ],
+      [
+        "website development company in delhi",
+        3600
+      ],
+      [
+        "seo company in delhi",
+        1900
+      ],
+      [
+        "digital marketing services in delhi",
+        720
+      ],
+      [
+        "social media marketing agency in delhi",
+        720
+      ],
+      [
+        "google ads agency in delhi",
+        320
+      ],
+      [
+        "local seo services in delhi",
+        210
+      ]
+    ],
+    "NOIDA_LOCAL": [
+      [
+        "digital marketing agency",
+        1600
+      ],
+      [
+        "digital marketing agency in noida",
+        880
+      ],
+      [
+        "seo company in noida",
+        880
+      ],
+      [
+        "seo services in noida",
+        720
+      ],
+      [
+        "website development company in noida",
+        720
+      ],
+      [
+        "digital marketing company in noida",
+        720
+      ],
+      [
+        "best digital marketing agency in noida",
+        720
+      ],
+      [
+        "digital marketing services in noida",
+        260
+      ],
+      [
+        "website designing company in noida",
+        260
+      ],
+      [
+        "social media marketing agency in noida",
+        110
+      ]
+    ],
+    "HINDI": [
+      "website banwane ka kharcha",
+      "website banane mein kitna kharcha aata hai",
+      "dukaan / business ke liye website banwani hai",
+      "online store kaise banaye",
+      "online dukaan kaise khole",
+      "mobile app banwane ka kharcha",
+      "app banwane mein kitna paisa lagega",
+      "website banwane wali company delhi / noida mein",
+      "digital marketing ka kharcha",
+      "google par business kaise laye",
+      "google par dukaan kaise dikhaye",
+      "whatsapp par order kaise le",
+      "whatsapp automation kaise kare"
+    ],
+    "LONGTAIL": [
+      [
+        "Website",
+        [
+          "website development company in noida for small business",
+          "website designing company in noida sector 62/63",
+          "website for clinic/coaching institute/restaurant/real estate in delhi ncr",
+          "landing page design for google ads india",
+          "website redesign services in noida",
+          "ecommerce website for d2c brand india",
+          "website with whatsapp ordering for shop"
+        ]
+      ],
+      [
+        "Mobile app",
+        [
+          "flutter app development company in noida",
+          "mvp app development for startup india cost",
+          "android app for coaching institute/clinic/delivery business",
+          "app development company for small business india"
+        ]
+      ],
+      [
+        "Shopify",
+        [
+          "shopify store setup in delhi/noida",
+          "shopify developer for d2c brand india",
+          "woocommerce to shopify migration india",
+          "shopify whatsapp automation setup",
+          "shopify cod / rto reduction setup india"
+        ]
+      ],
+      [
+        "WordPress",
+        [
+          "wordpress website development in noida",
+          "wordpress maintenance services india price",
+          "woocommerce store development in delhi",
+          "wordpress speed optimization service india",
+          "hacked wordpress website repair"
+        ]
+      ],
+      [
+        "Laravel / custom software",
+        [
+          "laravel web application development in noida",
+          "custom crm development in india",
+          "billing/inventory software for [trade] india",
+          "dealer/distributor portal development",
+          "school/clinic management software development"
+        ]
+      ],
+      [
+        "CRM",
+        [
+          "crm for real estate in delhi ncr",
+          "lead management system for coaching institute",
+          "whatsapp crm for small business india",
+          "crm for clinic/hospital (hospital crm 2,900/mo India [7] — bada, zyada competitive)",
+          "zoho crm implementation partner delhi (sirf agar sach ho)"
+        ]
+      ],
+      [
+        "Automation / AI",
+        [
+          "whatsapp automation for business in india (3,600/mo head term [4])",
+          "whatsapp business api setup service",
+          "ai chatbot for website india price",
+          "lead follow-up automation for real estate/coaching",
+          "invoice/payment reminder automation whatsapp"
+        ]
+      ],
+      [
+        "SEO / marketing",
+        [
+          "local seo services in noida (head: local seo services 1,900/mo [1])",
+          "google business profile optimization service noida",
+          "seo services for small business in delhi",
+          "seo for ecommerce/shopify store india",
+          "performance marketing agency in delhi (390/mo, difficulty 8 [8])"
+        ]
+      ]
+    ],
+    "MAP": [
+      [
+        "Homepage",
+        "website development company in noida — ya digital agency in delhi ncr (base/positioning se chuno)",
+        "digital marketing agency in noida (2,900 phrase / 880 local) · best digital marketing agency in noida (720 local) · website development company in delhi ncr. Primary 720/mo from Noida [12]"
+      ],
+      [
+        "Website development",
+        "website development company in noida",
+        "website designing company in noida · website development company in delhi (3,600 local) · ecommerce website development (1,300) · website for small business"
+      ],
+      [
+        "Mobile app",
+        "mobile app development company in noida*",
+        "app development company (5,400 India) · flutter app development india · mvp app development cost india"
+      ],
+      [
+        "Shopify",
+        "shopify development company in india*",
+        "shopify developer (3,600) · shopify store setup delhi ncr · shopify website cost in india"
+      ],
+      [
+        "WordPress",
+        "wordpress development company in delhi ncr*",
+        "wordpress website development in noida · woocommerce development india · wordpress maintenance services"
+      ],
+      [
+        "Laravel",
+        "laravel development company in india*",
+        "laravel web application development · custom web app development noida · hire laravel developer india (outsourcing intent — savdhani)"
+      ],
+      [
+        "Custom software / CRM",
+        "custom crm development in india*",
+        "crm for small business (880) · lead management system (1,300) · crm for real estate (2,400) · software development company in noida"
+      ],
+      [
+        "Automation",
+        "whatsapp automation for business (3,600)",
+        "whatsapp business api setup · workflow automation services india* · lead follow-up automation"
+      ],
+      [
+        "AI integration",
+        "ai chatbot development for business india*",
+        "ai integration services* · ai automation for small business · ai crm (880)"
+      ],
+      [
+        "SEO",
+        "seo services in noida (720 local)",
+        "seo company in noida (880) · local seo services (1,900) · seo services in delhi (3,600 local) · best seo company in india (2,900 — long-term)"
+      ],
+      [
+        "Digital marketing",
+        "digital marketing agency in noida (2,900 phrase)",
+        "best digital marketing agency in noida (720 local) · digital marketing services in delhi ncr · performance marketing agency in delhi (390)"
+      ]
+    ],
+    "CPC": [
+      [
+        "app development company",
+        5400,
+        53.52,
+        270.51
+      ],
+      [
+        "shopify developer",
+        3600,
+        37.23,
+        235.75
+      ],
+      [
+        "seo company",
+        4400,
+        32.72,
+        204.7
+      ],
+      [
+        "performance marketing agency",
+        3600,
+        46.32,
+        200.4
+      ],
+      [
+        "google ads agency",
+        1600,
+        40.06,
+        194.14
+      ],
+      [
+        "local seo services",
+        1900,
+        32.72,
+        186.95
+      ],
+      [
+        "seo services",
+        27100,
+        34.14,
+        173.86
+      ],
+      [
+        "website development company",
+        9900,
+        38.13,
+        156.29
+      ],
+      [
+        "software development company",
+        6600,
+        41.38,
+        155.14
+      ],
+      [
+        "digital marketing services",
+        14800,
+        21.2,
+        147.15
+      ],
+      [
+        "website design company",
+        4400,
+        34.21,
+        141.5
+      ],
+      [
+        "ecommerce website development",
+        1300,
+        28.96,
+        129.25
+      ],
+      [
+        "digital marketing agency",
+        49500,
+        19.62,
+        113.9
+      ]
+    ],
+    "EXCLUDE": [
+      "digital marketing course",
+      "seo course",
+      "web development course",
+      "wordpress tutorial / kaise banaye (DIY)",
+      "laravel tutorial/jobs/salary",
+      "app developer salary/jobs",
+      "digital marketing jobs/fresher salary",
+      "free crm",
+      "free website builder",
+      "shopify login/pricing (platform)",
+      "what is seo/crm"
+    ],
+    "SOURCES": [
+      [
+        "https://veridiancode.com/guides/google-ads-cost-india",
+        "Keyword Planner India, read 18–19 Nov 2026"
+      ],
+      [
+        "https://www.edigitalinteractive.com/google-ads-cost-in-india/",
+        "Semrush India, retrieved 18 Nov 2026"
+      ],
+      [
+        "https://nurotech.in/google-ads-cost-india-2026-cpc-by-industry/",
+        "Keyword Planner India, pulled 10 Nov 2026"
+      ],
+      [
+        "https://www.brandchutney.agency/blog/whatsapp-automation-for-business",
+        "Keyword Planner India, checked 11 Dec 2026"
+      ],
+      [
+        "https://aimarketinglab.in/blogs/best-seo-companies-in-india/",
+        "Ubersuggest Google India, Oct–Nov 2026"
+      ],
+      [
+        "https://aimarketinglab.in/blogs/best-website-development-companies-in-india/",
+        "Ubersuggest Google India, Sep–Nov 2026"
+      ],
+      [
+        "https://tieloom.com/research/crm-search-2026",
+        "Keyword Planner US/India, 18 Oct 2026"
+      ],
+      [
+        "https://muffinmedia.co/digital-marketing-agency/gurugram",
+        "keyword research India, 23 Nov 2026"
+      ],
+      [
+        "https://www.brandchutney.agency/digital-marketing-agency-delhi",
+        "Keyword Planner India, Dec 2026"
+      ],
+      [
+        "https://www.brandchutney.agency/digital-marketing-agency-noida",
+        "Keyword Planner India, Dec 2026"
+      ],
+      [
+        "https://veridiancode.com/digital-marketing-agency-delhi",
+        "Keyword Planner location Delhi, read 20 Nov 2026"
+      ],
+      [
+        "https://veridiancode.com/digital-marketing-agency-noida",
+        "Keyword Planner location Noida, read 20 Nov 2026"
+      ],
+      [
+        "https://elgrith.com/seo-company/mumbai",
+        "Semrush India database, checked 18 Dec 2026"
+      ],
+      [
+        "https://shariitech.com/seo/keyword-research-indian-websites-2026/",
+        "Keyword Planner ranges + Semrush KD example, 2026"
+      ],
+      [
+        "https://www.gitinfosys.com/website-development-cost-in-india",
+        "2026 cost guide"
+      ],
+      [
+        "https://mancerstudios.com/blog/website-development-cost-india/",
+        "Hostinger India 2026 ranges, checked Nov 2026"
+      ],
+      [
+        "https://futurumworks.com/blog/mobile-app-development-cost-india",
+        "updated 16 Oct 2026"
+      ],
+      [
+        "https://nirobhadigital.com/blog/shopify-website-development-cost-setup-pricing-india/",
+        "2026–27"
+      ],
+      [
+        "https://clickwave.in/blog/ecommerce-website-development-cost-in-india",
+        "2026"
+      ],
+      [
+        "https://www.supportgurudigital.com/services/seo-services/",
+        "SEO pricing example"
+      ],
+      [
+        "https://onlinehai.in/website-banwane-ka-kharcha-2026-domain-hosting-wordpress-wix-shopify/",
+        ""
+      ],
+      [
+        "https://indotrex.in/blog/website-banwane-ka-kharcha-hindi",
+        ""
+      ],
+      [
+        "https://shipauk.com/blog/online-store-kaise-banaye",
+        ""
+      ]
+    ]
+  },
+  "metric_observations": [
+    {
+      "keyword": "digital marketing agency",
+      "vol": 49500,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India, avg Nov 2025–Oct 2026, read 18–19 Nov 2026 · veridiancode.com"
+    },
+    {
+      "keyword": "crm software",
+      "vol": "49,500–60,500",
+      "geo": "India",
+      "source": "https://www.edigitalinteractive.com/google-ads-cost-in-india/; https://nurotech.in/google-ads-cost-india-2026-cpc-by-industry/",
+      "note": "[2] Semrush India 18 Nov 2026: 49,500 · [3] Keyword Planner 10 Nov 2026: 60,500 — methods disagree, range use karo"
+    },
+    {
+      "keyword": "seo services",
+      "vol": 27100,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india; https://nurotech.in/google-ads-cost-india-2026-cpc-by-industry/",
+      "note": "[1][3] Keyword Planner India (dono agree)"
+    },
+    {
+      "keyword": "digital marketing services",
+      "vol": 14800,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "website development company",
+      "vol": 9900,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "software development company",
+      "vol": 6600,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "influencer marketing agency",
+      "vol": 6600,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "app development company",
+      "vol": 5400,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "social media marketing agency / management",
+      "vol": "5,400 each",
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "social media marketing agency",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "vol": 5400,
+      "geo": "India"
+    },
+    {
+      "keyword": "social media marketing management",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "vol": 5400,
+      "geo": "India"
+    },
+    {
+      "keyword": "seo company",
+      "vol": 4400,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "website design company",
+      "vol": 4400,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india; https://nurotech.in/google-ads-cost-india-2026-cpc-by-industry/",
+      "note": "[1][3] Keyword Planner India"
+    },
+    {
+      "keyword": "best seo company india",
+      "vol": 4400,
+      "geo": "India",
+      "source": "https://aimarketinglab.in/blogs/best-seo-companies-in-india/",
+      "note": "[5] Ubersuggest Google India, Oct–Nov 2026 · aimarketinglab.in"
+    },
+    {
+      "keyword": "shopify developer",
+      "vol": 3600,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "whatsapp automation for business",
+      "vol": "~3,600",
+      "geo": "India",
+      "source": "https://www.brandchutney.agency/blog/whatsapp-automation-for-business",
+      "note": "[4] Keyword Planner India via Brand Chutney, checked 11 Dec 2026"
+    },
+    {
+      "keyword": "performance marketing agency",
+      "vol": 3600,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "best seo company in india",
+      "vol": 2900,
+      "geo": "India",
+      "source": "https://aimarketinglab.in/blogs/best-seo-companies-in-india/",
+      "note": "[5] Ubersuggest Google India, Oct–Nov 2026"
+    },
+    {
+      "keyword": "local seo services",
+      "vol": 1900,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "google ads agency",
+      "vol": 1600,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "best seo company",
+      "vol": 1600,
+      "geo": "India",
+      "source": "https://aimarketinglab.in/blogs/best-seo-companies-in-india/",
+      "note": "[5] Ubersuggest Google India, Oct–Nov 2026"
+    },
+    {
+      "keyword": "ecommerce website development",
+      "vol": 1300,
+      "geo": "India",
+      "source": "https://veridiancode.com/guides/google-ads-cost-india",
+      "note": "[1] Keyword Planner India"
+    },
+    {
+      "keyword": "top website development company",
+      "vol": "~1,300",
+      "geo": "India",
+      "source": "https://aimarketinglab.in/blogs/best-website-development-companies-in-india/",
+      "note": "[6] Ubersuggest Google India, Sep–Nov 2026 · aimarketinglab.in"
+    },
+    {
+      "keyword": "best website development company",
+      "vol": "~1,300",
+      "geo": "India",
+      "source": "https://aimarketinglab.in/blogs/best-website-development-companies-in-india/",
+      "note": "[6] Ubersuggest Google India, Sep–Nov 2026"
+    },
+    {
+      "keyword": "best website development company in india",
+      "vol": "~1,000",
+      "geo": "India",
+      "source": "https://aimarketinglab.in/blogs/best-website-development-companies-in-india/",
+      "note": "[6] Ubersuggest Google India, Sep–Nov 2026"
+    },
+    {
+      "keyword": "digital marketing agency in delhi",
+      "vol": 8100,
+      "geo": "India phrase",
+      "diff": 69,
+      "source": "https://muffinmedia.co/digital-marketing-agency/gurugram; https://www.brandchutney.agency/digital-marketing-agency-delhi; https://www.brandchutney.agency/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "digital marketing agency in delhi ncr",
+      "vol": 8100,
+      "geo": "India phrase",
+      "diff": 69,
+      "source": "https://muffinmedia.co/digital-marketing-agency/gurugram; https://www.brandchutney.agency/digital-marketing-agency-delhi; https://www.brandchutney.agency/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "best seo company india",
+      "vol": 4400,
+      "geo": "India phrase",
+      "diff": null,
+      "source": "https://muffinmedia.co/digital-marketing-agency/gurugram; https://www.brandchutney.agency/digital-marketing-agency-delhi; https://www.brandchutney.agency/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "digital marketing agency in gurgaon",
+      "vol": 2900,
+      "geo": "India phrase",
+      "diff": 36,
+      "source": "https://muffinmedia.co/digital-marketing-agency/gurugram; https://www.brandchutney.agency/digital-marketing-agency-delhi; https://www.brandchutney.agency/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "digital marketing agency in noida",
+      "vol": 2900,
+      "geo": "India phrase",
+      "diff": 15,
+      "source": "https://muffinmedia.co/digital-marketing-agency/gurugram; https://www.brandchutney.agency/digital-marketing-agency-delhi; https://www.brandchutney.agency/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "best website development company in india",
+      "vol": "~1,000",
+      "geo": "India phrase",
+      "diff": null,
+      "source": "https://muffinmedia.co/digital-marketing-agency/gurugram; https://www.brandchutney.agency/digital-marketing-agency-delhi; https://www.brandchutney.agency/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "best digital marketing agency in delhi ncr",
+      "vol": 720,
+      "geo": "India phrase",
+      "diff": 38,
+      "source": "https://muffinmedia.co/digital-marketing-agency/gurugram; https://www.brandchutney.agency/digital-marketing-agency-delhi; https://www.brandchutney.agency/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "performance marketing agency in delhi",
+      "vol": 390,
+      "geo": "India phrase",
+      "diff": 8,
+      "source": "https://muffinmedia.co/digital-marketing-agency/gurugram; https://www.brandchutney.agency/digital-marketing-agency-delhi; https://www.brandchutney.agency/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "digital marketing agency",
+      "vol": 6600,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "digital marketing agency in delhi",
+      "vol": 4400,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "seo services in delhi",
+      "vol": 3600,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "website development company in delhi",
+      "vol": 3600,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "seo company in delhi",
+      "vol": 1900,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "digital marketing services in delhi",
+      "vol": 720,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "social media marketing agency in delhi",
+      "vol": 720,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "google ads agency in delhi",
+      "vol": 320,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "local seo services in delhi",
+      "vol": 210,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "digital marketing agency",
+      "vol": 1600,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "digital marketing agency in noida",
+      "vol": 880,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "seo company in noida",
+      "vol": 880,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "seo services in noida",
+      "vol": 720,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "website development company in noida",
+      "vol": 720,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "digital marketing company in noida",
+      "vol": 720,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "best digital marketing agency in noida",
+      "vol": 720,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "digital marketing services in noida",
+      "vol": 260,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "website designing company in noida",
+      "vol": 260,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "social media marketing agency in noida",
+      "vol": 110,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "app development company",
+      "vol": 5400,
+      "geo": "India",
+      "cpc": [
+        53.52,
+        270.51
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "shopify developer",
+      "vol": 3600,
+      "geo": "India",
+      "cpc": [
+        37.23,
+        235.75
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "seo company",
+      "vol": 4400,
+      "geo": "India",
+      "cpc": [
+        32.72,
+        204.7
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "performance marketing agency",
+      "vol": 3600,
+      "geo": "India",
+      "cpc": [
+        46.32,
+        200.4
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "google ads agency",
+      "vol": 1600,
+      "geo": "India",
+      "cpc": [
+        40.06,
+        194.14
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "local seo services",
+      "vol": 1900,
+      "geo": "India",
+      "cpc": [
+        32.72,
+        186.95
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "seo services",
+      "vol": 27100,
+      "geo": "India",
+      "cpc": [
+        34.14,
+        173.86
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "website development company",
+      "vol": 9900,
+      "geo": "India",
+      "cpc": [
+        38.13,
+        156.29
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "software development company",
+      "vol": 6600,
+      "geo": "India",
+      "cpc": [
+        41.38,
+        155.14
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "digital marketing services",
+      "vol": 14800,
+      "geo": "India",
+      "cpc": [
+        21.2,
+        147.15
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "website design company",
+      "vol": 4400,
+      "geo": "India",
+      "cpc": [
+        34.21,
+        141.5
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "ecommerce website development",
+      "vol": 1300,
+      "geo": "India",
+      "cpc": [
+        28.96,
+        129.25
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "digital marketing agency",
+      "vol": 49500,
+      "geo": "India",
+      "cpc": [
+        19.62,
+        113.9
+      ],
+      "source": "https://veridiancode.com/guides/google-ads-cost-india"
+    },
+    {
+      "keyword": "hospital crm",
+      "vol": "2900",
+      "geo": "India",
+      "source": "https://tieloom.com/research/crm-search-2026"
+    },
+    {
+      "keyword": "crm for real estate",
+      "vol": "2400",
+      "geo": "India",
+      "source": "https://tieloom.com/research/crm-search-2026"
+    },
+    {
+      "keyword": "real estate crm software",
+      "vol": "1600",
+      "geo": "India",
+      "source": "https://tieloom.com/research/crm-search-2026"
+    },
+    {
+      "keyword": "lead management system",
+      "vol": "1300",
+      "geo": "India",
+      "source": "https://tieloom.com/research/crm-search-2026"
+    },
+    {
+      "keyword": "ai crm",
+      "vol": "880",
+      "geo": "India",
+      "source": "https://tieloom.com/research/crm-search-2026"
+    },
+    {
+      "keyword": "crm for small business",
+      "vol": "880",
+      "geo": "India",
+      "source": "https://tieloom.com/research/crm-search-2026"
+    },
+    {
+      "keyword": "web design cost in india",
+      "vol": "1,000–10,000",
+      "diff": 35,
+      "geo": "India",
+      "source": "https://shariitech.com/seo/keyword-research-indian-websites-2026/"
+    },
+    {
+      "keyword": "digital marketing agency in noida sector 63",
+      "vol": 90,
+      "diff": null,
+      "geo": "Noida local",
+      "source": "https://veridiancode.com/digital-marketing-agency-noida"
+    },
+    {
+      "keyword": "digital marketing agency in rohini",
+      "vol": 320,
+      "diff": null,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "digital marketing agency in dwarka",
+      "vol": 260,
+      "diff": null,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "digital marketing agency in south delhi",
+      "vol": 260,
+      "diff": null,
+      "geo": "Delhi local",
+      "source": "https://veridiancode.com/digital-marketing-agency-delhi"
+    },
+    {
+      "keyword": "seo agency mumbai",
+      "vol": 8100,
+      "diff": null,
+      "geo": "India",
+      "source": "https://elgrith.com/seo-company/mumbai"
+    },
+    {
+      "keyword": "digital marketing agency mumbai",
+      "vol": 4400,
+      "diff": null,
+      "geo": "India",
+      "source": "https://elgrith.com/seo-company/mumbai"
+    },
+    {
+      "keyword": "website development company in mumbai",
+      "vol": 1600,
+      "diff": null,
+      "geo": "India",
+      "source": "https://elgrith.com/seo-company/mumbai"
+    },
+    {
+      "keyword": "app development company mumbai",
+      "vol": 880,
+      "diff": null,
+      "geo": "India",
+      "source": "https://elgrith.com/seo-company/mumbai"
+    }
+  ],
+  "compound_keyword_patterns": [
+    "social media marketing agency / management",
+    "dukaan / business ke liye website banwani hai",
+    "website banwane wali company delhi / noida mein",
+    "website designing company in noida sector 62/63",
+    "website for clinic/coaching institute/restaurant/real estate in delhi ncr",
+    "android app for coaching institute/clinic/delivery business",
+    "shopify store setup in delhi/noida",
+    "shopify cod / rto reduction setup india",
+    "billing/inventory software for [trade] india",
+    "dealer/distributor portal development",
+    "school/clinic management software development",
+    "crm for clinic/hospital",
+    "lead follow-up automation for real estate/coaching",
+    "invoice/payment reminder automation whatsapp",
+    "seo for ecommerce/shopify store india",
+    "digital marketing agency in …",
+    "seo services cost / price in india",
+    "digital marketing cost in india / in delhi",
+    "crm software cost / price in india"
+  ],
+  "imported_candidates": 191
+}

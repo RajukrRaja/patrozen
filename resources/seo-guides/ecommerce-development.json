@@ -90,6 +90,13 @@
         "How will the result be checked? Use the acceptance criteria established for the actual workstreams and test representative normal and exceptional scenarios. Success measures such as checkout completion, order accuracy and product discoverability help assess the impact after release. The tests establish agreed behavior; they do not guarantee a future business result.",
         "What should we include in our enquiry? A short description of your business, the issue you want to address, the current tools and the desired outcome is enough for the first conversation. If you already have relevant examples or reports, mention that they are available. Do not include confidential customer records or credentials in the initial form."
       ]
+    },
+    {
+      "title": "Ecommerce website planning for small businesses and D2C brands",
+      "paragraphs": [
+        "An ecommerce website for a D2C brand should start with how the catalog is organized, how visitors compare products, and how the team handles inventory, delivery and returns. For a small business exploring online selling, compare the operating responsibilities and recurring fees of a managed store with those of a custom solution.",
+        "An ecommerce website development estimate should explain product loading, payment and shipping setup, mobile checkout testing, order administration, and which third-party subscriptions are excluded. A clear scope lets the owner compare proposals without relying on a headline price alone."
+      ]
     }
   ],
   "flow": [
@@ -118,5 +125,5 @@
       "check": "reconcile test orders and stock changes"
     }
   ],
-  "wordCount": 2078
+  "wordCount": 2178
 }

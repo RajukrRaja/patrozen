@@ -98,6 +98,13 @@
         "How will the result be checked? Use the acceptance criteria established for the actual workstreams and test representative normal and exceptional scenarios. Success measures such as review acceptance, task time and measured output quality help assess the impact after release. The tests establish agreed behavior; they do not guarantee a future business result.",
         "What should we include in our enquiry? A short description of your business, the issue you want to address, the current tools and the desired outcome is enough for the first conversation. If you already have relevant examples or reports, mention that they are available. Do not include confidential customer records or credentials in the initial form."
       ]
+    },
+    {
+      "title": "AI chatbot integration for a business website",
+      "paragraphs": [
+        "Before choosing an AI chatbot, decide which customer questions can be answered from approved business information and which must go to a person. Useful scenarios include explaining service scope, collecting an enquiry brief and routing support questions. Avoid suggesting that AI can reliably invent a quotation or answer from unavailable records.",
+        "The cost of a website chatbot depends on the source material, integrations, expected usage, review controls and ongoing provider charges. Test sample questions, refusal and escalation behavior, and protection against disclosure of confidential data before considering automated replies."
+      ]
     }
   ],
   "flow": [
@@ -126,5 +133,5 @@
       "check": "confirm reviewer acceptance and rollback path"
     }
   ],
-  "wordCount": 2207
+  "wordCount": 2303
 }
