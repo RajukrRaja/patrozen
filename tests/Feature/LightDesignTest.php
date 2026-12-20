@@ -105,56 +105,33 @@ class LightDesignTest extends TestCase
         }
     }
 
-    public function test_homepage_uses_five_distinct_compact_webp_banners(): void
+    public function test_homepage_uses_clean_single_hero_without_slider(): void
     {
         $response = $this->get('/')->assertOk();
         $document = new \DOMDocument();
         $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
         $xpath = new \DOMXPath($document);
-        $images = $xpath->query('//*[@data-pz-hero-slide]/img');
-        $this->assertSame(5, $images->length);
-        $this->assertSame(0, $xpath->query('//canvas[@data-pz-canvas]')->length);
+        $this->assertSame(0, $xpath->query('//*[@data-pz-hero-slide]')->length);
+        $this->assertSame(0, $xpath->query('//*[@data-pz-hero-slider]')->length);
+        $hero = $xpath->query('//section[contains(concat(" ", normalize-space(@class), " "), " pz-hero-clean ")]');
+        $this->assertSame(1, $hero->length);
+        $h1 = $xpath->query('.//h1', $hero->item(0));
+        $this->assertSame(1, $h1->length);
+        $this->assertStringContainsString('Website Development Company in', $h1->item(0)->textContent);
+        $this->assertStringContainsString('Noida, India', $h1->item(0)->textContent);
+        $images = $xpath->query('.//img', $hero->item(0));
+        $this->assertSame(1, $images->length);
+        $image = $images->item(0);
+        $this->assertSame(asset('images/banners/corporate-website-development.webp'), $image->getAttribute('src'));
+        $this->assertNotEmpty($image->getAttribute('alt'));
+        $this->assertSame('high', $image->getAttribute('fetchpriority'));
+        $this->assertFileExists(public_path('images/banners/corporate-website-development.webp'));
         $this->assertSame(1, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
-        $names = ['website-development', 'mobile-app-development', 'shopify-development', 'ai-automation', 'seo-digital-marketing'];
-        $hashes = [];
-        foreach ($names as $index => $name) {
-            $path = 'images/banners/corporate-'.$name.'.webp';
-            $image = $images->item($index);
-            $this->assertSame(asset($path), $image->getAttribute('src'));
-            $this->assertNotEmpty($image->getAttribute('alt'));
-            $this->assertSame('1920', $image->getAttribute('width'));
-            $this->assertSame('640', $image->getAttribute('height'));
-            $this->assertFileExists(public_path($path));
-            $this->assertSame([1920, 640, IMAGETYPE_WEBP], array_slice(getimagesize(public_path($path)), 0, 3));
-            $this->assertLessThan(100000, filesize(public_path($path)));
-            foreach ([640, 960] as $width) {
-                $variant = 'images/banners/corporate-'.$name.'-'.$width.'.webp';
-                $this->assertFileExists(public_path($variant));
-                $this->assertSame($width, getimagesize(public_path($variant))[0]);
-                $this->assertLessThan(30000, filesize(public_path($variant)));
-                $this->assertStringContainsString(asset($variant).' '.$width.'w', $image->getAttribute('srcset'));
-            }
-            $hashes[] = hash_file('sha256', public_path($path));
-            $this->assertSame($index === 0 ? 'high' : 'lazy', $image->getAttribute($index === 0 ? 'fetchpriority' : 'loading'));
-        }
-        $this->assertCount(5, array_unique($hashes));
-        $slugs = ['website-development', 'mobile-app-development', 'shopify-development', 'ai-integration', 'seo-services'];
-        $slides = $xpath->query('//*[@data-pz-hero-slide]');
-        foreach ($slugs as $index => $slug) {
-            $slide = $slides->item($index);
-            $destination = $xpath->query('.//a[@data-pz-banner-destination]', $slide);
-            $quote = $xpath->query('.//a[@data-open-lead]', $slide);
-            $chips = $xpath->query('.//div[contains(concat(" ", normalize-space(@class), " "), " pz-hero-banner-chips ")]/a', $slide);
-            $this->assertSame(1, $destination->length);
-            $this->assertSame(route('services.show', $slug), $destination->item(0)->getAttribute('href'));
-            $this->assertSame(1, $quote->length);
-            $this->assertSame(route('contact'), $quote->item(0)->getAttribute('href'));
-            $this->assertCount(3, $chips);
-            foreach ($chips as $chip) {
-                $this->assertStringStartsWith(url('/services/'), $chip->getAttribute('href'));
-            }
-            $this->assertFileDoesNotExist(public_path('images/banners/'.$names[$index].'.webp'));
-        }
+        $quote = $xpath->query('.//a[@data-open-lead]', $hero->item(0));
+        $this->assertSame(1, $quote->length);
+        $this->assertSame(route('contact'), $quote->item(0)->getAttribute('href'));
+        $this->assertSame(1, $xpath->query('.//a[@href="'.route('services.index').'"]', $hero->item(0))->length);
+        $this->assertSame(1, $xpath->query('.//a[@href="'.route('noida').'"]', $hero->item(0))->length);
     }
 
     public function test_homepage_has_search_metadata_and_descriptive_image_alts(): void

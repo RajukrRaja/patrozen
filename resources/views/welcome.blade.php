@@ -26,7 +26,7 @@
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website development company in Noida, India offering website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.', 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
-<link rel="preload" as="image" href="{{ asset('images/banners/corporate-website-development.webp') }}" imagesrcset="{{ asset('images/banners/corporate-website-development-640.webp') }} 640w, {{ asset('images/banners/corporate-website-development-960.webp') }} 960w, {{ asset('images/banners/corporate-website-development.webp') }} 1920w" imagesizes="(max-width: 1800px) 100vw, 1800px" fetchpriority="high">
+<link rel="preload" as="image" href="{{ asset('images/banners/corporate-website-development.webp') }}" imagesrcset="{{ asset('images/banners/corporate-website-development-640.webp') }} 640w, {{ asset('images/banners/corporate-website-development-960.webp') }} 960w, {{ asset('images/banners/corporate-website-development.webp') }} 1920w" imagesizes="(max-width: 820px) 100vw, 560px" fetchpriority="high">
 <link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=5">
 @php
     $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
@@ -66,7 +66,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-10">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-11">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=7">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
@@ -78,42 +78,30 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <button type="button" class="pz-motion-accessible" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button>
 @include('public.partials.navigation')
 <main id="main">
-  <section class="pz-hero pz-motion-scene" id="top">
- <div class="pz-hero-grid pz-hero-full">
-  <h1 class="pz-hero-sr-heading">Website Development Company in Noida, India — Patrozen</h1>
-  <div class="pz-hero-slider" tabindex="0" data-pz-hero-slider role="region" aria-roledescription="carousel" aria-label="Featured Patrozen services">
-   @php
-    $featuredHeroServices = [
-     ['website-development','Web development','Website Design & Development','Build a better online experience','Patrozen is a website development company in Noida, India building responsive websites, custom web applications and content platforms around your goals.','corporate-website-development','Illustrative corporate portrait beside responsive website design previews','#4de2c4','#3ccfa9',['wordpress-development'=>'WordPress','laravel-development'=>'Laravel','custom-software-development'=>'Custom software']],
-     ['mobile-app-development','Application development','Mobile Application Development','Launch your next mobile app','Design customer-friendly apps and connected workflows for phones and tablets.','corporate-mobile-app-development','Illustrative corporate portrait with smartphone application previews','#78caff','#63a9ef',['custom-software-development'=>'Custom applications','crm-solutions'=>'CRM integrations','workflow-automation'=>'Connected workflows']],
-     ['shopify-development','Ecommerce development','Shopify & Ecommerce Stores','Turn browsing into buying','Build a store with product discovery, reliable checkout and straightforward management.','corporate-shopify-development','Illustrative corporate portrait with ecommerce storefront and product packaging','#a8e46c','#78c753',['ecommerce-development'=>'Ecommerce stores','ecommerce-seo'=>'Ecommerce SEO','wordpress-development'=>'WordPress stores']],
-     ['ai-integration','Business automation','AI & Workflow Automation','Make everyday work simpler','Connect your CRM, applications and business processes with practical automation.','corporate-ai-automation','Illustrative corporate portrait with a connected business workflow interface','#b5abff','#8f9aef',['workflow-automation'=>'Workflow automation','crm-solutions'=>'CRM solutions','custom-software-development'=>'Custom systems']],
-     ['seo-services','Search & marketing','SEO & Digital Marketing Solutions','Get found by the right audience','Improve search visibility with technical SEO, useful content and thoughtful digital campaigns.','corporate-seo-digital-marketing','Illustrative corporate portrait beside a search analysis dashboard','#ffd383','#eebc68',['technical-seo'=>'Technical SEO','local-seo'=>'Local SEO','digital-marketing'=>'Digital marketing']],
-    ];
-   @endphp
-   <div class="pz-hero-slide-stage" id="pz-hero-slides">
-    @foreach($featuredHeroServices as $heroService)
-    <article class="pz-hero-banner" data-pz-hero-slide id="pz-hero-slide-{{ $loop->iteration }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ count($featuredHeroServices) }}: {{ $heroService[1] }}" style="--pz-banner-accent:{{ $heroService[7] }};--pz-banner-secondary:{{ $heroService[8] }}" @unless($loop->first) hidden @endunless>
-     <img src="{{ asset('images/banners/'.$heroService[5].'.webp') }}" alt="{{ $heroService[6] }}" width="1920" height="640" srcset="{{ asset('images/banners/'.$heroService[5].'-640.webp') }} 640w, {{ asset('images/banners/'.$heroService[5].'-960.webp') }} 960w, {{ asset('images/banners/'.$heroService[5].'.webp') }} 1920w" sizes="(max-width: 1800px) 100vw, 1800px" @if($loop->first) fetchpriority="high" @else loading="lazy" fetchpriority="low" @endif decoding="async">
-     <div class="pz-hero-banner-copy">
-      <p class="pz-hero-banner-label">{{ $heroService[1] }}</p>
-      <h2>{{ $heroService[2] }}</h2>
-      <p class="pz-hero-banner-tagline">{{ $heroService[3] }}</p>
-      <div class="pz-hero-banner-chips" aria-label="{{ $heroService[1] }} specialties">@foreach($heroService[9] as $slug=>$label)<a href="{{ route('services.show',$slug) }}">{{ $label }}</a>@endforeach</div>
-      <p class="pz-hero-banner-description">{{ $heroService[4] }}</p>
-      <div class="pz-hero-banner-actions">
-       <a href="{{ route('contact') }}" class="pz-hero-banner-link pz-hero-banner-quote" data-open-lead data-lead-purpose="{{ $heroService[2] }}">Request a quote</a>
-       <a href="{{ route('services.show',$heroService[0]) }}" class="pz-hero-banner-link pz-hero-banner-explore" data-pz-banner-destination>Explore {{ strtolower($heroService[1]) }}</a>
-      </div>
+  <section class="pz-hero pz-hero-clean" id="top">
+   <div class="shell pz-hero-clean-grid">
+    <div class="pz-hero-clean-copy">
+     <p class="pz-kicker">Patrozen &middot; Noida, Delhi NCR</p>
+     <h1>Website Development Company in <em>Noida, India</em> — Patrozen</h1>
+     <p class="pz-hero-clean-sub">We build websites, mobile apps, Shopify stores, CRM and automation for growing businesses — designed around your goals, not a one-size-fits-all package.</p>
+     <div class="pz-hero-clean-actions">
+      <a href="{{ route('contact') }}" class="btn btn-primary" data-open-lead data-lead-purpose="Website development">Discuss your project</a>
+      <a href="{{ route('services.index') }}" class="btn btn-outline">View services</a>
      </div>
-    </article>
-    @endforeach
+     <ul class="pz-hero-clean-points">
+      <li><a href="{{ route('services.show','website-development') }}">Website development</a></li>
+      <li><a href="{{ route('services.show','mobile-app-development') }}">Mobile apps</a></li>
+      <li><a href="{{ route('services.show','shopify-development') }}">Shopify stores</a></li>
+      <li><a href="{{ route('services.show','seo-services') }}">SEO &amp; marketing</a></li>
+      <li><a href="{{ route('noida') }}">Patrozen in Noida</a></li>
+     </ul>
+    </div>
+    <figure class="pz-hero-clean-visual">
+     <img src="{{ asset('images/banners/corporate-website-development.webp') }}" alt="Illustrative corporate portrait beside responsive website design previews" width="960" height="640" srcset="{{ asset('images/banners/corporate-website-development-640.webp') }} 640w, {{ asset('images/banners/corporate-website-development-960.webp') }} 960w, {{ asset('images/banners/corporate-website-development.webp') }} 1920w" sizes="(max-width: 820px) 100vw, 560px" fetchpriority="high" decoding="async">
+     <figcaption>Websites, apps, ecommerce, automation &amp; SEO — one team.</figcaption>
+    </figure>
    </div>
-   <p class="pz-hero-slide-status" data-pz-hero-status aria-live="polite" aria-atomic="true"></p>
-   <noscript><p>Explore: @foreach($featuredHeroServices as $heroService)<a href="{{ route('services.show',$heroService[0]) }}">{{ $heroService[1] }}</a>@unless($loop->last) · @endunless @endforeach</p></noscript>
-  </div>
- </div>
- </section>
+  </section>
   <section class="shell pz-discovery" id="solution-finder">
  <div class="pz-center"><h2>Explore <em>our development services</em></h2><p>Choose a capability to discover the right solution.</p></div>
  <div class="pz-filter" data-pz-filter="solution-panels" hidden aria-label="Development service categories">@foreach($offerings as $offering)<button type="button" data-value="{{ $offering['image'] }}" aria-pressed="false"><span aria-hidden="true">{{ ['development'=>'⌘','commerce'=>'◈','automation'=>'✦','marketing'=>'◎'][$offering['image']] }}</span>{{ ['development'=>'Web & apps','commerce'=>'Ecommerce','automation'=>'Automation & AI','marketing'=>'Digital marketing'][$offering['image']] }}</button>@endforeach</div>
@@ -325,6 +313,5 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261220-10"></script>
 <script defer src="{{ asset('js/agency-motion.js') }}?v=5"></script>
-<script defer src="{{ asset('js/agency-hero.js') }}?v=4"></script>
 </body>
 </html>
