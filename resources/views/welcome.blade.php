@@ -26,7 +26,7 @@
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website development company in Noida, India offering website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.', 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
-<link rel="preload" as="image" href="{{ asset('images/banners/corporate-website-development.webp') }}" imagesrcset="{{ asset('images/banners/corporate-website-development-640.webp') }} 640w, {{ asset('images/banners/corporate-website-development-960.webp') }} 960w, {{ asset('images/banners/corporate-website-development.webp') }} 1920w" imagesizes="(max-width: 820px) 100vw, 560px" fetchpriority="high">
+<link rel="preload" as="image" href="{{ asset('images/agency/hero-studio-960.webp') }}" imagesrcset="{{ asset('images/agency/hero-studio-640.webp') }} 640w, {{ asset('images/agency/hero-studio-960.webp') }} 960w, {{ asset('images/agency/hero-studio-1536.webp') }} 1536w" imagesizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1400px) 48vw, 680px" fetchpriority="high">
 <link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=5">
 @php
     $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
@@ -66,9 +66,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-11">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-12">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=7">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=8">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
 @php $faqSchema=['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>collect($faqs)->map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]])->all()]; @endphp
 <script type="application/ld+json">{!! json_encode($faqSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
@@ -78,28 +78,28 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <button type="button" class="pz-motion-accessible" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button>
 @include('public.partials.navigation')
 <main id="main">
-  <section class="pz-hero pz-hero-clean" id="top">
+  <section class="pz-hero pz-hero-clean" id="top" aria-labelledby="pz-hero-title">
    <div class="shell pz-hero-clean-grid">
     <div class="pz-hero-clean-copy">
-     <p class="pz-kicker">Patrozen &middot; Noida, Delhi NCR</p>
-     <h1>Website Development Company in <em>Noida, India</em> — Patrozen</h1>
-     <p class="pz-hero-clean-sub">We build websites, mobile apps, Shopify stores, CRM and automation for growing businesses — designed around your goals, not a one-size-fits-all package.</p>
+     <h1 id="pz-hero-title">Website Development Company in <em>Noida, India</em></h1>
+     <p class="pz-hero-clean-sub">Build a better digital business with custom websites, mobile apps, Shopify stores, CRM, AI automation and SEO.</p>
      <div class="pz-hero-clean-actions">
       <a href="{{ route('contact') }}" class="btn btn-primary" data-open-lead data-lead-purpose="Website development">Discuss your project</a>
       <a href="{{ route('services.index') }}" class="btn btn-outline">View services</a>
      </div>
-     <ul class="pz-hero-clean-points">
+    </div>
+    <figure class="pz-hero-clean-visual">
+     <img src="{{ asset('images/agency/hero-studio-960.webp') }}" alt="Illustrative workspace with a responsive ecommerce design on a desktop monitor, laptop and phone" width="960" height="640" srcset="{{ asset('images/agency/hero-studio-640.webp') }} 640w, {{ asset('images/agency/hero-studio-960.webp') }} 960w, {{ asset('images/agency/hero-studio-1536.webp') }} 1536w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1400px) 48vw, 680px" fetchpriority="high" decoding="async">
+    </figure>
+   </div>
+   <div class="shell pz-hero-services">
+    <ul class="pz-hero-clean-points" aria-label="Explore Patrozen services">
       <li><a href="{{ route('services.show','website-development') }}">Website development</a></li>
       <li><a href="{{ route('services.show','mobile-app-development') }}">Mobile apps</a></li>
       <li><a href="{{ route('services.show','shopify-development') }}">Shopify stores</a></li>
       <li><a href="{{ route('services.show','seo-services') }}">SEO &amp; marketing</a></li>
       <li><a href="{{ route('noida') }}">Patrozen in Noida</a></li>
-     </ul>
-    </div>
-    <figure class="pz-hero-clean-visual">
-     <img src="{{ asset('images/banners/corporate-website-development.webp') }}" alt="Illustrative corporate portrait beside responsive website design previews" width="960" height="640" srcset="{{ asset('images/banners/corporate-website-development-640.webp') }} 640w, {{ asset('images/banners/corporate-website-development-960.webp') }} 960w, {{ asset('images/banners/corporate-website-development.webp') }} 1920w" sizes="(max-width: 820px) 100vw, 560px" fetchpriority="high" decoding="async">
-     <figcaption>Websites, apps, ecommerce, automation &amp; SEO — one team.</figcaption>
-    </figure>
+    </ul>
    </div>
   </section>
   <section class="shell pz-discovery" id="solution-finder">
