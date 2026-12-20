@@ -48,7 +48,7 @@
         ],
     ];
     $pzNavigation['collaboration'] = [
-        'label'=>'Business Collaboration','route'=>'contact','active'=>['contact','how-we-work'],'heading'=>'Start a project','intro'=>'',
+        'label'=>'Collaboration','route'=>'contact','active'=>['how-we-work'],'heading'=>'Start a project','intro'=>'',
         'groups'=>[
             ['title'=>'Start together','route'=>'contact','links'=>[['Start a project','contact'],['Request a consultation','contact'],['Discuss a budget','pricing'],['Our process','how-we-work']]],
             ['title'=>'Work with us','route'=>'portfolio','links'=>[['Case studies','case-studies.index'],['Our portfolio','portfolio'],['Client feedback','testimonials'],['Meet our team','team.index'],['Partnership enquiry','contact']]],
@@ -88,8 +88,8 @@
                     </div>
                 </details>
             @endforeach
-            <a class="pz-nav-link{{ request()->routeIs('pricing') ? ' is-current' : '' }}" href="{{ route('pricing') }}">Pricing</a>
-            <a class="pz-nav-link{{ request()->routeIs('contact') ? ' is-current' : '' }}" href="{{ route('contact') }}">Contact</a>
+            <a class="pz-nav-link{{ request()->routeIs('pricing') ? ' is-current' : '' }}" href="{{ route('pricing') }}" @if(request()->routeIs('pricing')) aria-current="page" @endif>Pricing</a>
+            <a class="pz-nav-link{{ request()->routeIs('contact') ? ' is-current' : '' }}" href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact</a>
             <div class="pz-mobile-nav-actions">
                 @auth <a class="pz-nav-start" href="{{ route('dashboard') }}">Dashboard</a> @else <a href="{{ route('login') }}">Sign in</a><a class="pz-nav-start" href="{{ route('register') }}">Get started</a> @endauth
             </div>
