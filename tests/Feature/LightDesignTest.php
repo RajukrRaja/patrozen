@@ -121,6 +121,9 @@ class LightDesignTest extends TestCase
         $this->assertStringContainsString('Noida, India', $h1->item(0)->textContent);
         $this->assertStringContainsString('Your business,', $h1->item(0)->textContent);
         $this->assertSame(2, $xpath->query('.//canvas[@aria-hidden="true"]', $hero->item(0))->length);
+        $this->assertSame(1, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-copy ")]//h1', $hero->item(0))->length);
+        $this->assertSame(2, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-visual ")]//canvas', $hero->item(0))->length);
+        $this->assertSame(0, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-copy ")]//canvas', $hero->item(0))->length);
         $this->assertSame(1, $xpath->query('.//*[@data-pz-hero-words]', $hero->item(0))->length);
         $this->assertSame(0, $xpath->query('.//img', $hero->item(0))->length);
         $this->assertSame(0, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
