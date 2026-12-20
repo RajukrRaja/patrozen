@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\BlogPost;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -118,5 +119,39 @@ class BlogPublisherTest extends TestCase
         $this->postJson('/api/blog-publisher/manual', $different)->assertCreated()
             ->assertJsonPath('quota.published_today', 2)->assertJsonPath('quota.manual_remaining', 3);
         $this->assertDatabaseCount('blog_posts', 2);
+    }
+
+    public function test_admin_settings_control_both_automatic_and_manual_api_limits(): void
+    {
+        $admin = User::factory()->create(['role' => 'admin', 'status' => 'active']);
+        $client = User::factory()->create(['role' => 'client', 'status' => 'active']);
+        $endpoint = route('admin.blog.publishing-settings');
+        $this->actingAs($client)->putJson($endpoint, ['manual_limit' => 2, 'automatic_limit' => 2])->assertForbidden();
+        $this->actingAs($admin)->get('/admin/blog')->assertOk()->assertSee('MCP publishing settings');
+        $this->putJson($endpoint, ['manual_limit' => 21, 'automatic_limit' => -1])->assertUnprocessable();
+        $this->put($endpoint, ['manual_limit' => 2, 'automatic_limit' => 2])->assertRedirect(route('admin.blog.index'));
+        $this->assertDatabaseHas('blog_publisher_settings', ['id' => 1, 'manual_limit' => 2, 'automatic_limit' => 2]);
+        $this->withToken(self::TOKEN)->getJson('/api/blog-publisher/status')->assertOk()
+            ->assertJsonPath('quota.manual_limit', 2)->assertJsonPath('quota.automatic_limit', 2);
+
+        $first = $this->payload('A first automatic product guide');
+        $first['focus_keyword'] = 'first automatic product topic';
+        $second = $this->payload('A second automatic product guide');
+        $second['focus_keyword'] = 'second automatic product topic';
+        $a = $this->postJson('/api/blog-publisher/daily', $first)->assertCreated()->json('article.slug');
+        $b = $this->postJson('/api/blog-publisher/daily', $second)->assertCreated()->assertJsonPath('quota.automatic_remaining', 0)->json('article.slug');
+        $this->assertNotSame($a, $b);
+        $this->postJson('/api/blog-publisher/daily', $first)->assertOk()
+            ->assertJsonPath('created', false)->assertJsonPath('article.slug', $a);
+        $this->postJson('/api/blog-publisher/daily', $this->payload('Third automatic article'))->assertStatus(429);
+        $this->postJson('/api/blog-publisher/manual', $this->payload('A manual checkout article'))->assertCreated()
+            ->assertJsonPath('quota.manual_remaining', 1);
+        $this->getJson('/api/blog-publisher/status')->assertOk()->assertJsonCount(2, 'automatic_articles')
+            ->assertJsonPath('quota.published_today', 3);
+        $this->put($endpoint, ['manual_limit' => 0, 'automatic_limit' => 0])->assertRedirect();
+        $data = $this->payload('New distinct manual article');
+        $data['focus_keyword'] = 'new distinct topic';
+        $this->postJson('/api/blog-publisher/manual', $data)->assertStatus(429);
+        $this->assertDatabaseCount('blog_posts', 3);
     }
 }
