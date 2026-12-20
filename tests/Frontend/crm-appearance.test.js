@@ -6,7 +6,7 @@ import test from 'node:test';
 const source = readFileSync(new URL('../../public/js/crm-appearance.js', import.meta.url), 'utf8');
 const module = { exports: {} };
 vm.runInNewContext(source, { module });
-const { palette, defaults, derive, contrast, normalize } = module.exports;
+const { palette, defaults, derive, contrast, normalize, advancedGroups, advancedSettings, buildAdvancedCss, normalizeAdvanced, optionDatasetKey } = module.exports;
 
 test('contains 64 distinct named presets grouped into eight color families', () => {
     assert.equal(palette.length, 64);
@@ -152,4 +152,137 @@ test('renders the palette controls, applies a selection and resets the workspace
     assert.equal(doc.documentElement.dataset.crmDensity, 'compact');
     assert.equal(name.textContent, 'Ocean teal');
     assert.equal(JSON.parse(saved.get('patrozen-crm-appearance-v1')).accent, 'ocean-teal');
+});
+
+test('advanced settings have unique safe identifiers, mapped options and generated CSS', () => {
+    assert.equal(advancedSettings.length, 152);
+    assert.equal(advancedGroups.length, 11);
+    assert.equal(new Set(advancedSettings.map(setting => setting.id)).size, advancedSettings.length);
+    const css = readFileSync(new URL('../../public/css/crm-appearance-options.css', import.meta.url), 'utf8');
+    assert.equal(css, buildAdvancedCss());
+    const keys = new Set();
+    for (const setting of advancedSettings) {
+        assert.match(setting.id, /^[a-z][a-z0-9-]+$/);
+        assert.ok(setting.label && setting.selector.startsWith('&'));
+        assert.ok(setting.options.length >= 1);
+        assert.equal(new Set(setting.options.map(option => option.id)).size, setting.options.length);
+        assert.ok(!keys.has(optionDatasetKey(setting.id)));
+        keys.add(optionDatasetKey(setting.id));
+        for (const option of setting.options) {
+            assert.match(option.id, /^[a-z][a-z0-9-]*$/);
+            assert.notEqual(option.id, 'default');
+            assert.ok(css.includes('[data-crm-opt-' + setting.id + '="' + option.id + '"]'));
+            assert.equal(normalizeAdvanced({ [setting.id]: option.id })[setting.id], option.id);
+        }
+    }
+});
+
+test('advanced preferences reject unknown keys, CSS injection, invalid options and defaults', () => {
+    const clean = normalizeAdvanced(JSON.parse('{"sidebar-width":"wide","nav-radius":"default","heading-size":"<script>","unknown":"x","__proto__":{"polluted":true}}'));
+    assert.equal(JSON.stringify(clean), '{"sidebar-width":"wide"}');
+    assert.equal(JSON.stringify(normalizeAdvanced([])), '{}');
+    assert.equal(JSON.stringify(normalizeAdvanced(null)), '{}');
+    assert.equal(JSON.stringify(normalize({ accent: 'gold', advanced: { 'sidebar-width': 'wide' } }).advanced), '{"sidebar-width":"wide"}');
+});
+
+test('saved advanced preferences apply before paint and synchronize across tabs', () => {
+    let stored = JSON.stringify({ advanced: { 'sidebar-width': 'wide', 'table-text-size': 'large', 'bogus': 'anything' } });
+    const listeners = {};
+    const document = {
+        documentElement: { dataset: {}, style: { setProperty() {} } },
+        querySelectorAll: () => [],
+        addEventListener() {},
+    };
+    vm.runInNewContext(source, {
+        document,
+        localStorage: { getItem: () => stored },
+        window: { addEventListener: (event, handler) => { listeners[event] = handler; } },
+    });
+    assert.equal(document.documentElement.dataset.crmOptSidebarWidth, 'wide');
+    assert.equal(document.documentElement.dataset.crmOptTableTextSize, 'large');
+    assert.equal(document.documentElement.dataset.crmOptBogus, undefined);
+    stored = JSON.stringify({ advanced: { 'nav-radius': 'pill' } });
+    listeners.storage({ key: 'patrozen-crm-appearance-v1' });
+    assert.equal(document.documentElement.dataset.crmOptSidebarWidth, undefined);
+    assert.equal(document.documentElement.dataset.crmOptTableTextSize, undefined);
+    assert.equal(document.documentElement.dataset.crmOptNavRadius, 'pill');
+});
+
+test('advanced panel renders every setting, searches, persists, resets groups and resets all', () => {
+    function element(tag = 'div') {
+        return {
+            tag, children: [], dataset: {}, style: { setProperty() {} }, events: {},
+            hidden: false, open: false, value: '',
+            append(...children) { this.children.push(...children); },
+            replaceChildren(...children) { this.children = children; },
+            setAttribute() {},
+            addEventListener(type, callback) { this.events[type] = callback; },
+        };
+    }
+    const grid = element(), container = element(), search = element('input'), status = element('span'), reset = element('button');
+    const panel = element('details');
+    panel.querySelector = selector => ({
+        '[data-accent-grid]': grid, '[data-advanced-options]': container,
+        '[data-appearance-search]': search, '[data-appearance-status]': status,
+        '[data-appearance-reset]': reset,
+    })[selector] || null;
+    panel.querySelectorAll = () => [];
+    const events = {}, stored = new Map();
+    const walk = (node, condition) => node.children.flatMap(child => [
+        ...(condition(child) ? [child] : []), ...walk(child, condition),
+    ]);
+    const document = {
+        documentElement: { dataset: {}, style: { setProperty() {} } },
+        createElement: element, createDocumentFragment: () => element('fragment'),
+        addEventListener: (event, handler) => { events[event] = handler; },
+        querySelectorAll: selector => ({
+            '[data-appearance-panel]': [panel],
+            '[data-advanced-choice]': walk(container, node => node.tag === 'select'),
+        })[selector] || [],
+    };
+    vm.runInNewContext(source, {
+        document, localStorage: {
+            getItem: key => stored.get(key) ?? null,
+            setItem: (key, value) => stored.set(key, value),
+        },
+        window: { addEventListener() {} },
+    });
+    events.DOMContentLoaded();
+    const controls = walk(container, node => node.tag === 'select');
+    assert.equal(controls.length, advancedSettings.length);
+    assert.equal(container.children.length, advancedGroups.length);
+    assert.equal(status.textContent, '152 advanced settings');
+    for (const setting of advancedSettings) {
+        const control = controls.find(input => input.dataset.advancedChoice === setting.id);
+        assert.ok(control);
+        assert.equal(control.children.length, setting.options.length + 1);
+        assert.equal(control.children[0].value, 'default');
+    }
+    const sidebar = controls.find(input => input.dataset.advancedChoice === 'sidebar-width');
+    const table = controls.find(input => input.dataset.advancedChoice === 'table-row-height');
+    search.value = 'sidebar width';
+    search.events.input();
+    assert.equal(status.textContent, '2 matching settings');
+    assert.equal(container.children.filter(group => !group.hidden).length, 1);
+    assert.equal(container.children.filter(group => group.open).length, 1);
+    sidebar.value = 'wide';
+    sidebar.events.change();
+    table.value = 'spacious';
+    table.events.change();
+    assert.equal(document.documentElement.dataset.crmOptSidebarWidth, 'wide');
+    assert.equal(document.documentElement.dataset.crmOptTableRowHeight, 'spacious');
+    assert.equal(JSON.parse(stored.get('patrozen-crm-appearance-v1')).advanced['sidebar-width'], 'wide');
+    const group = container.children.find(group => group.open);
+    walk(group, node => node.tag === 'button')[0].events.click();
+    assert.equal(sidebar.value, 'default');
+    assert.equal(document.documentElement.dataset.crmOptSidebarWidth, undefined);
+    assert.equal(table.value, 'spacious');
+    search.value = '';
+    search.events.input();
+    assert.equal(status.textContent, '152 advanced settings');
+    assert.equal(container.children.filter(group => !group.hidden).length, advancedGroups.length);
+    reset.events.click();
+    assert.equal(table.value, 'default');
+    assert.equal(document.documentElement.dataset.crmOptTableRowHeight, undefined);
+    assert.equal(JSON.stringify(JSON.parse(stored.get('patrozen-crm-appearance-v1')).advanced), '{}');
 });

@@ -8,7 +8,7 @@
     <title>@yield('title') | Patrozen</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <script src="{{ asset('js/crm-theme.js') }}?v=2"></script>
-    <script src="{{ asset('js/crm-appearance.js') }}?v=1"></script>
+    <script src="{{ asset('js/crm-appearance.js') }}?v=2"></script>
     <link rel="stylesheet" href="{{ asset('css/crm-workspace.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/crm-auth.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/crm-polish.css') }}?v=1">

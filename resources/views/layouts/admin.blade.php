@@ -20,7 +20,7 @@
     <title>@yield('title', $workspaceTitle) | Patrozen</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <script src="{{ asset('js/crm-theme.js') }}?v=2"></script>
-    <script src="{{ asset('js/crm-appearance.js') }}?v=1"></script>
+    <script src="{{ asset('js/crm-appearance.js') }}?v=2"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -30,9 +30,10 @@
     <link rel="stylesheet" href="{{ asset('css/patrozen-light.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/crm-workspace.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/crm-compact.css') }}?v=2">
-    <link rel="stylesheet" href="{{ asset('css/crm-polish.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/crm-polish.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/crm-data-workspace.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/crm-studio.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/crm-appearance-options.css') }}?v=1">
 </head>
 @php
     $workspaceUser = auth()->user();

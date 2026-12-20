@@ -1,0 +1,313 @@
+/* Generated from crm-appearance.js: do not edit manually. */
+html[data-crm-opt-canvas-tint="accent-tint"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-canvas: color-mix(in srgb, var(--studio-surface) 92%, var(--crm-primary) 8%) !important; }
+html[data-crm-opt-canvas-tint="neutral"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-canvas: color-mix(in srgb, var(--studio-surface) 94%, var(--studio-ink) 6%) !important; }
+html[data-crm-opt-surface-tint="soft-tint"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-surface: color-mix(in srgb, Canvas 95%, var(--crm-primary) 5%) !important; }
+html[data-crm-opt-surface-tint="neutral"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-surface: Canvas !important; }
+html[data-crm-opt-border-tone="gentle"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-line: color-mix(in srgb, var(--studio-surface) 91%, var(--studio-ink) 9%) !important; }
+html[data-crm-opt-border-tone="defined"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-line: color-mix(in srgb, var(--studio-surface) 72%, var(--studio-ink) 28%) !important; }
+html[data-crm-opt-secondary-ink="stronger"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-secondary: var(--studio-ink) !important; }
+html[data-crm-opt-secondary-ink="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-secondary: color-mix(in srgb, var(--studio-ink) 83%, var(--studio-surface) 17%) !important; }
+html[data-crm-opt-nav-tint="match-cards"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-nav: var(--studio-surface) !important; }
+html[data-crm-opt-nav-tint="accent-wash"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-nav: color-mix(in srgb, var(--studio-surface) 91%, var(--crm-primary) 9%) !important; }
+html[data-crm-opt-nav-hover="accent"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-nav-hover: var(--crm-primary-soft) !important; }
+html[data-crm-opt-nav-hover="neutral"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-nav-hover: color-mix(in srgb, var(--studio-surface) 88%, var(--studio-ink) 12%) !important; }
+html[data-crm-opt-table-hover="accent"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-table-hover: var(--crm-primary-soft) !important; }
+html[data-crm-opt-table-hover="subtle"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-table-hover: color-mix(in srgb, var(--studio-surface) 94%, var(--studio-ink) 6%) !important; }
+html[data-crm-opt-page-link-style="underlined"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content .crm-text-link { text-decoration: underline !important; }
+html[data-crm-opt-page-link-style="plain"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content .crm-text-link { text-decoration: none !important; }
+html[data-crm-opt-selection-tone="brand"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content input:is([type=checkbox],[type=radio]) { accent-color: var(--crm-preset-button) !important; }
+html[data-crm-opt-selection-tone="neutral"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content input:is([type=checkbox],[type=radio]) { accent-color: var(--studio-secondary) !important; }
+html[data-crm-opt-canvas-pattern="dots"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-main { background-image: radial-gradient(var(--studio-line) 0.7px, transparent 0.7px) !important; background-size:16px 16px !important; }
+html[data-crm-opt-canvas-pattern="none"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-main { background-image: none !important; }
+html[data-crm-opt-font-family="system"] .crm-compact.crm-studio[data-workspace-role="admin"] { font-family: system-ui, sans-serif !important; }
+html[data-crm-opt-font-family="classic"] .crm-compact.crm-studio[data-workspace-role="admin"] { font-family: Arial, Helvetica, sans-serif !important; }
+html[data-crm-opt-font-family="humanist"] .crm-compact.crm-studio[data-workspace-role="admin"] { font-family: Trebuchet MS, system-ui, sans-serif !important; }
+html[data-crm-opt-base-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] { font-size: 12px !important; }
+html[data-crm-opt-base-size="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] { font-size: 14px !important; }
+html[data-crm-opt-base-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] { font-size: 15px !important; }
+html[data-crm-opt-base-line="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] { line-height: 1.35 !important; }
+html[data-crm-opt-base-line="relaxed"] .crm-compact.crm-studio[data-workspace-role="admin"] { line-height: 1.65 !important; }
+html[data-crm-opt-heading-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading h1,.crm-data-heading h1,.pm-heading h1,.ws-heading) { font-size: 21px !important; }
+html[data-crm-opt-heading-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading h1,.crm-data-heading h1,.pm-heading h1,.ws-heading) { font-size: 28px !important; }
+html[data-crm-opt-heading-size="extra-large"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading h1,.crm-data-heading h1,.pm-heading h1,.ws-heading) { font-size: 31px !important; }
+html[data-crm-opt-heading-weight="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading h1,.crm-data-heading h1,.pm-heading h1,.ws-heading) { font-weight: 550 !important; }
+html[data-crm-opt-heading-weight="bold"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading h1,.crm-data-heading h1,.pm-heading h1,.ws-heading) { font-weight: 750 !important; }
+html[data-crm-opt-heading-weight="heavy"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading h1,.crm-data-heading h1,.pm-heading h1,.ws-heading) { font-weight: 800 !important; }
+html[data-crm-opt-heading-spacing="natural"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading h1,.crm-data-heading h1,.pm-heading h1,.ws-heading) { letter-spacing: normal !important; }
+html[data-crm-opt-heading-spacing="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading h1,.crm-data-heading h1,.pm-heading h1,.ws-heading) { letter-spacing: -0.025em !important; }
+html[data-crm-opt-heading-spacing="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading h1,.crm-data-heading h1,.pm-heading h1,.ws-heading) { letter-spacing: 0.015em !important; }
+html[data-crm-opt-section-title-size="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-studio-board-heading h2,.crm-card-heading h2) { font-size: 14px !important; }
+html[data-crm-opt-section-title-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-studio-board-heading h2,.crm-card-heading h2) { font-size: 16px !important; }
+html[data-crm-opt-section-title-weight="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-studio-board-heading h2,.crm-card-heading h2) { font-weight: 550 !important; }
+html[data-crm-opt-section-title-weight="bold"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-studio-board-heading h2,.crm-card-heading h2) { font-weight: 750 !important; }
+html[data-crm-opt-section-title-case="sentence"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-studio-board-heading h2,.crm-card-heading h2) { text-transform: none !important; }
+html[data-crm-opt-section-title-case="uppercase"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-studio-board-heading h2,.crm-card-heading h2) { text-transform: uppercase !important; }
+html[data-crm-opt-numbers="proportional"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-metric strong,.crm-finance-value strong,.crm-data-table td[data-studio-number]) { font-variant-numeric: proportional-nums !important; }
+html[data-crm-opt-numbers="tabular"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-metric strong,.crm-finance-value strong,.crm-data-table td[data-studio-number]) { font-variant-numeric: tabular-nums !important; }
+@media (min-width: 961px) { html[data-crm-opt-workspace-width="narrow"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { max-width: 1200px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-workspace-width="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { max-width: 1600px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-workspace-width="full"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { max-width: none !important; } }
+@media (min-width: 961px) { html[data-crm-opt-workspace-padding-x="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { padding-inline: 16px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-workspace-padding-x="spacious"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { padding-inline: 32px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-workspace-padding-x="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { padding-inline: 40px !important; } }
+html[data-crm-opt-workspace-padding-y="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { padding-top: 10px !important; }
+html[data-crm-opt-workspace-padding-y="spacious"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { padding-top: 28px !important; }
+html[data-crm-opt-workspace-bottom="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { padding-bottom: 20px !important; }
+html[data-crm-opt-workspace-bottom="spacious"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content { padding-bottom: 48px !important; }
+html[data-crm-opt-page-heading-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading,.crm-data-heading) { margin-bottom: 8px !important; }
+html[data-crm-opt-page-heading-gap="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading,.crm-data-heading) { margin-bottom: 24px !important; }
+html[data-crm-opt-page-heading-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading,.crm-data-heading) { min-height: 30px !important; }
+html[data-crm-opt-page-heading-height="spacious"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-page-heading,.crm-data-heading) { min-height: 48px !important; }
+html[data-crm-opt-dashboard-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-dashboard { gap: 9px !important; }
+html[data-crm-opt-dashboard-gap="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-dashboard { gap: 24px !important; }
+html[data-crm-opt-widget-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-grid { gap: 8px !important; }
+html[data-crm-opt-widget-gap="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-grid { gap: 24px !important; }
+@media (min-width: 961px) { html[data-crm-opt-insight-columns="equal"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-insight-grid:not(:has(> [hidden])) { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; } }
+@media (min-width: 961px) { html[data-crm-opt-invoice-columns="equal"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-invoice-grid { grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important; } }
+@media (min-width: 961px) { html[data-crm-opt-sidebar-width="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-sidebar-width: 210px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-sidebar-width="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-sidebar-width: 264px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-sidebar-width="extra-wide"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-sidebar-width: 288px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-sidebar-rail="small"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-rail: 60px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-sidebar-rail="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-rail: 76px !important; } }
+html[data-crm-opt-sidebar-border="none"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-sidebar { border-right-width: 0px !important; }
+html[data-crm-opt-sidebar-border="strong"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-sidebar { border-right-width: 2px !important; }
+html[data-crm-opt-brand-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-brand { height: 56px !important; }
+html[data-crm-opt-brand-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-brand { height: 76px !important; }
+html[data-crm-opt-brand-mark-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-brand-mark { border-radius: 3px !important; }
+html[data-crm-opt-brand-mark-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-brand-mark { border-radius: 50% !important; }
+html[data-crm-opt-brand-title="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-brand-copy strong { font-size: 14px !important; }
+html[data-crm-opt-brand-title="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-brand-copy strong { font-size: 18px !important; }
+html[data-crm-opt-brand-subtitle="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-brand-copy small { font-size: 9px !important; }
+html[data-crm-opt-brand-subtitle="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-brand-copy small { font-size: 12px !important; }
+html[data-crm-opt-nav-inset="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-sidebar-navigation { padding-inline: 5px !important; }
+html[data-crm-opt-nav-inset="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-sidebar-navigation { padding-inline: 13px !important; }
+html[data-crm-opt-nav-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav { gap: 1px !important; }
+html[data-crm-opt-nav-gap="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav { gap: 5px !important; }
+html[data-crm-opt-nav-row-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) { min-height: 32px !important; }
+html[data-crm-opt-nav-row-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) { min-height: 44px !important; }
+html[data-crm-opt-nav-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) { border-radius: 2px !important; }
+html[data-crm-opt-nav-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) { border-radius: 18px !important; }
+html[data-crm-opt-nav-label-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) { font-size: 12px !important; }
+html[data-crm-opt-nav-label-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) { font-size: 14px !important; }
+html[data-crm-opt-nav-weight="regular"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) { font-weight: 450 !important; }
+html[data-crm-opt-nav-weight="bold"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) { font-weight: 650 !important; }
+html[data-crm-opt-nav-icon-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) > .bi:first-child { font-size: 13px !important; }
+html[data-crm-opt-nav-icon-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-compact-nav :is(summary,.crm-nav-direct a) > .bi:first-child { font-size: 18px !important; }
+html[data-crm-opt-submenu-font="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-children a { font-size: 11px !important; }
+html[data-crm-opt-submenu-font="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-children a { font-size: 13px !important; }
+html[data-crm-opt-submenu-space="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-children a { padding-block: 4px !important; }
+html[data-crm-opt-submenu-space="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-children a { padding-block: 10px !important; }
+html[data-crm-opt-submenu-guide="none"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-children { border-left-width: 0px !important; }
+html[data-crm-opt-submenu-guide="defined"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-children { border-left-width: 2px !important; }
+html[data-crm-opt-nav-active-marker="square"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-nav-direct a[aria-current],.crm-nav-disclosure.is-current > summary)::before { border-radius: 0 !important; }
+html[data-crm-opt-nav-active-marker="round"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-nav-direct a[aria-current],.crm-nav-disclosure.is-current > summary)::before { border-radius: 999px !important; }
+html[data-crm-opt-nav-section-style="natural"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-separator { text-transform: none !important; }
+html[data-crm-opt-nav-section-style="uppercase"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-separator { text-transform: uppercase !important; }
+html[data-crm-opt-nav-search-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-search input { border-radius: 3px !important; }
+html[data-crm-opt-nav-search-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-nav-search input { border-radius: 18px !important; }
+@media (min-width: 961px) { html[data-crm-opt-header-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-header-height: 50px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-header-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-header-height: 64px !important; } }
+html[data-crm-opt-header-shadow="soft"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-topbar { box-shadow: 0 3px 10px #00000012 !important; }
+html[data-crm-opt-header-shadow="raised"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-topbar { box-shadow: 0 4px 14px #00000022 !important; }
+@media (min-width: 961px) { html[data-crm-opt-header-inset="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-topbar { padding-inline: 8px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-header-inset="spacious"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-topbar { padding-inline: 20px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-header-actions-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-top-actions { gap: 4px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-header-actions-gap="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-top-actions { gap: 12px !important; } }
+html[data-crm-opt-breadcrumb-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-breadcrumb { font-size: 12px !important; }
+html[data-crm-opt-breadcrumb-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-breadcrumb { font-size: 15px !important; }
+html[data-crm-opt-breadcrumb-weight="regular"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-breadcrumb { font-weight: 450 !important; }
+html[data-crm-opt-breadcrumb-weight="bold"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-breadcrumb { font-weight: 750 !important; }
+html[data-crm-opt-top-icon-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-topbar .crm-top-icon { border-radius: 3px !important; }
+html[data-crm-opt-top-icon-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-topbar .crm-top-icon { border-radius: 50% !important; }
+html[data-crm-opt-top-icon-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-topbar .crm-top-icon > .bi { font-size: 14px !important; }
+html[data-crm-opt-top-icon-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-topbar .crm-top-icon > .bi { font-size: 18px !important; }
+html[data-crm-opt-quick-create-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-quick-create { border-radius: 3px !important; }
+html[data-crm-opt-quick-create-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-quick-create { border-radius: 18px !important; }
+html[data-crm-opt-profile-avatar-radius="rounded-square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-avatar { border-radius: 7px !important; }
+html[data-crm-opt-profile-avatar-radius="circle"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-avatar { border-radius: 50% !important; }
+html[data-crm-opt-menu-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-top-dropdown { border-radius: 4px !important; }
+html[data-crm-opt-menu-radius="soft"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-top-dropdown { border-radius: 14px !important; }
+html[data-crm-opt-menu-shadow="soft"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-top-dropdown { box-shadow: 0 4px 16px #00000018 !important; }
+html[data-crm-opt-menu-shadow="deep"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-top-dropdown { box-shadow: 0 10px 30px #00000030 !important; }
+html[data-crm-opt-board-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board { border-radius: 3px !important; }
+html[data-crm-opt-board-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board { border-radius: 16px !important; }
+html[data-crm-opt-board-border="thin"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board { border-width: 1px !important; }
+html[data-crm-opt-board-border="strong"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board { border-width: 2px !important; }
+html[data-crm-opt-board-shadow="soft"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board { box-shadow: 0 3px 12px #00000013 !important; }
+html[data-crm-opt-board-shadow="raised"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board { box-shadow: 0 7px 22px #00000020 !important; }
+html[data-crm-opt-board-header-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board-heading { min-height: 38px !important; }
+html[data-crm-opt-board-header-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board-heading { min-height: 54px !important; }
+html[data-crm-opt-board-header-padding="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board-heading { padding-inline: 10px !important; }
+html[data-crm-opt-board-header-padding="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board-heading { padding-inline: 21px !important; }
+html[data-crm-opt-board-header-bg="canvas"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board-heading { background-color: var(--studio-canvas) !important; }
+html[data-crm-opt-board-header-bg="accent"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board-heading { background-color: var(--crm-primary-soft) !important; }
+html[data-crm-opt-board-section-padding="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board :is(.crm-section,.ws-card) { padding-inline: 9px !important; }
+html[data-crm-opt-board-section-padding="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board :is(.crm-section,.ws-card) { padding-inline: 21px !important; }
+html[data-crm-opt-board-section-vertical="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board :is(.crm-section,.ws-card) { padding-block: 8px !important; }
+html[data-crm-opt-board-section-vertical="spacious"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-board :is(.crm-section,.ws-card) { padding-block: 20px !important; }
+html[data-crm-opt-card-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content :is(.ws-card,.pm-card,.glass-card,.card):not(.crm-metric) { border-radius: 3px !important; }
+html[data-crm-opt-card-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content :is(.ws-card,.pm-card,.glass-card,.card):not(.crm-metric) { border-radius: 16px !important; }
+html[data-crm-opt-card-shadow="soft"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content :is(.ws-card,.pm-card,.glass-card,.card):not(.crm-metric):not(.crm-studio-board *) { box-shadow: 0 3px 12px #00000012 !important; }
+html[data-crm-opt-card-shadow="raised"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content :is(.ws-card,.pm-card,.glass-card,.card):not(.crm-metric):not(.crm-studio-board *) { box-shadow: 0 6px 20px #0000001e !important; }
+html[data-crm-opt-tab-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-tabs { gap: 8px !important; }
+html[data-crm-opt-tab-gap="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-tabs { gap: 24px !important; }
+html[data-crm-opt-tab-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-tabs button { font-size: 11px !important; }
+html[data-crm-opt-tab-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-tabs button { font-size: 14px !important; }
+html[data-crm-opt-tab-indicator="thin"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-tabs button { border-bottom-width: 1px !important; }
+html[data-crm-opt-tab-indicator="strong"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-tabs button { border-bottom-width: 3px !important; }
+html[data-crm-opt-tab-count-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-tab-count { border-radius: 2px !important; }
+html[data-crm-opt-tab-count-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-tab-count { border-radius: 999px !important; }
+html[data-crm-opt-metric-value-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics .crm-metric strong { font-size: 21px !important; }
+html[data-crm-opt-metric-value-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics .crm-metric strong { font-size: 30px !important; }
+html[data-crm-opt-metric-value-weight="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics .crm-metric strong { font-weight: 550 !important; }
+html[data-crm-opt-metric-value-weight="heavy"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics .crm-metric strong { font-weight: 800 !important; }
+html[data-crm-opt-metric-label-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metric-label { font-size: 10px !important; }
+html[data-crm-opt-metric-label-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metric-label { font-size: 13px !important; }
+html[data-crm-opt-metric-icon-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metric-icon { border-radius: 3px !important; }
+html[data-crm-opt-metric-icon-radius="circle"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metric-icon { border-radius: 50% !important; }
+html[data-crm-opt-metric-icon-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metric-icon { font-size: 13px !important; }
+html[data-crm-opt-metric-icon-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metric-icon { font-size: 19px !important; }
+@media (min-width: 961px) { html[data-crm-opt-metric-border="none"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics > .crm-metric { border-right-width: 0px !important; } }
+@media (min-width: 961px) { html[data-crm-opt-metric-border="strong"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics > .crm-metric { border-right-width: 2px !important; } }
+html[data-crm-opt-metric-min-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics > .crm-metric { min-height: 64px !important; }
+html[data-crm-opt-metric-min-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics > .crm-metric { min-height: 101px !important; }
+html[data-crm-opt-metric-padding="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics > .crm-metric { padding-block: 4px !important; }
+html[data-crm-opt-metric-padding="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metrics > .crm-metric { padding-block: 12px !important; }
+html[data-crm-opt-metric-track="thin"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metric-track { height: 1px !important; }
+html[data-crm-opt-metric-track="thick"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-metric-track { height: 5px !important; }
+html[data-crm-opt-finance-value-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-finance-value:not(.crm-finance-featured) strong { font-size: 13px !important; }
+html[data-crm-opt-finance-value-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-finance-value:not(.crm-finance-featured) strong { font-size: 18px !important; }
+html[data-crm-opt-finance-label-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-finance-value span { font-size: 10px !important; }
+html[data-crm-opt-finance-label-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-finance-value span { font-size: 12px !important; }
+html[data-crm-opt-finance-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-finance-values { gap: 8px !important; }
+html[data-crm-opt-finance-gap="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-finance-values { gap: 20px !important; }
+html[data-crm-opt-chart-height="short"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-chart-height: 130px !important; }
+html[data-crm-opt-chart-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-chart-height: 210px !important; }
+html[data-crm-opt-chart-height="extra-tall"] .crm-compact.crm-studio[data-workspace-role="admin"] { --studio-chart-height: 250px !important; }
+html[data-crm-opt-chart-bar-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-bar { border-radius: 0 !important; }
+html[data-crm-opt-chart-bar-radius="rounded"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-bar { border-radius: 9px 9px 2px 2px !important; }
+html[data-crm-opt-chart-bar-width="slim"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-bar:not(.crm-paired-bars .crm-chart-bar) { width: min(42%,20px) !important; }
+html[data-crm-opt-chart-bar-width="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-bar:not(.crm-paired-bars .crm-chart-bar) { width: min(78%,38px) !important; }
+html[data-crm-opt-chart-axis-font="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-axis { font-size: 8px !important; }
+html[data-crm-opt-chart-axis-font="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-axis { font-size: 11px !important; }
+html[data-crm-opt-chart-axis-color="strong"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-axis { color: var(--studio-ink) !important; }
+html[data-crm-opt-chart-axis-color="muted"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-axis { color: var(--studio-secondary) !important; }
+html[data-crm-opt-chart-label-font="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-column small { font-size: 8px !important; }
+html[data-crm-opt-chart-label-font="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-column small { font-size: 11px !important; }
+html[data-crm-opt-chart-grid="none"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-track { background-image: none !important; }
+html[data-crm-opt-chart-grid="defined"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-track { background-image: repeating-linear-gradient(to top, var(--studio-line) 0 2px, transparent 2px calc(var(--studio-chart-height) / 4)) !important; }
+html[data-crm-opt-chart-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart { gap: 1px !important; }
+html[data-crm-opt-chart-gap="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart { gap: 6px !important; }
+html[data-crm-opt-chart-legend-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-legend { font-size: 10px !important; }
+html[data-crm-opt-chart-legend-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-legend { font-size: 13px !important; }
+html[data-crm-opt-chart-tooltip-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-tooltip { border-radius: 2px !important; }
+html[data-crm-opt-chart-tooltip-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-chart-tooltip { border-radius: 12px !important; }
+html[data-crm-opt-pipeline-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-pipeline { gap: 7px !important; }
+html[data-crm-opt-pipeline-gap="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-pipeline { gap: 17px !important; }
+html[data-crm-opt-pipeline-track="thin"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-pipeline-track { height: 4px !important; }
+html[data-crm-opt-pipeline-track="thick"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-pipeline-track { height: 10px !important; }
+html[data-crm-opt-pipeline-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-pipeline-track,.crm-pipeline-track span) { border-radius: 0 !important; }
+html[data-crm-opt-pipeline-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-pipeline-track,.crm-pipeline-track span) { border-radius: 999px !important; }
+html[data-crm-opt-donut-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-donut-layout { gap: 8px !important; }
+html[data-crm-opt-donut-gap="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-donut-layout { gap: 20px !important; }
+html[data-crm-opt-table-row-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-data-row: 34px !important; }
+html[data-crm-opt-table-row-height="spacious"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-data-row: 52px !important; }
+html[data-crm-opt-table-row-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-data-row: 58px !important; }
+html[data-crm-opt-table-text-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table tbody td { font-size: 11px !important; }
+html[data-crm-opt-table-text-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table tbody td { font-size: 14px !important; }
+html[data-crm-opt-table-cell-padding="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(th,td) { padding-inline: 6px !important; }
+html[data-crm-opt-table-cell-padding="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(th,td) { padding-inline: 16px !important; }
+html[data-crm-opt-table-header-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { height: 29px !important; }
+html[data-crm-opt-table-header-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { height: 42px !important; }
+html[data-crm-opt-table-header-font="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { font-size: 10px !important; }
+html[data-crm-opt-table-header-font="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { font-size: 13px !important; }
+html[data-crm-opt-table-header-weight="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { font-weight: 500 !important; }
+html[data-crm-opt-table-header-weight="bold"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { font-weight: 750 !important; }
+html[data-crm-opt-table-header-case="natural"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { text-transform: none !important; }
+html[data-crm-opt-table-header-case="uppercase"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { text-transform: uppercase !important; }
+html[data-crm-opt-table-header-tone="card"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { background-color: var(--studio-surface) !important; }
+html[data-crm-opt-table-header-tone="accent"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table thead th { background-color: var(--crm-primary-soft) !important; }
+html[data-crm-opt-table-line="none"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table tbody td { border-bottom-width: 0px !important; }
+html[data-crm-opt-table-line="defined"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table tbody td { border-bottom-width: 2px !important; }
+html[data-crm-opt-table-stripes="subtle"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table tbody tr:nth-child(even):not(:hover):not(:focus-within):not([data-selected=true]):not([data-studio-preview-active]) td { background-color: color-mix(in srgb,var(--studio-surface) 95%,var(--studio-ink) 5%) !important; }
+html[data-crm-opt-table-stripes="accent"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table tbody tr:nth-child(even):not(:hover):not(:focus-within):not([data-selected=true]):not([data-studio-preview-active]) td { background-color: color-mix(in srgb,var(--studio-surface) 95%,var(--crm-primary) 5%) !important; }
+html[data-crm-opt-table-link-weight="regular"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table [data-studio-anchor] a { font-weight: 450 !important; }
+html[data-crm-opt-table-link-weight="bold"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table [data-studio-anchor] a { font-weight: 750 !important; }
+html[data-crm-opt-record-icon-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-data-avatar,.crm-studio-record-icon) { border-radius: 2px !important; }
+html[data-crm-opt-record-icon-radius="circle"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-data-avatar,.crm-studio-record-icon) { border-radius: 50% !important; }
+html[data-crm-opt-record-subtext="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table small { font-size: 10px !important; }
+html[data-crm-opt-record-subtext="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table small { font-size: 12px !important; }
+html[data-crm-opt-record-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-studio-record,.crm-data-person) { gap: 5px !important; }
+html[data-crm-opt-record-gap="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.crm-studio-record,.crm-data-person) { gap: 12px !important; }
+html[data-crm-opt-table-footer-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-footer { min-height: 32px !important; }
+html[data-crm-opt-table-footer-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-footer { min-height: 48px !important; }
+html[data-crm-opt-table-footer-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-footer { font-size: 10px !important; }
+html[data-crm-opt-table-footer-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-footer { font-size: 13px !important; }
+html[data-crm-opt-table-action-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-row-menu-panel { border-radius: 3px !important; }
+html[data-crm-opt-table-action-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-row-menu-panel { border-radius: 14px !important; }
+html[data-crm-opt-dataset-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-dataset { border-radius: 3px !important; }
+html[data-crm-opt-dataset-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-dataset { border-radius: 16px !important; }
+html[data-crm-opt-control-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-data-control: 28px !important; }
+html[data-crm-opt-control-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] { --crm-data-control: 37px !important; }
+html[data-crm-opt-toolbar-padding="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-toolbar { padding-block: 5px !important; }
+html[data-crm-opt-toolbar-padding="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-toolbar { padding-block: 13px !important; }
+html[data-crm-opt-toolbar-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-toolbar { gap: 4px !important; }
+html[data-crm-opt-toolbar-gap="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-toolbar { gap: 12px !important; }
+html[data-crm-opt-toolbar-search-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-search input { border-radius: 2px !important; }
+html[data-crm-opt-toolbar-search-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-search input { border-radius: 18px !important; }
+html[data-crm-opt-filter-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-filter select { border-radius: 2px !important; }
+html[data-crm-opt-filter-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-filter select { border-radius: 18px !important; }
+html[data-crm-opt-data-button-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-button { border-radius: 2px !important; }
+html[data-crm-opt-data-button-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-button { border-radius: 18px !important; }
+html[data-crm-opt-button-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-btn { border-radius: 2px !important; }
+html[data-crm-opt-button-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-btn { border-radius: 18px !important; }
+html[data-crm-opt-button-text-size="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-btn { font-size: 11px !important; }
+html[data-crm-opt-button-text-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-btn { font-size: 14px !important; }
+html[data-crm-opt-button-weight="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-btn { font-weight: 500 !important; }
+html[data-crm-opt-button-weight="bold"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-btn { font-weight: 700 !important; }
+html[data-crm-opt-button-height="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-btn { min-height: 29px !important; }
+html[data-crm-opt-button-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-btn { min-height: 40px !important; }
+html[data-crm-opt-form-field-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form :is(.form-control,.form-select,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]):not([type=submit]),select,textarea) { border-radius: 3px !important; }
+html[data-crm-opt-form-field-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form :is(.form-control,.form-select,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]):not([type=submit]),select,textarea) { border-radius: 12px !important; }
+html[data-crm-opt-form-field-font="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form :is(.form-control,.form-select,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),select,textarea) { font-size: 13px !important; }
+html[data-crm-opt-form-field-font="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form :is(.form-control,.form-select,input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),select,textarea) { font-size: 15px !important; }
+html[data-crm-opt-form-label-font="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form :is(.form-label,.pm-form label,label.block,.ws-form label) { font-size: 13px !important; }
+html[data-crm-opt-form-label-font="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form :is(.form-label,.pm-form label,label.block,.ws-form label) { font-size: 15px !important; }
+html[data-crm-opt-form-label-weight="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form :is(.form-label,.pm-form label,label.block,.ws-form label) { font-weight: 500 !important; }
+html[data-crm-opt-form-label-weight="bold"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form :is(.form-label,.pm-form label,label.block,.ws-form label) { font-weight: 700 !important; }
+html[data-crm-opt-textarea-height="short"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form textarea { min-height: 76px !important; }
+html[data-crm-opt-textarea-height="tall"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content form textarea { min-height: 135px !important; }
+html[data-crm-opt-form-grid-gap="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content :is(form.ws-form,form .pm-form-grid,form .grid) { gap: 9px !important; }
+html[data-crm-opt-form-grid-gap="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] .ws-content :is(form.ws-form,form .pm-form-grid,form .grid) { gap: 18px !important; }
+html[data-crm-opt-status-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(.crm-data-status,.pm-badge) { border-radius: 2px !important; }
+html[data-crm-opt-status-radius="pill"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(.crm-data-status,.pm-badge) { border-radius: 999px !important; }
+html[data-crm-opt-status-text="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(.crm-data-status,.pm-badge) { font-size: 10px !important; }
+html[data-crm-opt-status-text="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(.crm-data-status,.pm-badge) { font-size: 12px !important; }
+html[data-crm-opt-status-weight="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(.crm-data-status,.pm-badge) { font-weight: 500 !important; }
+html[data-crm-opt-status-weight="bold"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(.crm-data-status,.pm-badge) { font-weight: 750 !important; }
+html[data-crm-opt-status-padding="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(.crm-data-status,.pm-badge) { padding-inline: 4px !important; }
+html[data-crm-opt-status-padding="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-table :is(.crm-data-status,.pm-badge) { padding-inline: 10px !important; }
+html[data-crm-opt-status-dot="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-status::before { width: 4px !important; height:4px !important; }
+html[data-crm-opt-status-dot="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-data-status::before { width: 7px !important; height:7px !important; }
+html[data-crm-opt-preview-width="narrow"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview { width: min(360px,100vw) !important; }
+html[data-crm-opt-preview-width="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview { width: min(560px,100vw) !important; }
+html[data-crm-opt-preview-title-size="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-title { font-size: 20px !important; }
+html[data-crm-opt-preview-title-size="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-title { font-size: 27px !important; }
+html[data-crm-opt-preview-title-weight="medium"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-title { font-weight: 550 !important; }
+html[data-crm-opt-preview-title-weight="heavy"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-title { font-weight: 800 !important; }
+html[data-crm-opt-preview-padding="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-body { padding-inline: 12px !important; }
+html[data-crm-opt-preview-padding="wide"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-body { padding-inline: 25px !important; }
+html[data-crm-opt-preview-field-gap="compact"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-field { padding-block: 7px !important; }
+html[data-crm-opt-preview-field-gap="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-field { padding-block: 16px !important; }
+html[data-crm-opt-preview-field-font="small"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-field { font-size: 11px !important; }
+html[data-crm-opt-preview-field-font="large"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-field { font-size: 14px !important; }
+html[data-crm-opt-preview-control-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-control { border-radius: 2px !important; }
+html[data-crm-opt-preview-control-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-studio-preview-control { border-radius: 50% !important; }
+html[data-crm-opt-timeline-space="tight"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-timeline-row { padding-block: 5px !important; }
+html[data-crm-opt-timeline-space="airy"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-timeline-row { padding-block: 13px !important; }
+html[data-crm-opt-timeline-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-timeline-row { border-radius: 0 !important; }
+html[data-crm-opt-timeline-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-timeline-row { border-radius: 10px !important; }
+html[data-crm-opt-calendar-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-calendar-tile { border-radius: 2px !important; }
+html[data-crm-opt-calendar-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] .crm-calendar-tile { border-radius: 12px !important; }
+html[data-crm-opt-alert-radius="square"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.ws-alert,.alert) { border-radius: 2px !important; }
+html[data-crm-opt-alert-radius="round"] .crm-compact.crm-studio[data-workspace-role="admin"] :is(.ws-alert,.alert) { border-radius: 14px !important; }
