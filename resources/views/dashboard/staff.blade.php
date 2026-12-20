@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Staff dashboard')
 @section('content')
-<header class="crm-page-heading"><div><p class="crm-overline">{{ now()->format('l, d F') }}</p><h1>Welcome back, {{ \Illuminate\Support\Str::before($user->name, ' ') }}</h1><p>Manage assigned work and deadlines.</p></div><a class="ws-btn secondary" href="{{ route('portal.projects.index') }}">My projects</a></header>
+<header class="crm-page-heading"><div><h1>Staff dashboard</h1><p>{{ now()->format('D, d M Y') }} · Welcome back, {{ $user->name }}</p></div><a class="ws-btn secondary" href="{{ route('portal.projects.index') }}">My projects</a></header>
 @include('partials.workspace-metrics')
 <section class="ws-card crm-section">
     <div class="crm-card-heading"><div><h2>Assigned tasks</h2><p>Your tasks in accessible projects</p></div></div>

@@ -9,40 +9,26 @@
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <script src="{{ asset('js/crm-theme.js') }}?v=1"></script>
     <link rel="stylesheet" href="{{ asset('css/crm-workspace.css') }}?v=1">
-    <link rel="stylesheet" href="{{ asset('css/crm-auth.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/crm-auth.css') }}?v=2">
 </head>
 <body class="crm-auth">
-    <main class="crm-auth-shell">
-        <aside class="crm-auth-visual">
-            <img src="{{ asset('images/seo/development.webp') }}" class="crm-auth-photo" alt="" fetchpriority="high">
+    <div class="crm-auth-shell">
+        <header class="crm-auth-header">
             <a class="crm-auth-brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" width="620" height="121" alt="Patrozen home"></a>
-            <div class="crm-auth-visual-content">
-                <h2>@yield('visual-title', 'Your projects. One connected workspace.')</h2>
-                <p>@yield('visual-copy', 'Stay connected with the Patrozen team, track delivery and manage your billing in one secure portal.')</p>
-                <div class="crm-auth-features">
-                    <span><i aria-hidden="true">✓</i> Project milestones</span>
-                    <span><i aria-hidden="true">✓</i> Secure billing access</span>
-                    <span><i aria-hidden="true">✓</i> Dedicated support</span>
-                </div>
-            </div>
-            <div class="crm-auth-visual-footer">© {{ date('Y') }} Patrozen</div>
-        </aside>
-        <section class="crm-auth-access" aria-labelledby="auth-heading">
-            <header class="crm-auth-header">
-                <a class="crm-auth-mobile-brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" width="620" height="121" alt="Patrozen home"></a>
-                <a class="crm-auth-back" href="{{ route('home') }}">← Website</a>
-                <button type="button" class="crm-theme-button" data-theme-toggle><span data-theme-label>Dark mode</span></button>
-            </header>
+            <nav aria-label="Authentication navigation"><a class="crm-auth-back" href="{{ route('home') }}">← Website</a><button type="button" class="crm-theme-button" data-theme-toggle><span data-theme-label>Dark mode</span></button></nav>
+        </header>
+        <main class="crm-auth-access" aria-labelledby="auth-heading">
             <div class="crm-auth-form-wrap">
                 @yield('content')
             </div>
-            <footer class="crm-auth-footer">
-                <a href="{{ route('contact') }}">Contact support</a>
-                <a href="{{ route('privacy') }}">Privacy policy</a>
-                <a href="{{ route('terms') }}">Terms and conditions</a>
-            </footer>
-        </section>
-    </main>
-    <script src="{{ asset('js/crm-workspace.js') }}?v=1" defer></script>
+        </main>
+        <footer class="crm-auth-footer">
+            <a href="{{ route('contact') }}">Contact support</a>
+            <a href="{{ route('privacy') }}">Privacy policy</a>
+            <a href="{{ route('terms') }}">Terms and conditions</a>
+            <span>© {{ date('Y') }} Patrozen</span>
+        </footer>
+    </div>
+    <script src="{{ asset('js/crm-workspace.js') }}?v=2" defer></script>
 </body>
 </html>

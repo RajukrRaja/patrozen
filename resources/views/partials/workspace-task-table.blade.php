@@ -1,0 +1,18 @@
+<div class="ws-table">
+    <table>
+        <thead><tr><th>Task</th><th>Project</th><th>Assignee</th><th>Status</th><th>Due date</th></tr></thead>
+        <tbody>
+            @forelse($taskRows as $task)
+                <tr>
+                    <td><a href="{{ route('admin.projects.tasks.show', [$task->project, $task]) }}">{{ $task->title }}</a><small>{{ $task->task_code }}</small></td>
+                    <td><a href="{{ route('admin.projects.show', $task->project) }}">{{ $task->project->name }}</a></td>
+                    <td>{{ $task->assignee?->name ?? 'Unassigned' }}</td>
+                    <td><span class="crm-status" data-status="{{ $task->status }}">{{ str_replace('_', ' ', $task->status) }}</span></td>
+                    <td @class(['crm-negative' => $task->due_date?->lt(today()) && !in_array($task->status, ['completed', 'cancelled'], true)])>{{ $task->due_date?->format('d M Y') ?? '—' }}</td>
+                </tr>
+            @empty
+                <tr><td colspan="5"><div class="crm-empty">No tasks match this view.</div></td></tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>

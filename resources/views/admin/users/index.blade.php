@@ -1,7 +1,7 @@
 
 @extends('layouts.admin')
 
-@section('title', 'All Users | Panatomics')
+@section('title', 'All Users')
 @section('page-title', 'User Management')
 @section('page-subtitle', 'Master')
 

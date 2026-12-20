@@ -1,3 +1,15 @@
+@php
+    $workspaceTitle = match (true) {
+        request()->routeIs('admin.leads.*') => 'Leads',
+        request()->routeIs('admin.projects.tasks.*', 'admin.tasks.*') => 'Tasks',
+        request()->routeIs('admin.projects.*', 'portal.projects.*') => 'Projects',
+        request()->routeIs('admin.users.*') => 'Customers',
+        request()->routeIs('admin.invoices.*', 'portal.invoices.*') => 'Invoices',
+        request()->routeIs('admin.blog.*') => 'Blog',
+        request()->routeIs('admin.services.*', 'admin.service-categories.*', 'admin.pricing-plans.*', 'admin.service-packages.*') => 'Website',
+        default => 'Workspace',
+    };
+@endphp
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,56 +17,85 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="robots" content="noindex,nofollow">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Workspace') | Patrozen</title>
+    <title>@yield('title', $workspaceTitle) | Patrozen</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
     <script src="{{ asset('js/crm-theme.js') }}?v=1"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     @stack('styles')
     <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/workspace.css') }}?v=4">
     <link rel="stylesheet" href="{{ asset('css/patrozen-light.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/crm-workspace.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/crm-compact.css') }}?v=2">
 </head>
 @php
     $workspaceUser = auth()->user();
     $workspaceRole = $workspaceUser->role === 'user' ? 'Client' : ucfirst($workspaceUser->role);
     $initials = mb_strtoupper(mb_substr(trim($workspaceUser->name), 0, 1));
+    $workspaceHome = $workspaceUser->role === 'admin' ? route('admin.dashboard') : route('dashboard');
 @endphp
-<body class="ws-body">
+<body class="ws-body crm-compact" data-workspace-role="{{ $workspaceUser->role }}" data-workspace-user="{{ $workspaceUser->id }}">
     <a class="ws-skip" href="#workspace-content">Skip to content</a>
-    <div class="ws-shell">
-        <aside class="ws-sidebar" id="workspace-sidebar">
-            <div class="crm-sidebar-header">
-                <a class="ws-brand" href="{{ route('dashboard') }}">
-                    <img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="160" height="32">
-                    <small>{{ $workspaceRole }} workspace</small>
-                </a>
-                <button type="button" class="crm-icon-button crm-menu-toggle" aria-expanded="false" aria-controls="workspace-navigation" data-nav-toggle>☰ <span class="crm-menu-text">Menu</span></button>
+    <header class="ws-top crm-topbar">
+        <div class="crm-top-brand">
+            <a href="{{ $workspaceHome }}" class="crm-brand-link"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="129" height="26"></a>
+            <button type="button" class="crm-top-icon crm-menu-toggle" aria-expanded="true" aria-controls="workspace-sidebar" aria-label="Toggle navigation" data-nav-toggle><i class="bi bi-list" aria-hidden="true"></i></button>
+        </div>
+        <div class="crm-top-main">
+            <div class="crm-top-left">
+                <a class="crm-home-label" href="{{ $workspaceHome }}">{{ $workspaceRole }} workspace</a>
+                <i class="bi bi-chevron-right crm-crumb-divider" aria-hidden="true"></i>
+                <span class="crm-breadcrumb">@yield('title', $workspaceTitle)</span>
             </div>
-            <div id="workspace-navigation" class="crm-sidebar-navigation">
+            <div class="crm-top-actions">
+                <button type="button" class="crm-top-icon crm-nav-search-trigger" data-nav-search aria-label="Find a page"><i class="bi bi-search" aria-hidden="true"></i></button>
+                @if($workspaceUser->role === 'admin')
+                    <details class="crm-top-menu" data-top-menu>
+                        <summary class="crm-quick-create"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Create</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+                        <div class="crm-top-dropdown">
+                            <a href="{{ route('admin.leads.create') }}"><i class="bi bi-person-plus" aria-hidden="true"></i> New lead</a>
+                            <a href="{{ route('admin.projects.create') }}"><i class="bi bi-folder-plus" aria-hidden="true"></i> New project</a>
+                            <a href="{{ route('admin.invoices.create') }}"><i class="bi bi-receipt" aria-hidden="true"></i> New invoice</a>
+                            <a href="{{ route('admin.users.create') }}"><i class="bi bi-people" aria-hidden="true"></i> New user</a>
+                        </div>
+                    </details>
+                @endif
+                <button type="button" class="crm-top-icon crm-theme-switch" data-theme-toggle aria-label="Switch color theme"><i class="bi bi-moon-stars" aria-hidden="true"></i><span class="crm-sr-only" data-theme-label>Dark mode</span></button>
+                <span class="crm-top-divider"></span>
+                <details class="crm-top-menu crm-profile-menu" data-top-menu>
+                    <summary>
+                        <span class="crm-avatar">{{ $initials }}</span>
+                        <span class="crm-profile-name">{{ $workspaceUser->name }}</span>
+                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                    </summary>
+                    <div class="crm-top-dropdown">
+                        <span class="crm-profile-info"><strong>{{ $workspaceUser->name }}</strong><small>{{ $workspaceRole }}</small></span>
+                        <a href="{{ route('account') }}"><i class="bi bi-person-circle" aria-hidden="true"></i> My account</a>
+                        <a href="{{ route('home') }}"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Visit website</a>
+                        <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button></form>
+                    </div>
+                </details>
+            </div>
+        </div>
+    </header>
+    <div class="ws-shell">
+        <aside class="ws-sidebar" id="workspace-sidebar" aria-label="Sidebar">
+            <div class="crm-sidebar-navigation" id="workspace-navigation">
                 <div class="crm-nav-search">
                     <label for="crm-page-filter">Find a page</label>
-                    <input type="search" id="crm-page-filter" placeholder="Search navigation…" autocomplete="off" data-nav-filter>
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                    <input type="search" id="crm-page-filter" placeholder="Find a page…" autocomplete="off" data-nav-filter>
                 </div>
                 @include('partials.workspace-nav')
             </div>
-            <div class="crm-sidebar-account">
-                <span class="crm-avatar">{{ $initials }}</span>
-                <a href="{{ route('account') }}"><strong>{{ $workspaceUser->name }}</strong><small>{{ $workspaceRole }}</small></a>
+            <div class="crm-sidebar-footer">
+                <form method="POST" action="{{ route('logout') }}">@csrf<button type="submit" class="ws-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button></form>
             </div>
         </aside>
+        <button type="button" class="crm-sidebar-backdrop" data-nav-backdrop aria-label="Close navigation" hidden></button>
         <div class="ws-main">
-            <header class="ws-top">
-                <div class="crm-top-left">
-                    <span class="crm-breadcrumb">{{ $workspaceRole }} workspace <span aria-hidden="true">/</span> <strong>@yield('title', 'Overview')</strong></span>
-                </div>
-                <div class="crm-top-actions">
-                    <span class="crm-top-date">{{ now()->format('D, d M Y') }}</span>
-                    <button type="button" class="crm-theme-button" data-theme-toggle aria-label="Switch color theme"><span data-theme-label>Dark mode</span></button>
-                    <a class="crm-top-account" href="{{ route('account') }}" aria-label="My account"><span class="crm-avatar">{{ $initials }}</span></a>
-                </div>
-            </header>
             <main id="workspace-content" class="ws-content">
                 @hasSection('page-title')
                     <h1 class="ws-heading">@yield('page-title')</h1>
@@ -74,8 +115,8 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="{{ asset('js/site-resilience.js') }}?v=2" defer></script>
-    <script src="{{ asset('js/crm-workspace.js') }}?v=1" defer></script>
-    <noscript><style>.ws-sidebar .ws-nav{display:flex!important}.crm-menu-toggle,.crm-nav-search,.crm-theme-button{display:none!important}</style></noscript>
+    <script src="{{ asset('js/crm-workspace.js') }}?v=2" defer></script>
+    <noscript><style>.crm-compact .ws-sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important}.crm-compact .ws-shell{display:block!important;padding-top:0!important}.crm-compact .ws-main{margin:0!important}.crm-compact .crm-topbar{position:static!important}.crm-menu-toggle,.crm-nav-search,.crm-theme-switch,.crm-nav-search-trigger{display:none!important}</style></noscript>
     @stack('scripts')
 </body>
 </html>

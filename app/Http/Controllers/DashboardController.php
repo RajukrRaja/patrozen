@@ -1,7 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Models\{User, Project, Invoice};
+use App\Models\{User, Project, Invoice, ProjectTask};
 use App\Support\WorkspaceAnalytics;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
@@ -18,7 +18,7 @@ class DashboardController extends Controller
         abort_unless($user->status === 'active', 403);
 
         if ($user->role === 'admin') {
-            return view('dashboard.admin', ['user' => $user] + $this->analytics->admin($request->integer('period', 30)));
+            return view('dashboard.admin', ['user' => $user] + $this->analytics->admin($request->integer('period', 30), $this->queryString($request, 'currency')));
         }
 
         abort_unless(in_array($user->role, ['staff', 'client', 'user'], true), 403);
@@ -26,6 +26,50 @@ class DashboardController extends Controller
         return view($user->role === 'staff' ? 'dashboard.staff' : 'dashboard.client', [
             'user' => $user,
         ] + $this->analytics->portal($user));
+    }
+
+    private function queryString(Request $request, string $key): string
+    {
+        $value = $request->query($key);
+
+        return is_string($value) ? $value : '';
+    }
+
+    public function reports(Request $request)
+    {
+        return view('dashboard.reports', $this->analytics->admin(
+            $request->integer('period', 30),
+            $this->queryString($request, 'currency')
+        ));
+    }
+
+    public function tasks(Request $request)
+    {
+        $status = $this->queryString($request, 'status');
+        $search = trim(mb_substr($this->queryString($request, 'search'), 0, 150));
+        $query = ProjectTask::query()->with(['project', 'assignee'])->whereHas('project');
+
+        if ($status === 'open' || $status === 'overdue') {
+            $query->whereNotIn('status', ['completed', 'cancelled']);
+            if ($status === 'overdue') {
+                $query->whereDate('due_date', '<', today());
+            }
+        } elseif (in_array($status, ['backlog', 'todo', 'in_progress', 'in_review', 'blocked', 'completed', 'cancelled'], true)) {
+            $query->where('status', $status);
+        }
+
+        if ($search !== '') {
+            $query->where(fn ($builder) => $builder->where('title', 'like', '%'.$search.'%')
+                ->orWhere('task_code', 'like', '%'.$search.'%')
+                ->orWhereHas('project', fn ($project) => $project->where('name', 'like', '%'.$search.'%')));
+        }
+
+        return view('dashboard.tasks', [
+            'tasks' => $query->orderByRaw('CASE WHEN due_date IS NULL THEN 1 ELSE 0 END')
+                ->orderBy('due_date')->orderBy('id')->paginate(25)->withQueryString(),
+            'status' => $status,
+            'search' => $search,
+        ]);
     }
 
     public function projectIndex(Request $request)

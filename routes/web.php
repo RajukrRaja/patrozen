@@ -91,6 +91,8 @@ Route::post('/admin/login', [AdminAuthController::class, 'store'])
 Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::redirect('/admin', '/admin/dashboard');
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/reports', [DashboardController::class, 'reports'])->name('admin.reports.index');
+    Route::get('/admin/tasks', [DashboardController::class, 'tasks'])->name('admin.tasks.index');
 });
 
 Route::get('/dashboard', [DashboardController::class, 'index'])

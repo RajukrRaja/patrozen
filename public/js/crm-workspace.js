@@ -2,48 +2,159 @@
     const sidebar = document.querySelector('#workspace-sidebar');
     const toggle = document.querySelector('[data-nav-toggle]');
     const filter = document.querySelector('[data-nav-filter]');
+    const backdrop = document.querySelector('[data-nav-backdrop]');
+    const searchTrigger = document.querySelector('[data-nav-search]');
     const mobile = matchMedia('(max-width: 960px)');
+    const root = document.body;
+    const role = root.dataset.workspaceRole || 'guest';
+    const user = root.dataset.workspaceUser || 'guest';
+    const storageKey = `patrozen-workspace-${role}-${user}`;
 
-    function setNavigation(open) {
-        if (!sidebar || !toggle) return;
-        sidebar.classList.toggle('crm-nav-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
+    function read(key, fallback) {
+        try {
+            return JSON.parse(localStorage.getItem(`${storageKey}-${key}`)) ?? fallback;
+        } catch {
+            return fallback;
+        }
     }
 
-    if (toggle) {
+    function write(key, value) {
+        try {
+            localStorage.setItem(`${storageKey}-${key}`, JSON.stringify(value));
+        } catch {}
+    }
+
+    function setNavigation(open, remember = false) {
+        if (!sidebar || !toggle) return;
+        root.classList.toggle('crm-sidebar-closed', !mobile.matches && !open);
+        root.classList.toggle('crm-sidebar-visible', mobile.matches && open);
+        toggle.setAttribute('aria-expanded', String(open));
+        if (backdrop) backdrop.hidden = !(mobile.matches && open);
+        if (mobile.matches || !open) sidebar.inert = !open;
+        else sidebar.inert = false;
+        if (remember && !mobile.matches) write('sidebar', open);
+    }
+
+    if (sidebar && toggle) {
+        setNavigation(!mobile.matches && read('sidebar', true));
         toggle.addEventListener('click', () => {
-            setNavigation(toggle.getAttribute('aria-expanded') !== 'true');
+            setNavigation(toggle.getAttribute('aria-expanded') !== 'true', true);
+        });
+        backdrop?.addEventListener('click', () => {
+            setNavigation(false);
+            toggle.focus();
+        });
+        mobile.addEventListener('change', () => setNavigation(!mobile.matches && read('sidebar', true)));
+    }
+
+    if (filter && searchTrigger) {
+        searchTrigger.addEventListener('click', () => {
+            setNavigation(true, true);
+            filter.focus();
+            filter.select();
         });
     }
 
+    const groups = Array.from(document.querySelectorAll('details[data-nav-group]'));
+    const openState = read('groups', {});
+    groups.forEach(group => {
+        if (group.hasAttribute('data-nav-active') || openState[group.dataset.navKey]) group.open = true;
+        group.addEventListener('toggle', () => {
+            if (filter?.value.trim()) return;
+            openState[group.dataset.navKey] = group.open;
+            write('groups', openState);
+        });
+    });
+
+    if (filter) {
+        let snapshot = null;
+        filter.addEventListener('input', () => {
+            const query = filter.value.trim().toLocaleLowerCase();
+            if (query && snapshot === null) snapshot = new Map(groups.map(group => [group, group.open]));
+            let visible = 0;
+
+            document.querySelectorAll('[data-nav-group]').forEach(group => {
+                let matches = 0;
+                const groupName = group.querySelector('summary')?.textContent.toLocaleLowerCase() || '';
+                group.querySelectorAll('[data-nav-link]').forEach(link => {
+                    const found = !query || groupName.includes(query) || link.textContent.toLocaleLowerCase().includes(query);
+                    link.hidden = !found;
+                    if (found) matches++;
+                });
+                group.hidden = matches === 0;
+                if (group.tagName === 'DETAILS') {
+                    if (query) group.open = matches > 0;
+                    else if (snapshot) group.open = snapshot.get(group) ?? false;
+                }
+                visible += matches;
+            });
+
+            if (!query) snapshot = null;
+            const empty = document.querySelector('[data-nav-empty]');
+            if (empty) empty.hidden = visible !== 0;
+        });
+    }
+
+    const topMenus = Array.from(document.querySelectorAll('[data-top-menu]'));
+    topMenus.forEach(menu => {
+        menu.addEventListener('toggle', () => {
+            if (menu.open) topMenus.forEach(other => {
+                if (other !== menu) other.open = false;
+            });
+        });
+    });
+
+    document.addEventListener('click', event => {
+        topMenus.forEach(menu => {
+            if (menu.open && !menu.contains(event.target)) menu.open = false;
+        });
+    });
+
     document.addEventListener('keydown', event => {
-        if (event.key === 'Escape' && mobile.matches && toggle?.getAttribute('aria-expanded') === 'true') {
+        if (event.key !== 'Escape') return;
+        const activeMenu = topMenus.find(menu => menu.open);
+        if (activeMenu) {
+            activeMenu.open = false;
+            activeMenu.querySelector('summary')?.focus();
+        } else if (mobile.matches && toggle?.getAttribute('aria-expanded') === 'true') {
             setNavigation(false);
             toggle.focus();
         }
     });
 
-    mobile.addEventListener('change', () => setNavigation(false));
+    const settings = document.querySelector('[data-widget-settings]');
+    if (settings) {
+        const choices = Array.from(settings.querySelectorAll('[data-widget-choice]'));
+        const widgets = Array.from(document.querySelectorAll('[data-widget]'));
+        let state = read('widgets', {});
 
-    if (filter) {
-        filter.addEventListener('input', () => {
-            const query = filter.value.trim().toLocaleLowerCase();
-            let visible = 0;
-
-            document.querySelectorAll('[data-nav-group]').forEach(group => {
-                let matches = 0;
-                group.querySelectorAll('[data-nav-link]').forEach(link => {
-                    const found = link.textContent.toLocaleLowerCase().includes(query);
-                    link.hidden = !found;
-                    if (found) matches++;
-                });
-                group.hidden = matches === 0;
-                visible += matches;
+        function updateWidgets() {
+            widgets.forEach(widget => {
+                widget.hidden = state[widget.dataset.widget] === false;
             });
+            choices.forEach(choice => {
+                choice.checked = state[choice.dataset.widgetChoice] !== false;
+            });
+            document.querySelectorAll('.crm-widget-row').forEach(row => {
+                row.hidden = Array.from(row.children).every(child => child.hidden);
+            });
+        }
 
-            const empty = document.querySelector('[data-nav-empty]');
-            if (empty) empty.hidden = visible !== 0;
+        choices.forEach(choice => {
+            choice.addEventListener('change', () => {
+                state[choice.dataset.widgetChoice] = choice.checked;
+                write('widgets', state);
+                updateWidgets();
+            });
         });
+
+        settings.querySelector('[data-widget-reset]')?.addEventListener('click', () => {
+            state = {};
+            write('widgets', state);
+            updateWidgets();
+        });
+
+        updateWidgets();
     }
 
     document.querySelectorAll('[data-password-toggle]').forEach(button => {

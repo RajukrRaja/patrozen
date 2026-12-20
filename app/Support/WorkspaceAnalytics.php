@@ -3,6 +3,8 @@
 namespace App\Support;
 
 use App\Models\Invoice;
+use App\Models\InvoicePayment;
+use App\Models\LeadSource;
 use App\Models\Lead;
 use App\Models\LeadStatus;
 use App\Models\Project;
@@ -41,7 +43,7 @@ class WorkspaceAnalytics
             ->get();
     }
 
-    public function admin(int $period): array
+    public function admin(int $period, ?string $requestedCurrency = null): array
     {
         $period = in_array($period, [7, 30, 90], true) ? $period : 30;
         $today = now()->startOfDay();
@@ -95,8 +97,34 @@ class WorkspaceAnalytics
         ])->count();
         $clients = User::whereIn('role', ['client', 'user']);
         $pending = Invoice::pending();
+        $leadTotal = Lead::count();
+        $projectStatuses = $this->statusCounts(Project::query());
+        $invoiceStatuses = $this->statusCounts(Invoice::query());
+        $taskQuery = ProjectTask::query()->whereHas('project');
+        $taskStatuses = $this->statusCounts($taskQuery);
+        $taskTotal = array_sum($taskStatuses);
+        $openTasks = (clone $taskQuery)->whereNotIn('status', ['completed', 'cancelled']);
+        $openTaskCount = (clone $openTasks)->count();
+        $overdueTasks = (clone $openTasks)->whereDate('due_date', '<', $today)->count();
+        $pendingCount = $pending->count();
+        $overdueInvoices = (clone $pending)->whereDate('due_date', '<', $today)->count();
+        $finance = $this->finance($start, $end, $period, $trend, $requestedCurrency);
         $won = Lead::whereHas('status', fn ($status) => $status->where('is_won', true))->count();
         $lost = Lead::whereHas('status', fn ($status) => $status->where('is_lost', true))->count();
+
+        $sources = LeadSource::query()
+            ->withCount(['leads' => fn ($query) => $query->whereBetween('created_at', [$start, $end])])
+            ->orderByDesc('leads_count')->orderBy('name')->limit(6)->get()
+            ->filter(fn ($source) => $source->leads_count > 0)
+            ->map(fn ($source) => ['name' => $source->name, 'total' => (int) $source->leads_count])->values();
+        $untracked = (clone $periodLeads)->whereNull('source_id')->count();
+        if ($untracked > 0) {
+            $sources->push(['name' => 'Unspecified', 'total' => $untracked]);
+        }
+        $other = $newLeads - $sources->sum('total');
+        if ($other > 0) {
+            $sources->push(['name' => 'Other sources', 'total' => $other]);
+        }
 
         return [
             'period' => $period,
@@ -104,13 +132,25 @@ class WorkspaceAnalytics
             'previousLeads' => $previousLeads,
             'trend' => $trend,
             'pipeline' => $pipeline,
-            'leadTotal' => Lead::count(),
+            'leadTotal' => $leadTotal,
+            'wonLeads' => $won,
+            'lostLeads' => $lost,
+            'clientTotal' => (clone $clients)->count(),
+            'invoiceStatuses' => $invoiceStatuses,
+            'taskStatuses' => $taskStatuses,
+            'leadSources' => $sources,
+            'finance' => $finance,
+            'overdueInvoices' => $overdueInvoices,
+            'overdueTasks' => $overdueTasks,
+            'openTaskCount' => $openTaskCount,
+            'workQueue' => (clone $openTasks)->with(['project', 'assignee'])->whereNotNull('due_date')
+                ->orderBy('due_date')->orderBy('id')->limit(6)->get(),
             'winRate' => $won + $lost > 0 ? round($won / ($won + $lost) * 100) : null,
             'metrics' => [
-                ['label' => 'Total leads', 'value' => Lead::count(), 'detail' => $newLeads.' new in '.$period.' days', 'route' => 'admin.leads.index', 'tone' => 'blue'],
-                ['label' => 'Clients', 'value' => (clone $clients)->count(), 'detail' => (clone $clients)->where('status', 'active')->count().' active accounts', 'route' => 'admin.users.index', 'tone' => 'violet'],
-                ['label' => 'Active projects', 'value' => Project::where('status', 'active')->count(), 'detail' => Project::where('status', 'completed')->count().' completed', 'route' => 'admin.projects.index', 'tone' => 'green'],
-                ['label' => 'Pending invoices', 'value' => $pending->count(), 'detail' => (clone $pending)->whereDate('due_date', '<', $today)->count().' overdue', 'route' => 'admin.invoices.pending', 'tone' => 'amber'],
+                ['label' => 'Invoices awaiting payment', 'value' => $pendingCount, 'total' => array_sum($invoiceStatuses), 'detail' => $overdueInvoices.' overdue', 'route' => 'admin.invoices.pending', 'tone' => 'amber', 'icon' => 'receipt'],
+                ['label' => 'Converted leads', 'value' => $won, 'total' => $leadTotal, 'detail' => $newLeads.' new in '.$period.' days', 'route' => 'admin.leads.index', 'tone' => 'green', 'icon' => 'person-check'],
+                ['label' => 'Projects in progress', 'value' => (int) ($projectStatuses['active'] ?? 0), 'total' => array_sum($projectStatuses), 'detail' => ($projectStatuses['completed'] ?? 0).' completed', 'route' => 'admin.projects.index', 'tone' => 'blue', 'icon' => 'folder2-open'],
+                ['label' => 'Open tasks', 'value' => $openTaskCount, 'total' => $taskTotal, 'detail' => $overdueTasks.' past due', 'route' => 'admin.tasks.index', 'tone' => 'violet', 'icon' => 'list-check'],
             ],
             'followUpCount' => $due,
             'followUps' => $followUps->with('status')->where('next_follow_up_at', '<=', $today->copy()->addDays(7)->endOfDay())->orderBy('next_follow_up_at')->limit(6)->get(),
@@ -118,7 +158,52 @@ class WorkspaceAnalytics
             'leads' => Lead::with('status')->latest()->limit(6)->get(),
             'invoices' => Invoice::latest()->limit(6)->get(),
             'balances' => $this->balances(Invoice::query()),
-            'projectStatuses' => $this->statusCounts(Project::query()),
+            'projectStatuses' => $projectStatuses,
+        ];
+    }
+
+    private function finance($start, $end, int $period, array $trend, ?string $requestedCurrency): array
+    {
+        $payments = InvoicePayment::query()->completed()->whereHas('invoice')->whereNotNull('paid_at');
+        $currencies = Invoice::query()->distinct()->pluck('currency')
+            ->merge((clone $payments)->distinct()->pluck('currency'))
+            ->filter()->unique()->sort()->values();
+        $currency = $currencies->contains($requestedCurrency) ? $requestedCurrency : ($currencies->first() ?? 'INR');
+        $invoices = Invoice::query()->where('currency', $currency);
+        $pending = (clone $invoices)->pending();
+        $outstanding = (float) (clone $pending)->sum('balance_due');
+        $overdue = (float) (clone $pending)->whereDate('due_date', '<', today())->sum('balance_due');
+        $paid = (clone $payments)->where('currency', $currency);
+        $current = (clone $paid)->whereBetween('paid_at', [$start, $end]);
+        $previousStart = $start->copy()->subDays($period);
+        $previous = (clone $paid)->where('paid_at', '>=', $previousStart)->where('paid_at', '<', $start);
+        $currentDaily = (clone $current)->selectRaw('DATE(paid_at) AS day, SUM(amount) AS aggregate')
+            ->groupByRaw('DATE(paid_at)')->pluck('aggregate', 'day');
+        $previousDaily = (clone $previous)->selectRaw('DATE(paid_at) AS day, SUM(amount) AS aggregate')
+            ->groupByRaw('DATE(paid_at)')->pluck('aggregate', 'day');
+        $series = [];
+        $bucketSize = (int) ceil($period / 10);
+
+        foreach ($trend as $index => $bucket) {
+            $offset = $index * $bucketSize;
+            $length = min($bucketSize, $period - $offset);
+            $actual = 0;
+            $prior = 0;
+            for ($day = $offset; $day < $offset + $length; $day++) {
+                $actual += (float) ($currentDaily[$start->copy()->addDays($day)->toDateString()] ?? 0);
+                $prior += (float) ($previousDaily[$previousStart->copy()->addDays($day)->toDateString()] ?? 0);
+            }
+            $series[] = ['label' => $bucket['label'], 'range' => $bucket['range'], 'current' => $actual, 'previous' => $prior];
+        }
+
+        return [
+            'currency' => $currency,
+            'currencies' => $currencies,
+            'outstanding' => $outstanding,
+            'overdue' => $overdue,
+            'received' => (float) $current->sum('amount'),
+            'previous' => (float) $previous->sum('amount'),
+            'series' => $series,
         ];
     }
 
