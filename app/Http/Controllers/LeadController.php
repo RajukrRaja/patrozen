@@ -46,9 +46,11 @@ class LeadController extends Controller
 
         $query->latest();
 
-        $perPage = $request->input('per_page', '25');
+        $requestedPerPage = $request->input('per_page', '25');
+        $perPage = $requestedPerPage === 'all' ? 500 : (is_scalar($requestedPerPage) ? (int) $requestedPerPage : 25);
+        $perPage = in_array($perPage, [25, 100, 200, 500], true) ? $perPage : 25;
 
-        $leads = $query->paginate($perPage === 'all' ? 500 : (int) $perPage)->withQueryString();
+        $leads = $query->paginate($perPage)->withQueryString();
 
         $statuses = LeadStatus::where('is_active', true)
             ->orderBy('sort_order')

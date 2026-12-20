@@ -1,12 +1,17 @@
-<section class="ws-card crm-section">
+@php($isDataPage = request()->routeIs("portal.projects.index"))
+<section @if($isDataPage) class="crm-dataset" data-crm-dataset="portal-projects" @else class="ws-card crm-section" @endif>
+    @if($isDataPage)
+        <div class="crm-data-toolbar">@include('partials.crm-data-tools')</div>
+    @else
     <div class="crm-card-heading">
         <div><h2>{{ $projectHeading ?? 'Projects' }}</h2></div>
         @unless(request()->routeIs('portal.projects.index'))
             <a class="crm-text-link" href="{{ route(auth()->user()->role === 'admin' ? 'admin.projects.index' : 'portal.projects.index') }}">View all →</a>
         @endunless
     </div>
-    <div class="ws-table">
-        <table>
+    @endif
+    <div class="ws-table @if($isDataPage) crm-data-scroll @endif">
+        <table @if($isDataPage) class="crm-data-table" data-grid-table @endif>
             <thead><tr><th>Project</th><th>Status</th><th>Progress</th><th>Due date</th></tr></thead>
             <tbody>
                 @forelse($projects as $project)
@@ -23,6 +28,10 @@
         </table>
     </div>
     @if($projects instanceof \Illuminate\Contracts\Pagination\Paginator)
-        <div class="crm-pagination">{{ $projects->withQueryString()->links() }}</div>
+        @if($isDataPage && $projects instanceof \Illuminate\Contracts\Pagination\LengthAwarePaginator)
+            @include('partials.crm-data-footer', ['records' => $projects->withQueryString()])
+        @else
+            <div class="crm-pagination">{{ $projects->withQueryString()->links() }}</div>
+        @endif
     @endif
 </section>

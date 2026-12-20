@@ -2,15 +2,14 @@
 
 @section('content')
 
-<div class="container-fluid py-4">
+<div class="crm-leads-workspace">
 
-    {{-- Header --}}
 
-    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <header class="crm-data-heading">
 
         <div>
 
-            <h2 class="mb-1">Lead Management</h2>
+            <h1>Leads <span class="crm-data-count">{{ number_format($leads->total()) }}</span></h1>
 
 
         </div>
@@ -83,9 +82,8 @@
 
         </div>
 
-    </div>
+    </header>
 
-    {{-- Flash messages --}}
 
     @if(session('success'))
 
@@ -153,378 +151,62 @@
 
     @endif
 
-    {{-- CSV Import --}}
-
-    <div class="card border-0 shadow-sm mb-4">
-
-        <div class="card-header bg-white py-3">
-
-            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-
-                <div>
-
-                    <h5 class="mb-1">Import Leads</h5>
-
-                    <p class="text-muted small mb-0">Upload a CSV file to add multiple leads in one step.</p>
-
-                </div>
-
-                <a href="{{ route('admin.leads.download-csv-template') }}" class="btn btn-sm btn-outline-secondary">
-
-                    Download Template
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <div class="card-body">
-
-            <form action="{{ route('admin.leads.import-csv') }}" method="POST" enctype="multipart/form-data">
-
-                @csrf
-
-                <div class="row g-3 align-items-end">
-
-                    <div class="col-lg-9">
-
-                        <label for="csv_file" class="form-label fw-semibold">CSV file</label>
-
-                        <input
-
-                            type="file"
-
-                            name="csv_file"
-
-                            id="csv_file"
-
-                            class="form-control"
-
-                            accept=".csv,.txt,text/csv"
-
-                            required
-
-                        >
-
-                        <div class="form-text">
-
-                            Use the template to see supported column headers. Existing duplicate emails may be skipped.
-
-                        </div>
-
-                        @error('csv_file')
-
-                            <div class="text-danger small mt-1">{{ $message }}</div>
-
-                        @enderror
-
-                    </div>
-
-                    <div class="col-lg-3">
-
-                        <button type="submit" class="btn btn-primary w-100">
-
-                            Import CSV
-
-                        </button>
-
-                    </div>
-
-                </div>
-
+    <details class="crm-import-panel" @if($errors->has('csv_file')) open @endif>
+        <summary class="crm-data-button"><i class="bi bi-upload" aria-hidden="true"></i> Import CSV</summary>
+        <form action="{{ route('admin.leads.import-csv') }}" method="POST" enctype="multipart/form-data" class="crm-import-form">
+            @csrf
+            <label for="csv_file" class="crm-sr-only">CSV file</label>
+            <input type="file" name="csv_file" id="csv_file" class="form-control" accept=".csv,.txt,text/csv" required>
+            <button type="submit" class="ws-btn">Import</button>
+            <a class="crm-data-clear" href="{{ route('admin.leads.download-csv-template') }}">Download template</a>
+        </form>
+    </details>
+    <section class="crm-dataset" data-crm-dataset="leads" data-grid-native-selection>
+        <div class="crm-data-toolbar">
+            <form id="lead-filter-form" method="GET" action="{{ route('admin.leads.index') }}" class="crm-data-filter">
+                <div class="crm-data-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="search" id="lead-search" value="{{ request('search') }}" aria-label="Search leads" placeholder="Name, email, phone or company"></div>
+                <select name="status_id" id="status-filter" aria-label="Lead status">
+                    <option value="">All statuses</option>
+                    @foreach($statuses as $status)
+                        <option value="{{ $status->id }}" @selected((string) request('status_id') === (string) $status->id)>{{ $status->name }}</option>
+                    @endforeach
+                </select>
+                <select name="city" id="city-filter" aria-label="City">
+                    <option value="">All cities</option>
+                    @foreach($cities as $cityOption)
+                        <option value="{{ $cityOption }}" @selected(request('city') === $cityOption)>{{ $cityOption }}</option>
+                    @endforeach
+                </select>
+                @foreach(['source_id','state','industry','contact_filter','follow_up_filter','priority','date_filter','date_from','date_to'] as $filter)
+                    @if(request()->filled($filter) && is_scalar(request($filter)))
+                        <input type="hidden" name="{{ $filter }}" value="{{ request($filter) }}">
+                    @endif
+                @endforeach
+                <button type="submit" class="crm-data-button">Apply</button>
+                @if(request()->except('page'))
+                    <a href="{{ route('admin.leads.index') }}" class="crm-data-clear">Clear</a>
+                @endif
             </form>
-
-        </div>
-
-    </div>
-
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-
-        <div class="text-muted small">
-
-            <span class="fw-semibold text-dark">{{ $leads->total() }}</span> leads found
-
-            <span class="mx-2">·</span>
-
-            Showing {{ $leads->count() }} on this page
-
-        </div>
-
-        <div class="text-muted small">Page {{ $leads->currentPage() }} of {{ $leads->lastPage() }}</div>
-
-    </div>
-
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-3">
-        <div class="text-muted small">Use filters below to find businesses by location, category, contact status or follow-up.</div>
-        <div class="d-flex align-items-center gap-2">
-            <label for="lead-page-size" class="form-label small mb-0 fw-semibold">Show</label>
-            <select id="lead-page-size" name="per_page" form="lead-filter-form" class="form-select form-select-sm" style="width:auto; min-width:140px;">
-                <option value="25" @selected((string) request('per_page', '25') === '25')>25 leads</option>
-                <option value="100" @selected((string) request('per_page') === '100')>100 leads</option>
-                <option value="200" @selected((string) request('per_page') === '200')>200 leads</option>
-                <option value="500" @selected(in_array((string) request('per_page'), ['500', 'all'], true))>500 leads</option>
+            <select id="lead-page-size" name="per_page" form="lead-filter-form" aria-label="Rows per page">
+                @foreach([25,100,200,500] as $size)
+                    <option value="{{ $size }}" @selected((int) $leads->perPage() === $size)>{{ $size }} rows</option>
+                @endforeach
             </select>
+            @include('partials.crm-data-tools')
         </div>
-    </div>
-
-    {{-- Filters --}}
-
-    <div class="card border-0 shadow-sm mb-4">
-
-        <div class="card-header bg-white py-3">
-            <h5 class="mb-1">Find the right leads</h5>
-            <p class="small text-muted mb-0">Search by city, state, business category, sales status, priority and follow-up.</p>
-        </div>
-
-        <div class="card-body">
-
-            <form id="lead-filter-form" method="GET" action="{{ route('admin.leads.index') }}">
-
-                <div class="row g-3 align-items-end">
-
-                    <div class="col-lg-4 col-md-6">
-
-                        <label for="lead-search" class="form-label">Search Leads</label>
-
-                        <input
-
-                            type="text"
-
-                            name="search"
-
-                            id="lead-search"
-
-                            class="form-control"
-
-                            value="{{ request('search') }}"
-
-                            placeholder="Name, email, phone or company"
-
-                        >
-
-                    </div>
-
-                    <div class="col-lg-2 col-md-6">
-
-                        <label for="status-filter" class="form-label">Status</label>
-
-                        <select name="status_id" id="status-filter" class="form-select">
-
-                            <option value="">All statuses</option>
-
-                            @foreach($statuses as $status)
-
-                                <option value="{{ $status->id }}" @selected((string) request('status_id') === (string) $status->id)>
-
-                                    {{ $status->name }}
-
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                    </div>
-
-                    <div class="col-lg-2 col-md-6">
-
-                        <label for="source-filter" class="form-label">Source</label>
-
-                        <select name="source_id" id="source-filter" class="form-select">
-
-                            <option value="">All sources</option>
-
-                            @foreach($sources as $source)
-
-                                <option value="{{ $source->id }}" @selected((string) request('source_id') === (string) $source->id)>
-
-                                    {{ $source->name }}
-
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                    </div>
-
-                    <div class="col-lg-2 col-md-6">
-
-                        <label for="city-filter" class="form-label">City</label>
-                        <select name="city" id="city-filter" class="form-select">
-                            <option value="">All cities</option>
-                            @foreach($cities as $cityOption)
-                                <option value="{{ $cityOption }}" @selected(request('city') === $cityOption)>{{ $cityOption }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6">
-                        <label for="state-filter" class="form-label">State</label>
-                        <select name="state" id="state-filter" class="form-select">
-                            <option value="">All states</option>
-                            @foreach($states as $stateOption)
-                                <option value="{{ $stateOption }}" @selected(request('state') === $stateOption)>{{ $stateOption }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6">
-                        <label for="industry-filter" class="form-label">Business category / industry</label>
-                        <select name="industry" id="industry-filter" class="form-select">
-                            <option value="">All categories</option>
-                            @foreach($industries as $industryOption)
-                                <option value="{{ $industryOption }}" @selected(request('industry') === $industryOption)>{{ $industryOption }}</option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6">
-                        <label for="contact-filter" class="form-label">Contact status</label>
-                        <select name="contact_filter" id="contact-filter" class="form-select">
-                            <option value="">All leads</option>
-                            <option value="not_contacted" @selected(request('contact_filter') === 'not_contacted')>Not contacted yet</option>
-                            <option value="contacted" @selected(request('contact_filter') === 'contacted')>Contacted</option>
-                        </select>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6">
-                        <label for="follow-up-filter" class="form-label">Follow-up</label>
-                        <select name="follow_up_filter" id="follow-up-filter" class="form-select">
-                            <option value="">All follow-ups</option>
-                            <option value="overdue" @selected(request('follow_up_filter') === 'overdue')>Overdue follow-up</option>
-                            <option value="today" @selected(request('follow_up_filter') === 'today')>Due today</option>
-                            <option value="upcoming" @selected(request('follow_up_filter') === 'upcoming')>Upcoming follow-up</option>
-                            <option value="none" @selected(request('follow_up_filter') === 'none')>No follow-up scheduled</option>
-                        </select>
-                    </div>
-
-                    <div class="col-lg-3 col-md-6">
-                        <label for="priority-filter" class="form-label">Priority</label>
-
-                        <select name="priority" id="priority-filter" class="form-select">
-
-                            <option value="">All priorities</option>
-
-                            @foreach(['low', 'medium', 'high', 'urgent'] as $priority)
-
-                                <option value="{{ $priority }}" @selected(request('priority') === $priority)>
-
-                                    {{ ucfirst($priority) }}
-
-                                </option>
-
-                            @endforeach
-
-                        </select>
-
-                    </div>
-
-                    <div class="col-lg-2 col-md-6">
-
-                        <label for="date-filter" class="form-label">Created date</label>
-
-                        <select name="date_filter" id="date-filter" class="form-select">
-
-                            <option value="" @selected(request('date_filter') === '')>Any time</option>
-
-                            <option value="today" @selected(request('date_filter') === 'today')>Today</option>
-
-                            <option value="weekly" @selected(request('date_filter') === 'weekly')>This week</option>
-
-                            <option value="monthly" @selected(request('date_filter') === 'monthly')>This month</option>
-
-                            <option value="custom" @selected(request('date_filter') === 'custom')>Custom date</option>
-
-                        </select>
-
-                    </div>
-
-                    <div class="col-lg-2 col-md-6 custom-date-field d-none">
-
-                        <label for="date-from" class="form-label">From</label>
-
-                        <input type="date" name="date_from" id="date-from" class="form-control" value="{{ request('date_from') }}">
-
-                    </div>
-
-                    <div class="col-lg-2 col-md-6 custom-date-field d-none">
-
-                        <label for="date-to" class="form-label">To</label>
-
-                        <input type="date" name="date_to" id="date-to" class="form-control" value="{{ request('date_to') }}">
-
-                    </div>
-
-                    <div class="col-lg-2 d-flex gap-2">
-
-                        <button type="submit" class="btn btn-primary ">Apply filters</button>
-
-                        <a href="{{ route('admin.leads.index') }}" class="btn btn-outline-secondary">Reset</a>
-
-                    </div>
-
-                </div>
-
-            </form>
-
-            @if(request()->filled('search'))
-
-                <div class="mt-3">
-
-                    <a href="{{ route('admin.leads.duplicate-check', ['search' => request('search')]) }}"
-
-                       class="btn btn-sm btn-outline-warning">
-
-                        Check Duplicates for Search
-
-                    </a>
-
-                </div>
-
-            @endif
-
-        </div>
-
-    </div>
-
-    {{-- Bulk actions and lead table --}}
-
+        @if(request()->hasAny(['source_id','state','industry','contact_filter','follow_up_filter','priority','date_filter','date_from','date_to']))
+            <div class="crm-data-active">Additional URL filters are active. <a href="{{ route('admin.leads.index') }}">Clear all</a></div>
+        @endif
+        @if(request()->filled('search'))
+            <div class="crm-data-active"><a href="{{ route('admin.leads.duplicate-check', ['search' => request('search')]) }}">Check duplicates for this search</a></div>
+        @endif
     <form id="bulk-leads-form" method="POST" action="{{ route('admin.leads.bulk-assign') }}">
 
         @csrf
 
-        <div class="card border-0 shadow-sm">
-
-            <div class="card-header bg-white py-3">
-
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
-
-                    <h5 class="mb-0">All Leads</h5>
-
-                    <span class="small text-muted">Select rows below to perform bulk actions.</span>
-
-                </div>
-
-            </div>
-
-            <div class="card-body border-bottom bg-light">
-
-                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-
-                    <div>
-
-                        <h6 class="mb-1">Bulk Actions</h6>
-
-                        <p class="text-muted small mb-0">Select leads from the table, choose a value, then run an action.</p>
-
-                    </div>
-
-                    <span class="badge bg-white text-secondary border">Selected rows only</span>
-
-                </div>
-
+        <details class="crm-lead-bulk" data-lead-bulk>
+            <summary class="crm-data-button"><i class="bi bi-check2-square" aria-hidden="true"></i> Bulk actions <span data-lead-count></span></summary>
+            <div class="crm-lead-bulk-panel">
                 <div class="row g-3 align-items-end">
 
                     <div class="col-xl-3 col-md-6">
@@ -626,24 +308,22 @@
                 </div>
 
             </div>
-
-            <div class="card-body p-0">
-
-                <div class="table-responsive">
-
-                    <table class="table table-hover align-middle mb-0">
+        </details>
+    </form>
+    <div class="crm-data-scroll ws-table" aria-label="Leads table">
+                    <table class="crm-data-table" data-grid-table>
 
                         <thead class="table-light">
 
                             <tr>
 
-                                <th class="ps-3">
+                                <th class="crm-data-check" data-grid-selection-column>
 
                                     <input type="checkbox" id="select-all-leads" class="form-check-input" aria-label="Select all leads on this page">
 
                                 </th>
 
-                                <th>Lead</th>
+                                <th data-grid-fixed>Lead</th>
 
                                 <th>Company</th>
 
@@ -661,7 +341,7 @@
 
                                 <th>Follow-up</th>
 
-                                <th class="text-end pe-3">Actions</th>
+                                <th data-grid-action>Actions</th>
 
                             </tr>
 
@@ -673,13 +353,13 @@
 
                                 <tr>
 
-                                    <td class="ps-3">
+                                    <td class="crm-data-check">
 
                                         <input
 
                                             type="checkbox"
 
-                                            name="lead_ids[]"
+                                            name="lead_ids[]" form="bulk-leads-form"
 
                                             value="{{ $lead->id }}"
 
@@ -699,7 +379,7 @@
 
                                         </a>
 
-                                        <div class="small text-muted">#{{ $lead->id }}</div>
+                                        <div class="small text-muted">{{ $lead->email ?: '#'.$lead->id }}</div>
 
                                     </td>
 
@@ -797,7 +477,7 @@
 
                                     <td class="text-end pe-3">
 
-                                        <div class="d-inline-flex flex-wrap justify-content-end gap-1">
+                                        <div class="crm-data-row-actions" data-grid-action-menu>
 
                                             <a href="{{ route('admin.leads.show', $lead->id) }}"
 
@@ -809,10 +489,8 @@
 
 @if($lead->phone)
     @php
-        // Normalize phone number for WhatsApp
         $whatsappPhone = preg_replace('/\D+/', '', (string) $lead->phone);
 
-        // Convert common Indian phone formats to international format
         if (strlen($whatsappPhone) === 10) {
             $whatsappPhone = '91' . $whatsappPhone;
         } elseif (
@@ -862,28 +540,7 @@
     @endif
 @endif
 
-<script>
-    function sendLeadWhatsApp(button) {
-        const phone = (button.dataset.phone || '').replace(/\D/g, '');
-        const message = button.dataset.message || '';
 
-        if (!phone) {
-            alert('A valid phone number is not available.');
-            return;
-        }
-
-        if (!message.trim()) {
-            alert('WhatsApp message is empty.');
-            return;
-        }
-
-        const whatsappUrl =
-            'https://wa.me/' + phone +
-            '?text=' + encodeURIComponent(message);
-
-        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
-    }
-</script>
 
 <form method="POST"
 
@@ -938,54 +595,16 @@
                         </tbody>
 
                     </table>
-
-                </div>
-
-            </div>
-
-            @if($leads->hasPages())
-
-                <div class="card-footer bg-white">
-
-                    {{ $leads->links() }}
-
-                </div>
-
-            @endif
-
-        </div>
-
-    </form>
-
+    </div>
+    @include('partials.crm-data-footer', ['records' => $leads])
+    </section>
 </div>
 
 <script>
 
 document.addEventListener('DOMContentLoaded', function () {
 
-    const dateFilter = document.getElementById('date-filter');
-
-    const customDateFields = document.querySelectorAll('.custom-date-field');
-
-    const toggleCustomDateFields = function () {
-
-        const isCustom = dateFilter && dateFilter.value === 'custom';
-
-        customDateFields.forEach(function (field) {
-
-            field.classList.toggle('d-none', !isCustom);
-
-        });
-
-    };
-
-    if (dateFilter) {
-
-        dateFilter.addEventListener('change', toggleCustomDateFields);
-
-        toggleCustomDateFields();
-
-    }
+    document.getElementById('lead-page-size')?.addEventListener('change', function () { this.form.requestSubmit(); });
 
     const selectAll = document.getElementById('select-all-leads');
 
@@ -1042,6 +661,10 @@ document.addEventListener('DOMContentLoaded', function () {
             if (!submitter) return;
 
             const action = submitter.getAttribute('formaction') || bulkForm.getAttribute('action');
+
+            if (!action.includes('bulk-delete')) {
+                bulkForm.querySelector('[data-bulk-delete-method]')?.remove();
+            }
 
             if (action.includes('bulk-delete')) {
 

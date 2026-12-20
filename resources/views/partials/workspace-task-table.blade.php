@@ -1,6 +1,6 @@
-<div class="ws-table">
-    <table>
-        <thead><tr><th>Task</th><th>Project</th><th>Assignee</th><th>Status</th><th>Due date</th></tr></thead>
+<div class="ws-table @if($dataGrid ?? false) crm-data-scroll @endif">
+    <table @if($dataGrid ?? false) class="crm-data-table" data-grid-table @endif>
+        <thead><tr><th data-grid-fixed>Task</th><th>Project</th><th>Assignee</th><th>Status</th><th>Due date</th></tr></thead>
         <tbody>
             @forelse($taskRows as $task)
                 <tr>

@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="{{ asset('css/crm-workspace.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/crm-compact.css') }}?v=2">
     <link rel="stylesheet" href="{{ asset('css/crm-polish.css') }}?v=1">
+    <link rel="stylesheet" href="{{ asset('css/crm-data-workspace.css') }}?v=1">
 </head>
 @php
     $workspaceUser = auth()->user();
@@ -38,7 +39,7 @@
     $initials = mb_strtoupper(mb_substr(trim($workspaceUser->name), 0, 1));
     $workspaceHome = $workspaceUser->role === 'admin' ? route('admin.dashboard') : route('dashboard');
 @endphp
-<body class="ws-body crm-compact" data-workspace-role="{{ $workspaceUser->role }}" data-workspace-user="{{ $workspaceUser->id }}">
+<body class="ws-body crm-compact{{ request()->routeIs('*.create', '*.edit') ? ' crm-form-page' : '' }}" data-workspace-role="{{ $workspaceUser->role }}" data-workspace-user="{{ $workspaceUser->id }}">
     <a class="ws-skip" href="#workspace-content">Skip to content</a>
     <header class="ws-top crm-topbar">
         <div class="crm-top-brand">
@@ -121,6 +122,7 @@
     <script src="{{ asset('js/crm-workspace.js') }}?v=3" defer></script>
     <noscript><style>.crm-compact .ws-sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important}.crm-compact .ws-shell{display:block!important;padding-top:0!important}.crm-compact .ws-main{margin:0!important}.crm-compact .crm-topbar{position:static!important}.crm-menu-toggle,.crm-nav-search,.crm-theme-switch,.crm-nav-search-trigger{display:none!important}</style></noscript>
     <script src="{{ asset('js/crm-polish.js') }}?v=1" defer></script>
+    <script src="{{ asset('js/crm-data-workspace.js') }}?v=1" defer></script>
     @stack('scripts')
 </body>
 </html>

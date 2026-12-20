@@ -1,136 +1,42 @@
-
 @extends('layouts.admin')
-
-@section('title', 'All Invoices')
-
+@section('title', 'Invoices')
 @section('content')
-<div class="container-fluid py-4">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h2 class="mb-1">Invoice Management</h2>
-        </div>
-        <a href="{{ route('admin.invoices.create') }}" class="btn btn-primary">
-            Create Invoice
-        </a>
-    </div>
-
-    @if(session('success'))
-        <div class="alert alert-success">{{ session('success') }}</div>
-    @endif
-
-    @if(session('error'))
-        <div class="alert alert-danger">{{ session('error') }}</div>
-    @endif
-
-    @if($errors->any())
-        <div class="alert alert-danger">
-            <ul class="mb-0">
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
+<header class="crm-data-heading">
+    <h1>Invoices <span class="crm-data-count">{{ number_format($invoices->total()) }}</span></h1>
+    <a href="{{ route('admin.invoices.create') }}" class="ws-btn"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add invoice</a>
+</header>
+<div class="crm-data-summary">
+    <div><span>Total invoices</span><strong>{{ number_format($totalInvoices) }}</strong></div>
+    @foreach(['total_amount' => 'Invoice value', 'total_paid' => 'Received', 'total_pending' => 'Outstanding'] as $field => $label)
+        <div><span>{{ $label }}</span><strong>@forelse($currencyTotals as $totals)<span>{{ $totals->currency }} {{ number_format((float) $totals->{$field}, 2) }}</span>@empty 0.00 @endforelse</strong></div>
+    @endforeach
+</div>
+<section class="crm-dataset" data-crm-dataset="invoices">
+    <div class="crm-data-toolbar">
+        <form method="GET" action="{{ route('admin.invoices.index') }}" class="crm-data-filter">
+            <div class="crm-data-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="search" value="{{ request('search') }}" placeholder="Invoice or customer…" aria-label="Search invoices"></div>
+            <select name="status" aria-label="Invoice status">
+                <option value="">All statuses</option>
+                @foreach(['draft','sent','paid','cancelled'] as $status)
+                    <option value="{{ $status }}" @selected(request('status') === $status)>{{ ucfirst($status) }}</option>
                 @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <div class="row g-3 mb-4">
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="text-muted">Total Invoices</div>
-                    <h3>{{ $totalInvoices }}</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="text-muted">Invoice Value</div>
-                    <h3>@forelse($currencyTotals as $totals)<span class="d-block">{{ $totals->currency }} {{ number_format((float) $totals->total_amount, 2) }}</span>@empty 0.00 @endforelse</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="text-muted">Amount Received</div>
-                    <h3>@forelse($currencyTotals as $totals)<span class="d-block">{{ $totals->currency }} {{ number_format((float) $totals->total_paid, 2) }}</span>@empty 0.00 @endforelse</h3>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <div class="card border-0 shadow-sm">
-                <div class="card-body">
-                    <div class="text-muted">Outstanding Amount</div>
-                    <h3>@forelse($currencyTotals as $totals)<span class="d-block">{{ $totals->currency }} {{ number_format((float) $totals->total_pending, 2) }}</span>@empty 0.00 @endforelse</h3>
-                </div>
-            </div>
-        </div>
+            </select>
+            @foreach(['from_date','to_date'] as $dateField)
+                @if(request()->filled($dateField))<input type="hidden" name="{{ $dateField }}" value="{{ request($dateField) }}">@endif
+            @endforeach
+            <button type="submit" class="crm-data-button">Apply</button>
+            @if(request()->hasAny(['search','status','from_date','to_date']))
+                <a href="{{ route('admin.invoices.index') }}" class="crm-data-clear">Clear</a>
+            @endif
+        </form>
+        @include('partials.crm-data-tools')
     </div>
-
-    <div class="card border-0 shadow-sm mb-4">
-        <div class="card-body">
-            <form method="GET" action="{{ route('admin.invoices.index') }}">
-                <div class="row g-3">
-                    <div class="col-md-4">
-                        <input
-                            type="text"
-                            name="search"
-                            class="form-control"
-                            placeholder="Invoice number, customer..."
-                            value="{{ request('search') }}"
-                        >
-                    </div>
-
-                    <div class="col-md-2">
-                        <select name="status" class="form-select">
-                            <option value="">All statuses</option>
-                            @foreach(['draft', 'sent', 'paid', 'cancelled'] as $status)
-                                <option value="{{ $status }}" @selected(request('status') === $status)>
-                                    {{ ucfirst($status) }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-
-                    <div class="col-md-2">
-                        <input
-                            type="date"
-                            name="from_date"
-                            class="form-control"
-                            value="{{ request('from_date') }}"
-                        >
-                    </div>
-
-                    <div class="col-md-2">
-                        <input
-                            type="date"
-                            name="to_date"
-                            class="form-control"
-                            value="{{ request('to_date') }}"
-                        >
-                    </div>
-
-                    <div class="col-md-2 d-flex gap-2">
-                        <button class="btn btn-primary" type="submit">Filter</button>
-                        <a
-                            href="{{ route('admin.invoices.index') }}"
-                            class="btn btn-outline-secondary"
-                        >
-                            Reset
-                        </a>
-                    </div>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <div class="card border-0 shadow-sm">
-        <div class="card-body">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle">
+    @if(request()->filled('from_date') || request()->filled('to_date'))<div class="crm-data-active">Date: {{ request('from_date') ?: 'Any' }} – {{ request('to_date') ?: 'Any' }}</div>@endif
+    <div class="crm-data-scroll ws-table" aria-label="Invoices table">
+                <table class="crm-data-table" data-grid-table>
                     <thead>
                         <tr>
-                            <th>Invoice</th>
+                            <th scope="col" data-grid-fixed>Invoice</th>
                             <th>Customer</th>
                             <th>Issue Date</th>
                             <th>Due Date</th>
@@ -138,7 +44,7 @@
                             <th>Paid</th>
                             <th>Balance</th>
                             <th>Status</th>
-                            <th>Actions</th>
+                            <th scope="col" data-grid-action>Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -176,22 +82,13 @@
                                 </td>
 
                                 <td>
-                                    @php
-                                        $badgeClass = match($invoice->status) {
-                                            'paid' => 'success',
-                                            'sent' => 'primary',
-                                            'cancelled' => 'danger',
-                                            default => 'secondary',
-                                        };
-                                    @endphp
-
-                                    <span class="badge bg-{{ $badgeClass }}">
+                                    <span class="crm-data-status" data-state="{{ $invoice->status }}">
                                         {{ ucfirst($invoice->status) }}
                                     </span>
                                 </td>
 
                                 <td>
-                                    <div class="d-flex gap-1 flex-wrap">
+                                    <div class="crm-data-row-actions" data-grid-action-menu>
                                         <a
                                             href="{{ route('admin.invoices.show', $invoice) }}"
                                             class="btn btn-sm btn-outline-primary"
@@ -216,7 +113,7 @@
                                             <form
                                                 method="POST"
                                                 action="{{ route('admin.invoices.send-email', $invoice) }}"
-                                                onsubmit="return confirm('Send invoice email to {{ $invoice->customer_email }}?')"
+                                                onsubmit="return confirm('Send invoice email to this customer?')"
                                             >
                                                 @csrf
 
@@ -269,17 +166,14 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="9" class="text-center py-4">
+                                <td colspan="9" class="crm-data-empty">
                                     No invoices found.
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
                 </table>
-            </div>
-
-            {{ $invoices->links() }}
-        </div>
     </div>
-</div>
+    @include('partials.crm-data-footer', ['records' => $invoices])
+</section>
 @endsection

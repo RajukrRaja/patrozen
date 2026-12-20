@@ -10,11 +10,28 @@ use Illuminate\Validation\Rule;
 
 class UserManagementController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $users = User::latest()->paginate(15);
+        $search = is_string($request->query('search')) ? mb_substr(trim($request->query('search')), 0, 150) : '';
+        $role = in_array($request->query('role'), ['admin', 'manager', 'client', 'user'], true) ? $request->query('role') : '';
+        $status = in_array($request->query('status'), ['active', 'inactive', 'suspended'], true) ? $request->query('status') : '';
 
-        return view('admin.users.index', compact('users'));
+        $users = User::query()
+            ->when($search !== '', function ($query) use ($search) {
+                $query->where(function ($query) use ($search) {
+                    foreach (['name', 'email', 'phone', 'company_name'] as $column) {
+                        $query->orWhere($column, 'like', '%'.$search.'%');
+                    }
+                });
+            })
+            ->when($role !== '', fn ($query) => $query->where('role', $role))
+            ->when($status !== '', fn ($query) => $query->where('status', $status))
+            ->latest()
+            ->orderByDesc('id')
+            ->paginate(25)
+            ->withQueryString();
+
+        return view('admin.users.index', compact('users', 'search', 'role', 'status'));
     }
 
     public function create()
