@@ -10,7 +10,7 @@
  <label>Phone / WhatsApp<input name="phone" type="tel" autocomplete="tel" value="{{ old('phone') }}" maxlength="20" required placeholder="+91"></label>
  <label class="pz-wide">Email (optional)<input name="email" type="email" autocomplete="email" value="{{ old('email') }}" maxlength="150" placeholder="you@company.com"></label>
  <label>Service<select name="service" required><option value="">Select a service</option>@foreach(collect($leadOptions ?? ['Website Development','Mobile App Development','Shopify Development','WordPress Development','Laravel Development','SEO & Digital Marketing','CRM Solutions','Workflow Automation','AI Integration','Other']) as $option)<option value="{{ $option }}" @selected(old('service') === $option)>{{ $option }}</option>@endforeach</select></label>
- <label>Estimated budget<select name="budget"><option value="">Not decided</option>@foreach(['Under ₹25,000','₹25,000 – ₹50,000','₹50,000 – ₹1,00,000','₹1,00,000+'] as $budget)<option value="{{ $budget }}" @selected(old('budget') === $budget)>{{ $budget }}</option>@endforeach</select></label>
+ <label>Estimated budget<select name="budget"><option value="">Not decided</option>@foreach(['Under ₹15,000','₹15,000–₹35,000','₹35,000–₹75,000','₹75,000–₹1,50,000','₹1,50,000+'] as $budget)<option value="{{ $budget }}" @selected(old('budget') === $budget)>{{ $budget }}</option>@endforeach</select></label>
  <label class="pz-wide">Project details (optional)<textarea name="message" maxlength="2000" rows="4" placeholder="What would you like to build or improve?">{{ old('message') }}</textarea></label>
  </div>
  <button type="submit" class="button">Send project enquiry</button>

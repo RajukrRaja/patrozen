@@ -6,21 +6,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="theme-color" content="#080912">
-<title>Website Development Company in Noida | Patrozen</title>
-<meta name="description" content="Patrozen is a website development company in Noida, India building websites, mobile apps, Shopify stores, CRM, automation and SEO. Request a quote.">
+<title>Patrozen | Web Development, Ecommerce &amp; AI Automation</title>
+<meta name="description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for your business in India.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{{ route('home') }}">
 <link rel="icon" type="image/png" href="{{ asset('apple-touch-icon.png') }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrozen">
-<meta property="og:title" content="Website Development Company in Noida | Patrozen">
-<meta property="og:description" content="Patrozen is a website development company in Noida, India building websites, mobile apps, Shopify stores, CRM, automation and SEO. Request a quote.">
+<meta property="og:title" content="Patrozen | Web Development, Ecommerce &amp; AI Automation">
+<meta property="og:description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for your business in India.">
 <meta property="og:url" content="{{ route('home') }}">
 <meta property="og:image" content="{{ asset('images/seo/automation.webp') }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Website Development Company in Noida | Patrozen">
-<meta name="twitter:description" content="Patrozen is a website development company in Noida, India building websites, mobile apps, Shopify stores, CRM, automation and SEO. Request a quote.">
+<meta name="twitter:title" content="Patrozen | Web Development, Ecommerce &amp; AI Automation">
+<meta name="twitter:description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for your business in India.">
 <meta name="twitter:image" content="{{ asset('images/seo/automation.webp') }}">
 <script type="application/ld+json">
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website development company in Noida, India offering website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.', 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
@@ -28,10 +28,6 @@
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 <link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=5">
 @php
-    $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
-    $googleAdsId = trim((string) config('services.google_ads.conversion_id'));
-    $googleAdsConversionLabel = trim((string) config('services.google_ads.conversion_label'));
-    $googleTagId = $googleAnalyticsId ?: $googleAdsId;
     $offerings = [
         ['name'=>'Web & software development','verb'=>'Build','description'=>'Launch a website, mobile app or custom system that makes doing business simpler.','image'=>'development','alt'=>'Illustrative software design workspace','links'=>['website-development'=>'Website development','mobile-app-development'=>'Mobile apps','wordpress-development'=>'WordPress','laravel-development'=>'Laravel development','custom-software-development'=>'Custom software']],
         ['name'=>'Ecommerce development','verb'=>'Sell','description'=>'Create a store that is easy to shop, manage and grow, from product discovery to checkout.','image'=>'commerce','alt'=>'Illustrative online storefront and product workspace','links'=>['shopify-development'=>'Shopify development','ecommerce-development'=>'Ecommerce development','ecommerce-seo'=>'Ecommerce SEO']],
@@ -53,17 +49,14 @@
         ['Can you integrate AI and automation into existing systems?', 'We review the use case, authorized data, integration options and human review requirements before selecting the right approach.'],
     ];
 @endphp
-@if($googleTagId !== '')
-<script>window.addEventListener('load',function(){var tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id={{ urlencode($googleTagId) }}';document.head.appendChild(tag)},{once:true});</script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-window.gtag=gtag; gtag('js',new Date());
-const analyticsId=@json($googleAnalyticsId), adsId=@json($googleAdsId);
-if(analyticsId)gtag('config',analyticsId);
-if(adsId && adsId!==analyticsId)gtag('config',adsId);
-</script>
-@endif
+@php
+    $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
+    $googleAdsId = trim((string) config('services.google_ads.conversion_id'));
+    $googleAdsConversionLabel = trim((string) config('services.google_ads.conversion_label'));
+    $googleTagId = $googleAnalyticsId ?: $googleAdsId;
+@endphp
+@include('public.partials.measurement')
+
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-20">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
@@ -87,15 +80,15 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     </div>
     <div class="pz-hero-reference-copy">
     <h1 id="pz-hero-title">
-     <span class="pz-hero-reference-label">Website Development Company in Noida, India</span>
+     <span class="pz-hero-reference-label">Web development, ecommerce &amp; AI automation</span>
      Your business,<br>
      <span class="pz-hero-reference-line">finally <span class="pz-hero-type-stage"><span class="pz-hero-type-size" aria-hidden="true">ready to grow.</span><span class="pz-hero-type" aria-hidden="true" data-pz-hero-words="in sync.|in focus.|in motion.|ready to grow.">in sync.<span class="pz-hero-cursor"></span></span><span class="sr-only">in sync.</span></span></span>
     </h1>
-    <p class="pz-hero-reference-sub">Bring your website, client relationships, projects and business workflows into sync with custom software, mobile apps, ecommerce, AI automation and SEO.</p>
+    <p class="pz-hero-reference-sub">Build a website or store that captures enquiries, sends them to your team and keeps follow-ups on track. Serving businesses in Noida and across India.</p>
     <div class="pz-hero-clean-actions">
-     <a href="{{ route('contact') }}" class="btn btn-primary" data-open-lead data-lead-purpose="Website development">Discuss your project <span aria-hidden="true">↗</span></a>
+     <a href="{{ route('contact') }}" class="btn btn-primary" data-open-lead data-lead-purpose="Website Development">Discuss your project <span aria-hidden="true">↗</span></a>
      <a href="{{ route('services.index') }}" class="btn btn-outline">Explore services</a>
-     <a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="pz-hero-start">{{ auth()->check() ? 'Dashboard' : 'Get started' }}</a>
+     <a href="#pricing" class="pz-hero-start">Estimate project cost</a>
     </div>
     </div>
 
@@ -183,7 +176,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
  <div class="pz-workplace-photos"><figure><img src="{{ asset('images/agency/team.webp') }}" alt="Stock photograph of people collaborating around a desk" width="900" height="600" loading="lazy" decoding="async"></figure><figure><img src="{{ asset('images/agency/office.webp') }}" alt="Stock photograph of a modern office meeting space" width="900" height="675" loading="lazy" decoding="async"></figure></div>
  </div><p class="pz-image-disclosure">Illustrative workplace photography; not photographs of Patrozen personnel or premises.</p></div></section>
   <section class="shell pz-expanded-section pz-motion-gallery" id="project-gallery">
-    <div class="section-heading"><div><p class="eyebrow">Digital possibilities</p><h2>Explore what we can build.</h2></div><p>Illustrative project imagery, not client case studies.</p></div>
+    <div class="section-heading"><div><p class="eyebrow">Digital possibilities</p><h2>Explore what we can build.</h2></div><p>Sample projects show how a store, a website and an automated workflow could fit your business.</p></div>
     <div class="pz-gallery-controls"><button type="button" data-pz-gallery-prev aria-label="Previous project" hidden>Previous</button><button type="button" data-pz-gallery-next aria-label="Next project" hidden>Next</button></div>
     <div class="pz-gallery-viewport" tabindex="0" aria-label="Project gallery"><div class="pz-gallery-track">
     @foreach([['showcase-development','Custom applications','custom-software-development'],['showcase-commerce','Commerce experiences','ecommerce-development'],['showcase-automation','Connected workflows','crm-solutions'],['core-seo-services','Digital visibility','seo-services']] as $galleryItem)
@@ -199,6 +192,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
  <section class="section pricing" id="pricing"><div class="shell">
     <div class="section-heading"><div><p class="eyebrow">Pricing &amp; plans</p><h2>Clear scope.<br>Transparent pricing.</h2></div><div><p>Choose an available plan or ask us to prepare a quote that fits your actual requirements.</p><a class="text-link" href="{{ route('pricing') }}">Pricing information</a></div></div>
     @if($servicesWithPricing->isNotEmpty())
+    @include('public.partials.estimate')
     <div class="pricing-list">
     @foreach($servicesWithPricing as $service)
       <details class="pricing-item">
@@ -209,7 +203,6 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
           @foreach($service->pricingPlans as $plan)
           <article class="plan"><h3>{{ $service->name }} — {{ $plan->name }}</h3>
           <strong class="plan-price">{{ strtoupper($plan->currency ?? $service->currency ?? 'INR') }} {{ number_format((float) $plan->price, 0) }}</strong>
-          @if($plan->compare_at_price && (float) $plan->compare_at_price > (float) $plan->price)<p>Reference price: <del>{{ strtoupper($plan->currency ?? $service->currency ?? 'INR') }} {{ number_format((float) $plan->compare_at_price, 0) }}</del></p>@endif
           <p>{{ \Illuminate\Support\Str::headline($plan->billing_type ?? 'one-time') }}</p>
           <p>Delivery: {{ $plan->delivery_days ? $plan->delivery_days . ' days estimated' : 'To be agreed' }}<br>Revisions: {{ $plan->unlimited_revisions ? 'Unlimited' : ($plan->revision_limit ?? 'To be agreed') }}</p>
           @if($plan->description)<p>{{ $plan->description }}</p>@endif
@@ -263,7 +256,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch</a>@include('public.partials.social-links')</div>
     @foreach([
       'Explore services'=>['services.index'=>'All services','service-categories.index'=>'Service categories','industries.index'=>'Industries','pricing'=>'Pricing & plans','how-we-work'=>'How we work'],
-      'About Patrozen'=>['about'=>'About us','portfolio'=>'Portfolio','case-studies.index'=>'Case studies','team.index'=>'Our team','testimonials'=>'Testimonials','careers'=>'Careers'],
+      'About Patrozen'=>['about'=>'About us','portfolio'=>'Project examples','how-we-work'=>'How we work','team.index'=>'Our team','project-guides.index'=>'Project guides','careers'=>'Careers'],
       'Resources & account'=>['blog.index'=>'Blog & insights','faq'=>'FAQs','contact'=>'Contact','login'=>'Client login','register'=>'Create account','dashboard'=>'Dashboard'],
     ] as $heading=>$links)
     <div class="footer-column"><h2>{{ $heading }}</h2>@foreach($links as $routeName=>$label)<a href="{{ route($routeName) }}">{{ $label }}</a>@endforeach</div>
@@ -318,7 +311,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </section>
 @include('public.partials.engagement')
 <script defer src="{{ asset('js/public-navigation.js') }}?v=5"></script>
-<script defer src="{{ asset('js/public-engagement.js') }}?v=1"></script>
+<script defer src="{{ asset('js/public-engagement.js') }}?v=2"></script>
 <script defer src="{{ asset('js/patrozen-hero.js') }}?v=3"></script>
 @php
     // A stale/missing Vite build must not break the public homepage.
@@ -333,9 +326,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script type="module" src="{{ $heroThreeAsset }}" data-pz-three-module></script>
 @endif
 <script type="module" src="{{ asset('js/homepage.js') }}?v=3"></script>
-<script defer src="{{ asset('js/lead-form.js') }}?v=3"></script>
+<script defer src="{{ asset('js/lead-form.js') }}?v=4"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-10"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-11"></script>
 <script defer src="{{ asset('js/agency-motion.js') }}?v=5"></script>
 </body>
 </html>

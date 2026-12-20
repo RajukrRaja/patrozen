@@ -1,4 +1,4 @@
-/* Public engagement: native dialogs, page-local reminders and a client-side project brief. */
+/* Public engagement: native dialogs, a client-side project brief. */
 (() => {
   'use strict';
   const offer = document.querySelector('[data-pz-offer]');
@@ -6,15 +6,8 @@
   if (!offer || !planner || typeof offer.showModal !== 'function') return;
   const plan = planner.querySelector('[data-pz-plan-form]');
   const phone = '917903185457';
-  const retries = [5000, 15000, 20000, 30000, 45000, 60000, 90000, 120000, 180000];
-  const retryDelay = index => retries[index] ?? Math.min(2147000000, retries.at(-1) + (index - retries.length + 1) * 60000);
-  let dismissed = 0, timer = null, stopped = false;
   const focusBefore = new WeakMap();
   const current = () => [offer, planner].find(dialog => dialog.open);
-  const clearReminder = () => { clearTimeout(timer); timer = null; };
-  const blocked = () => document.visibilityState !== 'visible'
-    || !!document.querySelector('dialog[open], .lead-modal-backdrop.open, #panChatPanel.open, .pz-main-nav.is-open, .pz-nav-group[open], [data-pz-nav-search][open]')
-    || !!document.activeElement?.closest('input, textarea, select, [contenteditable="true"]');
   const openDialog = dialog => {
     if (dialog.open || current()) return false;
     focusBefore.set(dialog, document.activeElement);
@@ -22,32 +15,16 @@
     dialog.querySelector('[data-pz-eng-close]')?.focus({preventScroll:true});
     return true;
   };
-  const schedule = delay => {
-    clearReminder();
-    if (stopped) return;
-    timer = setTimeout(() => {
-      timer = null;
-      if (stopped) return;
-      if (blocked()) { schedule(2000); return; }
-      openDialog(offer);
-    }, delay);
-  };
-  const stop = () => { stopped = true; clearReminder(); };
-  const closeDialog = (dialog, reason = 'dismiss') => {
+  const closeDialog = dialog => {
     if (!dialog?.open) return;
-    if (dialog === offer && reason === 'dismiss' && !stopped) {
-      schedule(retryDelay(dismissed++));
-    } else if (reason === 'action' || reason === 'stop') stop();
     dialog.close();
     const previous = focusBefore.get(dialog);
     if (previous?.isConnected && previous !== document.body && previous.getClientRects().length) previous.focus({preventScroll:true});
   };
   document.documentElement.classList.add('pz-eng-ready');
 
-  // Manual opening never starts competing dialogs; offer retries remain page-local.
   document.querySelectorAll('[data-pz-eng-open-offer]').forEach(button => button.addEventListener('click', () => {
     if (current()) return;
-    clearReminder();
     openDialog(offer);
   }));
   document.querySelectorAll('[data-pz-eng-open-planner]').forEach(button => button.addEventListener('click', () => {
@@ -66,7 +43,6 @@
     dialog.addEventListener('pointerdown', event => { backdropPress = isBackdrop(event); });
     dialog.addEventListener('click', event => { if (backdropPress && isBackdrop(event)) closeDialog(dialog);backdropPress = false; });
   }
-  offer.querySelector('[data-pz-offer-stop]')?.addEventListener('click', () => closeDialog(offer, 'stop'));
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && current()) {
       event.preventDefault();event.stopImmediatePropagation();closeDialog(current());
@@ -79,7 +55,7 @@
       action.dataset.leadPurpose = plan.elements.service.value;
     }
     const dialog = current();
-    if (dialog) closeDialog(dialog, 'action'); else stop();
+    if (dialog) closeDialog(dialog);
   }, true);
 
   const makeBrief = () => {
@@ -105,7 +81,8 @@
     event.preventDefault();
     if (!plan.reportValidity()) return;
     const url = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(makeBrief());
-    closeDialog(planner, 'action');
+    document.dispatchEvent(new Event('pz:whatsapp'));
+    closeDialog(planner);
     window.location.assign(url);
   });
   planner.querySelector('[data-pz-plan-copy]')?.addEventListener('click', async () => {
@@ -125,5 +102,4 @@
     }
   });
   updatePlan();
-  schedule(800);
 })();

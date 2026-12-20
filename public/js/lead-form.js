@@ -16,7 +16,7 @@
   try{const response=await fetch(form.action,{method:'POST',credentials:'same-origin',headers:{Accept:'application/json','X-Requested-With':'XMLHttpRequest','X-CSRF-TOKEN':form.querySelector('[name="_token"]').value},body:new FormData(form),signal:controller.signal});const data=await response.json().catch(()=>null);
    if(!response.ok||!data)throw Error(data?.errors?Object.values(data.errors).flat().join(' '):data?.message||'Unable to send. Please try again.');
    status.textContent=data.message||'Thank you! Your enquiry has been received.';status.classList.add('show');form.reset();
-   if(typeof window.gtag==='function'){try{if(form.dataset.googleAds&&form.dataset.googleAdsLabel)window.gtag('event','conversion',{send_to:form.dataset.googleAds+'/'+form.dataset.googleAdsLabel});if(form.dataset.googleAnalytics)window.gtag('event','generate_lead',{event_category:'engagement',event_label:'website_lead_form'});}catch(_){}}
+   if(data.created===true && typeof window.gtag==='function'){try{if(form.dataset.googleAds&&form.dataset.googleAdsLabel)window.gtag('event','conversion',{send_to:form.dataset.googleAds+'/'+form.dataset.googleAdsLabel});if(form.dataset.googleAnalytics)window.gtag('event','generate_lead',{send_to:form.dataset.googleAnalytics,event_category:'engagement',event_label:'website_lead_form'});}catch(_){}}
   }catch(err){status.textContent=err.name==='AbortError'?'The response timed out. Check your connection before retrying.':err.message||'Unable to send. Please try again.';status.classList.add('show','error');}
   finally{clearTimeout(timeout);busy=false;btn.disabled=false;btn.innerHTML=original;form.removeAttribute('aria-busy');}
  });

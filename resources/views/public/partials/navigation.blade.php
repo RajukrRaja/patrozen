@@ -62,12 +62,12 @@
         'label'=>'Collaboration','route'=>'contact','active'=>['how-we-work'],'heading'=>'Start a project','intro'=>'',
         'groups'=>[
             ['title'=>'Start together','route'=>'contact','links'=>[['Start a project','contact'],['Request a consultation','contact'],['Discuss a budget','pricing'],['Our process','how-we-work']]],
-            ['title'=>'Work with us','route'=>'portfolio','links'=>[['Case studies','case-studies.index'],['Our portfolio','portfolio'],['Client feedback','testimonials'],['Meet our team','team.index'],['Partnership enquiry','contact']]],
+            ['title'=>'Work with us','route'=>'portfolio','links'=>[['Project examples','portfolio'],['Planning guides','project-guides.index'],['Meet our team','team.index'],['Partnership enquiry','contact']]],
         ],
     ];
     $pzNavigation['company']['label'] = 'About Us';
     $pzNavigation['resources']['label'] = 'Blogs';
-    $pzNavigation['work']['label'] = 'Portfolio';
+    $pzNavigation['work']['label'] = 'Project examples';
     $pzServiceDescriptions = [
         'website-development'=>'Business websites & marketing sites','mobile-app-development'=>'iOS, Android & cross-platform apps','wordpress-development'=>'Flexible content management','laravel-development'=>'Custom web apps & APIs','custom-software-development'=>'Business tools & SaaS platforms',
         'shopify-development'=>'Store setup & custom themes','ecommerce-development'=>'Online stores & checkout experiences','ecommerce-seo'=>'Product visibility & organic traffic',

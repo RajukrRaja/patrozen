@@ -38,8 +38,8 @@
         <a class="pz-eng-primary" data-pz-eng-contact href="{{ $pzEngWhatsApp }}?text={{ rawurlencode('Hello Patrozen, I am interested in your New Year 30% offer. Please share the project eligibility and quote.') }}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#pz-eng-icon-message"/></svg> Claim offer on WhatsApp</a>
         <a class="pz-eng-secondary" data-pz-eng-enquiry data-open-lead href="{{ route('contact') }}">Request a project quote <svg aria-hidden="true"><use href="#pz-eng-icon-arrow"/></svg></a>
     </div>
-    <details class="pz-offer-terms"><summary>Offer details</summary><p>Ask us to confirm eligible services, project scope and the discount in your written quote.</p></details>
-    <div class="pz-offer-dismiss"><button type="button" data-pz-eng-close>Maybe later</button><button type="button" data-pz-offer-stop>Don't remind me on this page</button></div>
+    <details class="pz-offer-terms"><summary>Offer details</summary><p>The calculator uses published prices. We confirm eligibility, any discount and the final total in your written quote.</p></details>
+    <div class="pz-offer-dismiss"><button type="button" data-pz-eng-close>Close offer</button></div>
 </dialog>
 <dialog id="pz-project-planner" class="pz-eng-dialog pz-planner-dialog" aria-labelledby="pz-planner-title" data-pz-planner>
     <button class="pz-eng-close" type="button" data-pz-eng-close aria-label="Close project planner"><svg aria-hidden="true"><use href="#pz-eng-icon-close"/></svg></button>

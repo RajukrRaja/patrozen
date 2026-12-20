@@ -4,6 +4,13 @@
 <script>document.documentElement.classList.add('pz-js');window.addEventListener('load',function(){if(!document.querySelector('.pz-nav-enhanced'))document.documentElement.classList.remove('pz-js');if(!document.documentElement.classList.contains('pz-interactive-ready'))document.documentElement.classList.remove('pz-js')},{once:true});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+@php
+    $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
+    $googleAdsId = trim((string) config('services.google_ads.conversion_id'));
+    $googleAdsConversionLabel = trim((string) config('services.google_ads.conversion_label'));
+    $googleTagId = $googleAnalyticsId ?: $googleAdsId;
+@endphp
+@include('public.partials.measurement')
 <title>{{ $metaTitle }}</title>
 <meta name="description" content="{{ $metaDescription }}">
 <meta name="robots" content="{{ $noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large' }}">
@@ -70,6 +77,12 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     @if(request()->routeIs('services.index','contact','portfolio','testimonials'))<div class="pz-page-motion-control"><button type="button" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button></div>@endif
     @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ filled($heroAlt) ? $heroAlt : $title }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
   </section>
+  @if(request()->routeIs('pricing','noida') || (request()->routeIs('services.show') && request()->route('slug') === 'website-development'))
+  <section class="section"><h2>Plan your website budget</h2>
+    <p>For a service business, start with the pages buyers need to compare your work and request a quote. For an online store, include your product count, shipping areas and payment options in the brief.</p>
+    <a class="button" href="{{ route('home') }}#pricing">Compare plans and estimate costs</a>
+  </section>
+  @endif
   @if($contactForm)<div class="pz-contact-options"><a href="#project-enquiry"><strong>Project quotation</strong><span>Share your requirements with our team.</span></a><a href="{{ route('services.index') }}"><strong>Explore our expertise</strong><span>Find the right solution for your business.</span></a><a href="{{ route('login') }}"><strong>Existing clients</strong><span>Access your client workspace.</span></a></div>@endif
   @if(request()->routeIs('services.index'))
   <section class="section pz-catalog-overview"><h2>Discover the right service</h2><div class="pz-catalog-grid pz-catalog-editorial">
@@ -78,7 +91,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     @endforeach
   </div></section>
   @elseif(request()->routeIs('portfolio'))
-  <section class="section pz-catalog-overview"><h2>Project types we can help you build</h2><p>These are illustrative solution categories, not published client case studies.</p><div class="pz-catalog-grid pz-catalog-editorial">
+  <section class="section pz-catalog-overview"><h2>Project types we can help you build</h2><p>Explore sample project scopes. Select a service to see what a build could include.</p><div class="pz-catalog-grid pz-catalog-editorial">
     @foreach(['development'=>['Custom web applications','Planning, dashboards, portals and integrations.','custom-software-development'],'commerce'=>['Online stores','Product discovery, checkout and order workflows.','ecommerce-development'],'automation'=>['Business systems','CRM, lead management and workflow automation.','crm-solutions'],'marketing'=>['Digital growth projects','Search visibility, useful content and measurement.','seo-services']] as $key=>$project)
       <a href="{{ route('services.show',$project[2]) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="Illustrative project concept for {{ strtolower($project[0]) }}" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $project[0] }}</h3><p>{{ $project[1] }}</p><strong>View service details</strong></div></a>
     @endforeach
@@ -100,7 +113,27 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   @endisset
   @isset($blogArticle)
   <nav class="blog-chips" aria-label="Article topics"><a href="{{ route('blog.category',$blogArticle->category_slug) }}">{{ $blogArticle->category }}</a>@foreach($blogArticle->tags??[] as $tag)<a href="{{ route('blog.tag',$tag) }}">{{ \Illuminate\Support\Str::headline($tag) }}</a>@endforeach <span>{{ $blogArticle->published_at->format('d M Y') }}</span></nav>
-  <article class="long-guide blog-content">{!! $blogHtml !!}</article>
+  @php
+    $articleBody = str_replace(
+        'href="'.e(route('home')).'">Discuss your website project with Patrozen',
+        'href="'.e(route('contact')).'#project-enquiry">Discuss your website project with Patrozen',
+        $blogHtml
+    );
+  @endphp
+  <article class="long-guide blog-content">{!! $articleBody !!}</article>
+  @php
+    $relatedService = match ($blogArticle->category_slug) {
+        'commerce' => ['ecommerce-development', 'Explore ecommerce development'],
+        'marketing' => ['seo-services', 'Explore SEO services'],
+        'ai' => ['ai-integration', 'Explore AI integrations'],
+        'automation' => ['workflow-automation', 'Explore workflow automation'],
+        default => ['website-development', 'Explore website development'],
+    };
+  @endphp
+  <nav class="blog-chips" aria-label="Plan a related project">
+    <a href="{{ route('services.show', $relatedService[0]) }}">{{ $relatedService[1] }}</a>
+    <a href="{{ route('contact') }}#project-enquiry">Request a project quote</a>
+  </nav>
   @endisset
   @foreach($sections as $heading => $items)
     @if(count($items))
@@ -216,13 +249,13 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 </main>
 <footer class="wrap footer">
   <div><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology for ambitious businesses.</p><span>© {{ now()->year }} Patrozen</span>@include('public.partials.social-links')</div>
-  <nav aria-label="Footer"><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('blog.index') }}">Blog</a><a href="{{ route('about') }}">About</a><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
+  <nav aria-label="Footer"><a href="{{ route('portfolio') }}">Project examples</a><a href="{{ route('blog.index') }}">Blog</a><a href="{{ route('about') }}">About</a><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
 </footer>
 @include('public.partials.engagement')
 <script defer src="{{ asset('js/public-navigation.js') }}?v=5"></script>
-<script defer src="{{ asset('js/public-engagement.js') }}?v=1"></script>
+<script defer src="{{ asset('js/public-engagement.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-10"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-11"></script>
 <script defer src="{{ asset('js/agency-motion.js') }}?v=5"></script>
 @isset($projectWorksheet)<script defer src="{{ asset('js/project-worksheet.js') }}?v=1"></script>@endisset
 </body>

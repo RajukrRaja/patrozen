@@ -30,6 +30,13 @@ return [
         ],
     ],
 
+    'google_analytics' => ['measurement_id' => env('GOOGLE_ANALYTICS_MEASUREMENT_ID')],
+    'google_ads' => [
+        'conversion_id' => env('GOOGLE_ADS_CONVERSION_ID'),
+        'conversion_label' => env('GOOGLE_ADS_CONVERSION_LABEL'),
+    ],
+    'search_console' => ['verification' => env('GOOGLE_SITE_VERIFICATION')],
+
     'gemini' => [
         'key' => env('GEMINI_API_KEY'),
         'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),

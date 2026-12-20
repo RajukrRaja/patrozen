@@ -24,7 +24,7 @@ document.querySelectorAll('form[data-pz-enquiry]').forEach(form=>{
    const data=await response.json().catch(()=>null);
    if(!response.ok||!data)throw Error(data?.errors?Object.values(data.errors).flat().join(' '):data?.message||'Unable to submit your enquiry. Please try again.');
    status.textContent=data.message||'Your enquiry has been received.';form.reset();
-   if(typeof window.gtag==='function'){try{if(form.dataset.googleAds&&form.dataset.googleAdsLabel)window.gtag('event','conversion',{send_to:form.dataset.googleAds+'/'+form.dataset.googleAdsLabel});if(form.dataset.googleAnalytics)window.gtag('event','generate_lead');}catch(_){}}
+   if(data.created===true && typeof window.gtag==='function'){try{if(form.dataset.googleAds&&form.dataset.googleAdsLabel)window.gtag('event','conversion',{send_to:form.dataset.googleAds+'/'+form.dataset.googleAdsLabel});if(form.dataset.googleAnalytics)window.gtag('event','generate_lead',{send_to:form.dataset.googleAnalytics});}catch(_){}}
   }catch(error){status.dataset.error='true';status.textContent=error.message||'Unable to send. Please try again.';}
   finally{busy=false;button.disabled=false;button.textContent=original;}
  });

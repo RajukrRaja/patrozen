@@ -17,6 +17,12 @@ class InstantContactController extends Controller
             'email' => ['nullable', 'email', 'max:150'],
             'service' => ['required', 'string', 'max:180'],
             'budget' => ['nullable', 'string', 'max:80'],
+            'utm_source' => ['nullable','string','max:100','regex:/^[a-z0-9 _.-]+$/i'],
+            'utm_medium' => ['nullable','string','max:100','regex:/^[a-z0-9 _.-]+$/i'],
+            'utm_campaign' => ['nullable','string','max:100','regex:/^[a-z0-9 _.-]+$/i'],
+            'landing_path' => ['nullable','string','max:240','regex:~^/[a-z0-9/_-]*$~i'],
+            'enquiry_path' => ['nullable','string','max:240','regex:~^/[a-z0-9/_-]*$~i'],
+            'referrer_host' => ['nullable','string','max:253','regex:/^[a-z0-9.-]+$/i'],
             'message' => ['nullable', 'string', 'max:2000'],
         ]);
 
@@ -28,7 +34,7 @@ class InstantContactController extends Controller
         $lock = 'enquiry:'.hash('sha256', json_encode([$phone, $email, $data['name'], $description], JSON_THROW_ON_ERROR));
 
         try {
-            Cache::lock($lock, 10)->block(3, function () use ($data, $description, $phone, $email) {
+            $created = Cache::lock($lock, 10)->block(3, function () use ($data, $description, $phone, $email) {
                 $duplicate = Lead::query()
                     ->where('capture_method', 'website')
                     ->where('phone', $phone)
@@ -45,9 +51,14 @@ class InstantContactController extends Controller
                         'email' => $email,
                         'capture_method' => 'website',
                         'description' => $description,
-                        'metadata' => ['service' => $data['service'], 'budget' => $data['budget'] ?? null, 'message' => $data['message'] ?? null],
+                        'metadata' => [
+                            'attribution' => array_intersect_key($data, array_flip([
+                                'utm_source', 'utm_medium', 'utm_campaign', 'landing_path', 'enquiry_path', 'referrer_host',
+                            ])),
+                            'service' => $data['service'], 'budget' => $data['budget'] ?? null, 'message' => $data['message'] ?? null],
                     ]);
                 }
+                return !$duplicate;
             });
         } catch (LockTimeoutException) {
             abort(429, 'Please retry your enquiry shortly.');
@@ -55,7 +66,7 @@ class InstantContactController extends Controller
 
         $message = 'Thank you! Your enquiry has been received.';
         return $request->expectsJson()
-            ? response()->json(['message' => $message])
+            ? response()->json(['message' => $message, 'created' => $created])
             : redirect()->route('contact')->with('success', $message);
     }
 }

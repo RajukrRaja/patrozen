@@ -254,6 +254,20 @@
                 </div>
             </div>
 
+            @if(data_get($lead->metadata, 'attribution'))
+            <section class="card mb-3">
+                <div class="card-body">
+                    <h5>Enquiry source</h5>
+                    <dl class="mb-0">
+                    @foreach(['utm_source'=>'Source', 'utm_medium'=>'Medium', 'utm_campaign'=>'Campaign', 'referrer_host'=>'Referring site', 'landing_path'=>'First page', 'enquiry_path'=>'Enquiry page'] as $key => $label)
+                        @if($value = data_get($lead->metadata, 'attribution.'.$key))
+                            <dt>{{ $label }}</dt><dd class="text-break">{{ $value }}</dd>
+                        @endif
+                    @endforeach
+                    </dl>
+                </div>
+            </section>
+            @endif
             {{-- Description and Lost Reason --}}
             <div class="card border-0 shadow-sm mb-4">
                 <div class="card-header bg-white py-3">
