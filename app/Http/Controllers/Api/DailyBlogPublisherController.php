@@ -14,6 +14,8 @@ use Illuminate\Validation\Rule;
 class DailyBlogPublisherController extends Controller
 {
     private const CATEGORIES = ['Development', 'Commerce', 'Marketing', 'Automation', 'AI'];
+    private const MANUAL_LIMIT = 4;
+    private const DAILY_LIMIT = 5;
 
     private function today(): string
     {
@@ -23,6 +25,27 @@ class DailyBlogPublisherController extends Controller
     private function existingToday(string $day)
     {
         return BlogPost::query()->where('slug', 'like', '%-daily-'.$day)->first();
+    }
+
+    private function manualToday(string $day)
+    {
+        return BlogPost::query()->where('slug', 'like', '%-manual-%-'.$day);
+    }
+
+    private function quota(string $day): array
+    {
+        $manual = $this->manualToday($day)->count();
+        $automatic = $this->existingToday($day) ? 1 : 0;
+
+        return [
+            'daily_limit' => self::DAILY_LIMIT,
+            'manual_limit' => self::MANUAL_LIMIT,
+            'published_today' => $manual + $automatic,
+            'remaining_today' => max(0, self::DAILY_LIMIT - $manual - $automatic),
+            'manual_published_today' => $manual,
+            'manual_remaining' => max(0, self::MANUAL_LIMIT - $manual),
+            'automatic_remaining' => 1 - $automatic,
+        ];
     }
 
     private function summary(BlogPost $post): array
@@ -56,6 +79,8 @@ class DailyBlogPublisherController extends Controller
             'timezone' => 'Asia/Kolkata',
             'daily_article' => $post ? $this->summary($post) : null,
             'categories' => self::CATEGORIES,
+            'manual_articles' => $this->manualToday($day)->orderBy('id')->get()->map(fn (BlogPost $post) => $this->summary($post))->values(),
+            'quota' => $this->quota($day),
         ]);
     }
 
@@ -80,6 +105,16 @@ class DailyBlogPublisherController extends Controller
 
     public function publish(Request $request): JsonResponse
     {
+        return $this->publishArticle($request, false);
+    }
+
+    public function publishManual(Request $request): JsonResponse
+    {
+        return $this->publishArticle($request, true);
+    }
+
+    private function publishArticle(Request $request, bool $manual): JsonResponse
+    {
         if (!BlogPost::storageReady()) {
             return $this->unavailable();
         }
@@ -96,12 +131,13 @@ class DailyBlogPublisherController extends Controller
             'focus_keyword' => ['required', 'string', 'min:3', 'max:150'],
         ]);
 
-        $day = $this->today();
         try {
-            return Cache::lock('patrozen-blog-publisher:'.$day, 60)->block(5, function () use ($data, $day) {
-                if ($post = $this->existingToday($day)) {
-                    // A retry or concurrent invocation must not publish a second article.
-                    return response()->json(['created' => false, 'reason' => 'already_published_today', 'article' => $this->summary($post)]);
+            // Serialize both routes, including retries spanning an IST date boundary.
+            return Cache::lock('patrozen-blog-publisher:write', 60)->block(5, function () use ($data, $manual) {
+                $day = $this->today();
+                if (!$manual && ($post = $this->existingToday($day))) {
+                    // Preserve the existing automatic publisher's one-per-day retry contract.
+                    return response()->json(['created' => false, 'reason' => 'already_published_today', 'article' => $this->summary($post), 'quota' => $this->quota($day)]);
                 }
 
                 $base = Str::slug($data['title']);
@@ -110,6 +146,19 @@ class DailyBlogPublisherController extends Controller
                 }
                 $normalizedTitle = Str::lower(trim($data['title']));
                 $normalizedKeyword = Str::lower(trim($data['focus_keyword']));
+                // Stable fingerprint means an identical manual topic is idempotent even after midnight.
+                $fingerprint = substr(hash('sha256', $normalizedTitle."\0".$normalizedKeyword), 0, 32);
+                if ($manual && ($post = BlogPost::query()->where('slug', 'like', '%-manual-'.$fingerprint.'-%')->first())) {
+                    if (Str::lower(trim($post->title)) !== $normalizedTitle || Str::lower(trim((string) $post->focus_keyword)) !== $normalizedKeyword) {
+                        return response()->json(['message' => 'An existing article already uses this topic identifier.'], 409);
+                    }
+
+                    return response()->json(['created' => false, 'reason' => 'already_published_topic', 'article' => $this->summary($post), 'quota' => $this->quota($day)]);
+                }
+
+                if ($manual && $this->manualToday($day)->count() >= self::MANUAL_LIMIT) {
+                    return response()->json(['message' => 'The four manual publishing slots for today have been used.', 'reason' => 'manual_daily_limit_reached', 'quota' => $this->quota($day)], 429);
+                }
                 $legacy = config('patrozen-seo.blogs', []);
                 $duplicateLegacy = array_key_exists($base, $legacy) || collect($legacy)->contains(fn ($entry) => Str::lower(trim($entry[0])) === $normalizedTitle);
                 if ($duplicateLegacy || BlogPost::query()
@@ -131,7 +180,7 @@ class DailyBlogPublisherController extends Controller
                     default => 'development',
                 };
                 $image = 'images/seo/'.$group.'.webp';
-                $suffix = '-daily-'.$day;
+                $suffix = $manual ? '-manual-'.$fingerprint.'-'.$day : '-daily-'.$day;
                 $slug = rtrim(Str::substr($base, 0, 180 - strlen($suffix)), '-').$suffix;
                 $post = BlogPost::create([
                     ...$data,
@@ -145,10 +194,10 @@ class DailyBlogPublisherController extends Controller
                     'noindex' => false,
                     'author_id' => null,
                 ]);
-                return response()->json(['created' => true, 'article' => $this->summary($post)], 201);
+                return response()->json(['created' => true, 'article' => $this->summary($post), 'quota' => $this->quota($day)], 201);
             });
         } catch (LockTimeoutException) {
-            return response()->json(['message' => 'Daily publication is busy. Check status before retrying.'], 409);
+            return response()->json(['message' => 'Publication is busy. Check status and existing topics before retrying.'], 409);
         }
     }
 }
