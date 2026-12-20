@@ -64,7 +64,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-7">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-8">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=5"></head>
 <body class="patrozen-public pz-home">
@@ -78,18 +78,28 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <div class="pz-hero-slider" tabindex="0" data-pz-hero-slider role="region" aria-roledescription="carousel" aria-label="Featured Patrozen services">
    @php
     $featuredHeroServices = [
-     ['website-development','Website development','Build a better online experience','Responsive websites designed around your business goals.','website-development','Custom website development banner with responsive desktop, laptop and mobile interfaces','#63b3ff','#26d9d0'],
-     ['mobile-app-development','App development','Launch your next mobile app','Customer-facing apps and connected mobile workflows.','mobile-app-development','Custom mobile app development banner with two smartphone application interfaces','#ffab57','#ff7f91'],
-     ['shopify-development','Shopify & ecommerce','Turn browsing into buying','Online stores, product discovery and checkout experiences.','shopify-development','Custom Shopify and ecommerce banner with a product catalog, shopping bag and checkout interface','#8ce88a','#f5d16b'],
-     ['ai-integration','AI & automation','Make everyday work simpler','Connect systems and automate repetitive tasks.','ai-automation','Custom AI and automation banner illustrating connected workflow modules','#cc9bff','#62bfff'],
-     ['seo-services','SEO & digital marketing','Get found by the right audience','Search visibility, content and measurable digital growth.','seo-digital-marketing','Custom SEO and digital marketing banner with search and analytics visualizations','#ff97c8','#ffd778'],
+     ['website-development','Web development','Website Design & Development','Build a better online experience','Responsive websites, custom web applications and maintainable content platforms built around your goals.','corporate-website-development','Illustrative corporate portrait beside responsive website design previews','#4de2c4','#3ccfa9',['wordpress-development'=>'WordPress','laravel-development'=>'Laravel','custom-software-development'=>'Custom software']],
+     ['mobile-app-development','Application development','Mobile Application Development','Launch your next mobile app','Design customer-friendly apps and connected workflows for phones and tablets.','corporate-mobile-app-development','Illustrative corporate portrait with smartphone application previews','#78caff','#63a9ef',['custom-software-development'=>'Custom applications','crm-solutions'=>'CRM integrations','workflow-automation'=>'Connected workflows']],
+     ['shopify-development','Ecommerce development','Shopify & Ecommerce Stores','Turn browsing into buying','Build a store with product discovery, reliable checkout and straightforward management.','corporate-shopify-development','Illustrative corporate portrait with ecommerce storefront and product packaging','#a8e46c','#78c753',['ecommerce-development'=>'Ecommerce stores','ecommerce-seo'=>'Ecommerce SEO','wordpress-development'=>'WordPress stores']],
+     ['ai-integration','Business automation','AI & Workflow Automation','Make everyday work simpler','Connect your CRM, applications and business processes with practical automation.','corporate-ai-automation','Illustrative corporate portrait with a connected business workflow interface','#b5abff','#8f9aef',['workflow-automation'=>'Workflow automation','crm-solutions'=>'CRM solutions','custom-software-development'=>'Custom systems']],
+     ['seo-services','Search & marketing','SEO & Digital Marketing Solutions','Get found by the right audience','Improve search visibility with technical SEO, useful content and thoughtful digital campaigns.','corporate-seo-digital-marketing','Illustrative corporate portrait beside a search analysis dashboard','#ffd383','#eebc68',['technical-seo'=>'Technical SEO','local-seo'=>'Local SEO','digital-marketing'=>'Digital marketing']],
     ];
    @endphp
    <div class="pz-hero-slide-stage" id="pz-hero-slides">
     @foreach($featuredHeroServices as $heroService)
-    <article class="pz-hero-banner" data-pz-hero-slide id="pz-hero-slide-{{ $loop->iteration }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ count($featuredHeroServices) }}: {{ $heroService[1] }}" style="--pz-banner-accent:{{ $heroService[6] }};--pz-banner-secondary:{{ $heroService[7] }}" @unless($loop->first) hidden @endunless>
-     <img src="{{ asset('images/banners/'.$heroService[4].'.webp') }}" alt="{{ $heroService[5] }}" width="1920" height="640" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif decoding="async">
-     <div class="pz-hero-banner-copy"><p class="pz-hero-banner-label">{{ $heroService[1] }}</p><h2>{{ $heroService[2] }}</h2><p>{{ $heroService[3] }}</p><a href="{{ route('services.show',$heroService[0]) }}" class="pz-hero-banner-link">Explore {{ $heroService[1] }}</a></div>
+    <article class="pz-hero-banner" data-pz-hero-slide id="pz-hero-slide-{{ $loop->iteration }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ count($featuredHeroServices) }}: {{ $heroService[1] }}" style="--pz-banner-accent:{{ $heroService[7] }};--pz-banner-secondary:{{ $heroService[8] }}" @unless($loop->first) hidden @endunless>
+     <img src="{{ asset('images/banners/'.$heroService[5].'.webp') }}" alt="{{ $heroService[6] }}" width="1920" height="640" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+     <div class="pz-hero-banner-copy">
+      <p class="pz-hero-banner-label">{{ $heroService[1] }}</p>
+      <h2>{{ $heroService[2] }}</h2>
+      <p class="pz-hero-banner-tagline">{{ $heroService[3] }}</p>
+      <div class="pz-hero-banner-chips" aria-label="{{ $heroService[1] }} specialties">@foreach($heroService[9] as $slug=>$label)<a href="{{ route('services.show',$slug) }}">{{ $label }}</a>@endforeach</div>
+      <p class="pz-hero-banner-description">{{ $heroService[4] }}</p>
+      <div class="pz-hero-banner-actions">
+       <a href="{{ route('contact') }}" class="pz-hero-banner-link pz-hero-banner-quote" data-open-lead data-lead-purpose="{{ $heroService[2] }}">Request a quote</a>
+       <a href="{{ route('services.show',$heroService[0]) }}" class="pz-hero-banner-link pz-hero-banner-explore" data-pz-banner-destination>Explore {{ strtolower($heroService[1]) }}</a>
+      </div>
+     </div>
     </article>
     @endforeach
    </div>
@@ -288,6 +298,6 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261220-9"></script>
 <script defer src="{{ asset('js/agency-motion.js') }}?v=4"></script>
-<script defer src="{{ asset('js/agency-hero.js') }}?v=2"></script>
+<script defer src="{{ asset('js/agency-hero.js') }}?v=3"></script>
 </body>
 </html>

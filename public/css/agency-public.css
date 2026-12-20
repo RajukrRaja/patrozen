@@ -900,25 +900,39 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 .pz-hero-sr-heading{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
 .pz-home .pz-hero .pz-hero-slider{width:100%;margin:0}
 .pz-home .pz-hero .pz-hero-slide-stage,.pz-home .pz-hero .pz-hero-banner{border-radius:0;border:0;box-shadow:none}
-/* Custom 3:1 banner artwork: compact, full-bleed, with readable live copy. */
-.pz-home .pz-hero .pz-hero-banner{min-height:clamp(300px,26vw,440px);align-items:center;background:#081021}
+/* Corporate service carousel: real HTML links on original photographic artwork. */
+.pz-home .pz-hero .pz-hero-banner{min-height:clamp(340px,27vw,440px);align-items:center;background:#08090d;cursor:pointer}
 .pz-home .pz-hero .pz-hero-banner img{object-position:right center;width:100%;height:100%;object-fit:contain}
-.pz-home .pz-hero .pz-hero-banner:after{background:linear-gradient(90deg,#081021 0%,#081021de 17%,#08102126 43%,transparent 61%);box-shadow:inset 0 -2px 0 var(--pz-banner-accent)}
-.pz-home .pz-hero .pz-hero-banner-copy{width:min(46%,670px);max-width:none;margin:0 0 0 max(0px,calc((100% - 1800px)/2));padding:24px clamp(24px,5vw,88px);box-sizing:border-box}
-.pz-home .pz-hero .pz-hero-banner-label{font-size:clamp(12px,1vw,15px);margin-bottom:8px}
-.pz-home .pz-hero .pz-hero-banner h2{font-size:clamp(29px,3.3vw,52px);max-width:18ch;line-height:1.08;margin:0 0 10px;text-shadow:0 3px 12px #0003}
-.pz-home .pz-hero .pz-hero-banner-copy>p:not(.pz-hero-banner-label){max-width:38ch;font-size:clamp(14px,1.2vw,17px);margin:0 0 18px}
-.pz-home .pz-hero .pz-hero-banner-link{font-size:14px;min-height:44px;padding:10px 17px}
+.pz-home .pz-hero .pz-hero-banner:after{background:linear-gradient(90deg,#08090d 0%,#08090df5 15%,#08090d94 33%,#08090d00 58%);box-shadow:none;pointer-events:none}
+.pz-home .pz-hero .pz-hero-banner-copy{width:min(50%,760px);max-width:none;margin:0 0 0 max(0px,calc((100% - 1800px)/2));padding:24px clamp(22px,4.8vw,86px);box-sizing:border-box;position:static;z-index:auto}
+.pz-home .pz-hero .pz-hero-banner-label{display:inline-flex;align-items:center;color:var(--pz-banner-accent);background:#151a21;border:1px solid color-mix(in srgb,var(--pz-banner-accent) 48%,#27303a);padding:5px 10px;border-radius:999px;font-size:clamp(10px,.88vw,12px);line-height:1.25;letter-spacing:.07em;margin:0 0 10px}
+.pz-home .pz-hero .pz-hero-banner h2{font-size:clamp(30px,3.4vw,56px);max-width:18ch;line-height:1.06;margin:0 0 7px;letter-spacing:-.045em;color:#f8fafc;text-shadow:none;font-weight:800}
+.pz-home .pz-hero .pz-hero-banner-copy>p.pz-hero-banner-tagline{font-size:clamp(16px,1.45vw,22px);color:var(--pz-banner-accent);line-height:1.25;margin:0 0 12px;font-weight:600;max-width:none}
+.pz-hero-banner-chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.pz-hero-banner-chips a{position:relative;z-index:3;display:inline-flex;align-items:center;min-height:32px;padding:5px 10px;border:1px solid #48515f;border-radius:999px;background:#191e25;color:#f0f4f8;text-decoration:none;font-size:12px;font-weight:600;line-height:1.2}
+.pz-hero-banner-chips a:hover,.pz-hero-banner-chips a:focus-visible{border-color:var(--pz-banner-accent);color:var(--pz-banner-accent)}
+.pz-home .pz-hero .pz-hero-banner-copy>p.pz-hero-banner-description{max-width:49ch;color:#d2d8df;font-size:clamp(13px,1.05vw,16px);line-height:1.5;margin:0 0 16px}
+.pz-hero-banner-actions{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.pz-home .pz-hero .pz-hero-banner-link{font-size:13px;min-height:44px;padding:10px 16px;border-radius:7px;font-weight:750}
+.pz-home .pz-hero .pz-hero-banner-quote{position:relative;z-index:3;background:linear-gradient(100deg,var(--pz-banner-accent),var(--pz-banner-secondary));color:#080d15!important}
+.pz-home .pz-hero .pz-hero-banner-explore{position:static;border:1px solid #5c626a;background:#171b21;color:#fff!important}
+.pz-home .pz-hero .pz-hero-banner-explore:hover{filter:none;transform:none;border-color:var(--pz-banner-accent);color:var(--pz-banner-accent)!important}
+.pz-home .pz-hero .pz-hero-banner-explore::after{content:"";position:absolute;inset:0;z-index:2;cursor:pointer}
+.pz-home .pz-hero .pz-hero-banner-explore:focus-visible::after{outline:3px solid var(--pz-banner-accent);outline-offset:-4px}
+.pz-home .pz-hero .pz-hero-banner-chips a:focus-visible,.pz-home .pz-hero .pz-hero-banner-quote:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .pz-home .pz-hero .pz-hero-slider:focus-visible{outline:3px solid #75baff;outline-offset:-3px}
 @media(max-width:720px){
  .pz-home .pz-hero .pz-hero-banner{min-height:0;flex-direction:column;align-items:stretch}
- .pz-home .pz-hero .pz-hero-banner img{position:relative;inset:auto;width:100%;height:clamp(132px,38vw,210px);object-fit:cover;object-position:right center;z-index:0;flex:none}
- .pz-home .pz-hero .pz-hero-banner:after{background:none;box-shadow:inset 0 -2px 0 var(--pz-banner-accent);z-index:2;pointer-events:none}
- .pz-home .pz-hero .pz-hero-banner-copy{position:relative;width:100%;min-height:218px;padding:16px 20px 18px;margin:0;z-index:1;background:#081021}
- .pz-home .pz-hero .pz-hero-banner h2{font-size:clamp(26px,5vw,34px);max-width:23ch;line-height:1.1;margin-bottom:8px}
- .pz-home .pz-hero .pz-hero-banner-copy>p:not(.pz-hero-banner-label){font-size:14px;margin-bottom:12px}
- .pz-home .pz-hero .pz-hero-banner-label{margin-bottom:6px}
- .pz-home .pz-hero .pz-hero-banner-link{font-size:13px}
+ .pz-home .pz-hero .pz-hero-banner img{position:relative;inset:auto;width:100%;height:clamp(146px,40vw,210px);object-fit:cover;object-position:right center;z-index:0;flex:none}
+ .pz-home .pz-hero .pz-hero-banner:after{background:none;box-shadow:none;z-index:-1}
+ .pz-home .pz-hero .pz-hero-banner-copy{position:static;width:100%;min-height:244px;padding:15px 18px 20px;margin:0;z-index:auto;background:#08090d}
+ .pz-home .pz-hero .pz-hero-banner h2{font-size:clamp(26px,5vw,34px);max-width:24ch;line-height:1.08;margin-bottom:6px}
+ .pz-home .pz-hero .pz-hero-banner-copy>p.pz-hero-banner-tagline{font-size:16px;margin-bottom:10px}
+ .pz-home .pz-hero .pz-hero-banner-copy>p.pz-hero-banner-description{font-size:13px;margin-bottom:12px}
+ .pz-home .pz-hero .pz-hero-banner-label{margin-bottom:7px}
+ .pz-hero-banner-chips{gap:5px;margin-bottom:9px}
+ .pz-hero-banner-chips a{min-height:36px;padding:6px 9px;font-size:11px}
+ .pz-home .pz-hero .pz-hero-banner-link{font-size:12px;padding:9px 12px;min-height:44px}
 }
 
 /* Service directory links contain only the destination label, not the description. */

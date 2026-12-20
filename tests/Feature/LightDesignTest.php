@@ -102,7 +102,7 @@ class LightDesignTest extends TestCase
         $names = ['website-development', 'mobile-app-development', 'shopify-development', 'ai-automation', 'seo-digital-marketing'];
         $hashes = [];
         foreach ($names as $index => $name) {
-            $path = 'images/banners/'.$name.'.webp';
+            $path = 'images/banners/corporate-'.$name.'.webp';
             $image = $images->item($index);
             $this->assertSame(asset($path), $image->getAttribute('src'));
             $this->assertNotEmpty($image->getAttribute('alt'));
@@ -115,6 +115,23 @@ class LightDesignTest extends TestCase
             $this->assertSame($index === 0 ? 'high' : 'lazy', $image->getAttribute($index === 0 ? 'fetchpriority' : 'loading'));
         }
         $this->assertCount(5, array_unique($hashes));
+        $slugs = ['website-development', 'mobile-app-development', 'shopify-development', 'ai-integration', 'seo-services'];
+        $slides = $xpath->query('//*[@data-pz-hero-slide]');
+        foreach ($slugs as $index => $slug) {
+            $slide = $slides->item($index);
+            $destination = $xpath->query('.//a[@data-pz-banner-destination]', $slide);
+            $quote = $xpath->query('.//a[@data-open-lead]', $slide);
+            $chips = $xpath->query('.//div[contains(concat(" ", normalize-space(@class), " "), " pz-hero-banner-chips ")]/a', $slide);
+            $this->assertSame(1, $destination->length);
+            $this->assertSame(route('services.show', $slug), $destination->item(0)->getAttribute('href'));
+            $this->assertSame(1, $quote->length);
+            $this->assertSame(route('contact'), $quote->item(0)->getAttribute('href'));
+            $this->assertCount(3, $chips);
+            foreach ($chips as $chip) {
+                $this->assertStringStartsWith(url('/services/'), $chip->getAttribute('href'));
+            }
+            $this->assertFileDoesNotExist(public_path('images/banners/'.$names[$index].'.webp'));
+        }
     }
 
     public function test_homepage_has_search_metadata_and_descriptive_image_alts(): void
