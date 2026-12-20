@@ -121,6 +121,24 @@ class LightDesignTest extends TestCase
         $this->assertStringContainsString('position:sticky', file_get_contents(public_path('css/patrozen-navigation.css')));
     }
 
+    public function test_public_engagement_dock_offer_and_planner_render(): void
+    {
+        foreach (['/', '/services', '/contact'] as $path) {
+            $document = new \DOMDocument();
+            $document->loadHTML($this->get($path)->assertOk()->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($document);
+            $this->assertSame(1, $xpath->query('//*[@class="pz-contact-dock"]/a[@href="tel:+917903185457"]')->length);
+            $this->assertSame(1, $xpath->query('//*[@class="pz-contact-dock"]/a[starts-with(@href,"https://wa.me/917903185457?")]')->length);
+            $this->assertSame(1, $xpath->query('//dialog[@id="pz-new-year-offer" and not(@open)]')->length);
+            $this->assertStringContainsString('30% OFF', $xpath->query('//*[@id="pz-offer-title"]')->item(0)->textContent);
+            $this->assertSame(1, $xpath->query('//*[@data-pz-offer-stop]')->length);
+            $this->assertSame(1, $xpath->query('//dialog[@id="pz-project-planner"]//*[@data-pz-plan-form]')->length);
+            $this->assertGreaterThanOrEqual(10, $xpath->query('//*[@id="pz-plan-service"]/option')->length);
+        }
+        $this->get('/')->assertOk()->assertSee('pz-eng-strip', false)->assertSee('public-engagement.js', false);
+        $this->assertStringContainsString('[5000, 15000, 20000, 30000, 45000, 60000', file_get_contents(public_path('js/public-engagement.js')));
+    }
+
     public function test_homepage_uses_clean_single_hero_without_slider(): void
     {
         $response = $this->get('/')->assertOk();
