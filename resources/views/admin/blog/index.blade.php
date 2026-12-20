@@ -4,6 +4,24 @@
 @section('content')
 <div class="ws-intro blog-list-actions"><a class="ws-btn" href="{{ route('admin.blog.create') }}">New article</a></div>
 <div class="ws-metrics">@foreach($counts as $label=>$count)<section class="ws-card ws-metric"><span>{{ $label }}</span><strong>{{ $count }}</strong></section>@endforeach</div>
+<section class="ws-card" aria-labelledby="publisher-settings-title">
+<h2 id="publisher-settings-title">MCP publishing settings</h2>
+<p>Set separate daily limits for manual MCP requests and automatic articles. The limits reset at midnight IST. Set either limit to 0 to disable that kind of publishing. Changes do not alter existing articles or normal admin-editor publishing.</p>
+@if(!$publisherSettingsReady)
+<p role="status">Publishing settings storage is not ready. Apply the settings database migration before changing these values.</p>
+@endif
+<form method="POST" action="{{ route('admin.blog.publishing-settings') }}">
+@csrf @method('PUT')
+<div class="ws-actions">
+<div><label for="manual-limit">Manual posts per day</label><input id="manual-limit" class="form-control" name="manual_limit" type="number" min="0" max="20" step="1" required value="{{ old('manual_limit', $publisherQuota['manual_limit']) }}" @disabled(!$publisherSettingsReady) aria-describedby="manual-usage"><small id="manual-usage">{{ $publisherQuota['manual_published_today'] }} used · {{ $publisherQuota['manual_remaining'] }} remaining today</small></div>
+<div><label for="automatic-limit">Automatic posts per day</label><input id="automatic-limit" class="form-control" name="automatic_limit" type="number" min="0" max="20" step="1" required value="{{ old('automatic_limit', $publisherQuota['automatic_limit']) }}" @disabled(!$publisherSettingsReady) aria-describedby="automatic-usage"><small id="automatic-usage">{{ $publisherQuota['automatic_published_today'] }} used · {{ $publisherQuota['automatic_remaining'] }} remaining today</small></div>
+<button class="ws-btn" @disabled(!$publisherSettingsReady)>Save publishing limits</button>
+</div>
+@error('manual_limit')<p role="alert">{{ $message }}</p>@enderror
+@error('automatic_limit')<p role="alert">{{ $message }}</p>@enderror
+</form>
+<p><strong>{{ $publisherQuota['published_today'] }}</strong> published via MCP today · <strong>{{ $publisherQuota['remaining_today'] }}</strong> slots remaining</p>
+</section>
 <section class="ws-card"><form method="GET" action="{{ route('admin.blog.index') }}" class="ws-actions">
 <label for="article-search">Search</label><input id="article-search" name="q" value="{{ $search }}" placeholder="Title, slug or keyword" class="form-control" style="max-width:280px">
 <label for="article-status">Status</label><select id="article-status" name="status"><option value="">All</option>@foreach(['published','scheduled','draft','archived'] as $status)<option value="{{ $status }}" @selected($statusFilter===$status)>{{ ucfirst($status) }}</option>@endforeach</select>
