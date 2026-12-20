@@ -29,10 +29,10 @@ Route::post('/ai/chat', [AiCallCOntroller::class, 'chat'])
 
 Route::post('/chat', [ChatProxyController::class, 'chat'])->middleware('throttle:ai-chat');
 
-Route::get('/', [ServiceController::class, 'welcome'])->name('home');
+Route::get('/', [ServiceController::class, 'welcome'])->middleware('public-cache')->name('home');
 
 // Public, crawlable landing pages.
-Route::controller(PublicSeoController::class)->group(function () {
+Route::controller(PublicSeoController::class)->middleware('public-cache')->group(function () {
     Route::get('/services', 'services')->name('services.index');
     Route::get('/services/{slug}', 'service')->where('slug', '[a-zA-Z0-9_-]+')->name('services.show');
     Route::get('/service-categories', 'categories')->name('service-categories.index');
@@ -48,6 +48,7 @@ Route::controller(PublicSeoController::class)->group(function () {
     Route::get('/team', 'page')->name('team.index');
     Route::get('/team/{slug}', 'unavailable')->name('team.show');
 
+    Route::get('/website-development-company-in-noida', 'noida')->name('noida');
     Route::get('/about', 'page')->name('about');
     Route::get('/contact', 'page')->name('contact');
     Route::get('/pricing', 'page')->name('pricing');

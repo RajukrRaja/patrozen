@@ -4,6 +4,7 @@
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use App\Http\Middleware\PublicCacheHeaders;
 use App\Http\Middleware\RoleMiddleware;
 use Illuminate\Http\Request;
 
@@ -23,6 +24,7 @@ return Application::configure(basePath: dirname(__DIR__))
         // Register role-based middleware
         $middleware->alias([
             'role' => RoleMiddleware::class,
+            'public-cache' => PublicCacheHeaders::class,
         ]);
 
     })

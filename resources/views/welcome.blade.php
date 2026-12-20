@@ -6,24 +6,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="theme-color" content="#080912">
-<title>Patrozen | Web Development, Apps, SEO &amp; Automation</title>
-<meta name="description" content="Patrozen builds websites, mobile apps, Shopify and WordPress stores, Laravel software, CRM, AI automation and SEO solutions. Request a quote.">
+<title>Website Development Company in Noida | Patrozen</title>
+<meta name="description" content="Patrozen is a website development company in Noida, India building websites, mobile apps, Shopify stores, CRM, automation and SEO. Request a quote.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{{ route('home') }}">
 <link rel="icon" type="image/png" href="{{ asset('apple-touch-icon.png') }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrozen">
-<meta property="og:title" content="Patrozen | Technology for ambitious businesses">
-<meta property="og:description" content="Websites, software, ecommerce, automation and digital marketing. Built around your business.">
+<meta property="og:title" content="Website Development Company in Noida | Patrozen">
+<meta property="og:description" content="Patrozen is a website development company in Noida, India building websites, mobile apps, Shopify stores, CRM, automation and SEO. Request a quote.">
 <meta property="og:url" content="{{ route('home') }}">
 <meta property="og:image" content="{{ asset('images/seo/automation.webp') }}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Patrozen | Technology for ambitious businesses">
-<meta name="twitter:description" content="Websites, software, ecommerce, automation and digital marketing. Built around your business.">
+<meta name="twitter:title" content="Website Development Company in Noida | Patrozen">
+<meta name="twitter:description" content="Patrozen is a website development company in Noida, India building websites, mobile apps, Shopify stores, CRM, automation and SEO. Request a quote.">
 <meta name="twitter:image" content="{{ asset('images/seo/automation.webp') }}">
 <script type="application/ld+json">
-{!! json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
+{!! json_encode(['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website development company in Noida, India offering website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.', 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 <link rel="preload" as="image" href="{{ asset('images/banners/corporate-website-development.webp') }}" imagesrcset="{{ asset('images/banners/corporate-website-development-640.webp') }} 640w, {{ asset('images/banners/corporate-website-development-960.webp') }} 960w, {{ asset('images/banners/corporate-website-development.webp') }} 1920w" imagesizes="(max-width: 1800px) 100vw, 1800px" fetchpriority="high">
@@ -70,6 +70,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=7">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
+@php $faqSchema=['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>collect($faqs)->map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]])->all()]; @endphp
+<script type="application/ld+json">{!! json_encode($faqSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 </head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -78,11 +80,11 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <main id="main">
   <section class="pz-hero pz-motion-scene" id="top">
  <div class="pz-hero-grid pz-hero-full">
-  <h1 class="pz-hero-sr-heading">Patrozen — Web Development, Apps, SEO &amp; Automation</h1>
+  <h1 class="pz-hero-sr-heading">Website Development Company in Noida, India — Patrozen</h1>
   <div class="pz-hero-slider" tabindex="0" data-pz-hero-slider role="region" aria-roledescription="carousel" aria-label="Featured Patrozen services">
    @php
     $featuredHeroServices = [
-     ['website-development','Web development','Website Design & Development','Build a better online experience','Responsive websites, custom web applications and maintainable content platforms built around your goals.','corporate-website-development','Illustrative corporate portrait beside responsive website design previews','#4de2c4','#3ccfa9',['wordpress-development'=>'WordPress','laravel-development'=>'Laravel','custom-software-development'=>'Custom software']],
+     ['website-development','Web development','Website Design & Development','Build a better online experience','Patrozen is a website development company in Noida, India building responsive websites, custom web applications and content platforms around your goals.','corporate-website-development','Illustrative corporate portrait beside responsive website design previews','#4de2c4','#3ccfa9',['wordpress-development'=>'WordPress','laravel-development'=>'Laravel','custom-software-development'=>'Custom software']],
      ['mobile-app-development','Application development','Mobile Application Development','Launch your next mobile app','Design customer-friendly apps and connected workflows for phones and tablets.','corporate-mobile-app-development','Illustrative corporate portrait with smartphone application previews','#78caff','#63a9ef',['custom-software-development'=>'Custom applications','crm-solutions'=>'CRM integrations','workflow-automation'=>'Connected workflows']],
      ['shopify-development','Ecommerce development','Shopify & Ecommerce Stores','Turn browsing into buying','Build a store with product discovery, reliable checkout and straightforward management.','corporate-shopify-development','Illustrative corporate portrait with ecommerce storefront and product packaging','#a8e46c','#78c753',['ecommerce-development'=>'Ecommerce stores','ecommerce-seo'=>'Ecommerce SEO','wordpress-development'=>'WordPress stores']],
      ['ai-integration','Business automation','AI & Workflow Automation','Make everyday work simpler','Connect your CRM, applications and business processes with practical automation.','corporate-ai-automation','Illustrative corporate portrait with a connected business workflow interface','#b5abff','#8f9aef',['workflow-automation'=>'Workflow automation','crm-solutions'=>'CRM solutions','custom-software-development'=>'Custom systems']],

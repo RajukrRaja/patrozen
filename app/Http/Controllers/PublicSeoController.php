@@ -71,7 +71,7 @@ class PublicSeoController extends Controller
 
     public function services()
     {
-        return $this->renderPage('Services & Solutions', 'Explore web development, ecommerce, business automation and digital marketing services for your business.', route('services.index'), [
+        return $this->renderPage('Web Development & Digital Marketing Services', 'Explore website development, ecommerce, business automation and digital marketing services in Noida and across India for your business.', route('services.index'), [
             'imageGroup' => 'development',
             'links' => $this->links($this->catalog(), 'services.show'),
         ]);
@@ -99,7 +99,7 @@ class PublicSeoController extends Controller
             'guide' => array_key_exists($slug, config('patrozen-seo.services')) ? $this->editorialGuide($slug) : null,
             'imageGroup' => $entry['group'],
             'metaTitle' => ($entry['meta_title'] ?? null) ?: ($entry['title'] . ' | Patrozen'),
-            'metaDescription' => ($entry['meta_description'] ?? null) ?: Str::limit($entry['description'], 155, ''),
+            'metaDescription' => Str::limit($entry['meta_description'] ?? $entry['description'], 155, ''),
             'noindex' => $entry['noindex'] ?? false,
             'sections' => array_filter([
                 'What we can help with' => $entry['items'],
@@ -108,7 +108,7 @@ class PublicSeoController extends Controller
             ]),
             'links' => array_slice($this->links($related, 'services.show'), 0, 6),
             'price' => isset($entry['price']) ? $entry['currency'] . ' ' . number_format((float) $entry['price']) : null,
-            'schema' => ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => $entry['title'], 'description' => $entry['description'], 'url' => $canonical, 'provider' => ['@type' => 'Organization', 'name' => 'Patrozen', 'url' => route('home')]],
+            'schema' => ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => $entry['title'], 'description' => $entry['description'], 'url' => $canonical, 'provider' => ['@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home')], 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]],
             'parent' => ['title' => 'Services', 'url' => route('services.index')],
         ], $photoOptions));
     }
@@ -189,7 +189,7 @@ class PublicSeoController extends Controller
             $tags=collect($posts->items())->flatMap(fn($post)=>$post->tags??[])->unique()->sort()->values()->all();
         }
         if(($category||$tag)&&!$legacy&&(!$posts||$posts->total()===0)&&$q==='') abort(404);
-        $title=$category?Str::headline($category).' Resources':($tag?Str::headline($tag).' Articles':'Blog & Resources');
+        $title=$category?Str::headline($category).' Resources':($tag?Str::headline($tag).' Articles':'Website Development & SEO Blog');
         $canonical=$category?route('blog.category',$category):($tag?route('blog.tag',$tag):route('blog.index'));
         if($posts&&$posts->currentPage()>1) $canonical.='?page='.$posts->currentPage();
         return $this->renderPage($title,'Practical guides for business technology, websites, automation and organic search visibility.',$canonical,[
@@ -211,7 +211,7 @@ class PublicSeoController extends Controller
             if($post->featured_image) $schema['image']=asset($post->featured_image);
             return $this->renderPage($post->title,$post->excerpt,$canonical,[
                 'heroImage'=>$post->featured_image?asset($post->featured_image):null,'heroAlt'=>$post->image_alt??'',
-                'metaTitle'=>$post->meta_title?:$post->title.' | Patrozen','metaDescription'=>$post->meta_description?:Str::limit($post->excerpt,155,''),
+                'metaTitle'=>$post->meta_title?:$post->title.' | Patrozen','metaDescription'=>Str::limit($post->meta_description?:$post->excerpt,155,''),
                 'noindex'=>$post->noindex,'schema'=>$schema,'blogArticle'=>$post,'blogHtml'=>$post->renderedContent(),
                 'links'=>$related->map(fn($item)=>['title'=>$item->title,'description'=>$item->excerpt,'url'=>route('blog.show',$item->slug)])->all(),
                 'parent'=>['title'=>'Blog','url'=>route('blog.index')],
@@ -230,6 +230,28 @@ class PublicSeoController extends Controller
     {
         if ((!$this->blogTableReady()||!BlogPost::published()->whereJsonContains('tags',$tag)->exists()) && isset(config('patrozen-seo.groups',[])[$tag])) return redirect()->route('blog.category',$tag,301);
         return $this->blogListing(null,$tag);
+    }
+
+
+    public function noida()
+    {
+        $faqs = [
+            ['How much does a website cost in Noida?', 'Website cost depends on pages, design, integrations and support. Patrozen publishes starting prices on the pricing page and confirms the final scope and quote in writing before starting.'],
+            ['Do you work with businesses outside Noida?', 'Yes. Patrozen serves clients across Delhi NCR and India remotely, with scope, milestones and handover agreed in writing.'],
+            ['Which services does Patrozen offer in Noida?', 'Website development, mobile apps, Shopify and WordPress stores, Laravel software, CRM, workflow automation, AI integration, SEO and digital marketing.'],
+        ];
+        return $this->renderPage('Website Development Company in Noida', 'Patrozen is a website development company and digital marketing agency in Noida, India building websites, apps, Shopify stores, CRM and SEO for growing businesses.', route('noida'), [
+            'imageGroup' => 'development',
+            'metaTitle' => 'Website Development Company in Noida | Patrozen',
+            'sections' => [
+                'Website development in Noida' => ['Business websites, ecommerce stores and custom web applications designed for enquiries, bookings and online sales.', 'Responsive mobile-first design, contact and WhatsApp integration, basic on-page SEO and speed optimisation included in published plans.'],
+                'Digital marketing agency in Noida' => ['SEO, local SEO and digital marketing that helps Noida and Delhi NCR customers find your business on Google.', 'Technical SEO, content and measurable campaign improvements without ranking guarantees.'],
+                'Apps, CRM and automation' => ['Mobile apps, Laravel software, CRM workflows and AI automation connected to how your team already works.'],
+                'Frequently asked questions' => collect($faqs)->map(fn ($f) => $f[0] . ' ' . $f[1])->all(),
+            ],
+            'links' => $this->links(array_intersect_key($this->catalog(), array_flip(['website-development','mobile-app-development','shopify-development','wordpress-development','seo-services','digital-marketing'])), 'services.show'),
+            'schema' => ['@context' => 'https://schema.org', '@type' => 'FAQPage', 'mainEntity' => collect($faqs)->map(fn ($f) => ['@type' => 'Question', 'name' => $f[0], 'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f[1]]])->all()],
+        ]);
     }
 
     public function unavailable(string $slug)
@@ -348,7 +370,7 @@ class PublicSeoController extends Controller
 
     private function sitemapLinks(): array
     {
-        $links = [['title' => 'Home', 'url' => route('home')]];
+        $links = [['title' => 'Home', 'url' => route('home')], ['title' => 'Website Development Company in Noida', 'url' => route('noida')]];
         foreach (['services.index', 'service-categories.index', 'industries.index', 'blog.index', 'project-guides.index'] as $name) {
             $links[] = ['title' => Str::headline(str_replace('.index', '', $name)), 'url' => route($name)];
         }
