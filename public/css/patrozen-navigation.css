@@ -73,6 +73,7 @@
 .pz-nav-search-panel [hidden]{display:none!important}
 .pz-nav-skip:not(:focus){position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pz-nav-skip:focus{position:fixed;z-index:200;top:10px;left:10px;background:#fff;color:#151122;padding:12px;text-decoration:none}
+@media(min-width:1391px) and (max-width:1510px){.pz-nav-brand img{width:166px}.pz-nav-shell{gap:14px}.pz-main-nav{gap:9px}.pz-global-header .pz-main-nav>.pz-nav-link,.pz-global-header .pz-nav-group>summary{padding-inline:6px;font-size:13.5px;gap:6px}}
 @media(min-width:1280px) and (max-width:1390px){.pz-nav-width{width:calc(100% - 32px)}.pz-nav-shell{gap:8px;padding-inline:12px}.pz-main-nav{gap:6px}.pz-global-header .pz-main-nav>.pz-nav-link,.pz-global-header .pz-nav-group>summary{padding-inline:4px;gap:5px;font-size:12.5px}.pz-nav-item-icon{flex-basis:14px;width:14px;height:14px}.pz-nav-brand img{width:148px}.pz-nav-actions{gap:5px}.pz-global-header .pz-nav-start{padding-inline:9px}}
 @media(max-width:1279px){
  html:not(.pz-js) .pz-global-header:not(.pz-nav-enhanced){position:relative}
