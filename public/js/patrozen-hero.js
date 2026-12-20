@@ -41,18 +41,26 @@
     px+=(pointerX-px)*.08; py+=(pointerY-py)*.08;
     if(a.ctx && a.w && a.h){
       const {ctx,w,h}=a; ctx.clearRect(0,0,w,h);
-      stars.slice(0,w<600?75:170).forEach((p,i)=>{
+      stars.slice(0,w<400?45:85).forEach((p,i)=>{
         const x=p.x*w+Math.sin(t*.21+p.phase)*15+px*12, y=p.y*h+Math.cos(t*.18+p.phase)*18+py*9;
-        point(ctx,x,y,p.r,i%5===0?'#fb923c88':'#dbeafe55');
+        point(ctx,x,y,p.r,i%5===0?'#fb923c70':'#c3b5f850');
       });
-      const angle=t*.14+px*.13, tilt=.36+py*.1, radius=Math.min(w*.23,h*.40,270);
+      const angle=t*.14+px*.13, tilt=.36+py*.1, radius=Math.min(w*.43,h*.51,235);
       const ca=Math.cos(angle), sa=Math.sin(angle), cb=Math.cos(tilt), sb=Math.sin(tilt);
       const projected=vertices.map(([x,y,z])=>{
         const xx=x*ca+z*sa, zz=-x*sa+z*ca, yy=y*cb-zz*sb, depth=y*sb+zz*cb, factor=4/(5-depth);
-        return [w*.5+xx*radius*.53*factor,h*.42+yy*radius*.53*factor,depth];
+        return [w*.5+xx*radius*.67*factor,h*.47+yy*radius*.67*factor,depth];
       });
-      ctx.lineWidth=1;
-      edges.forEach(([i,j])=>{const p=projected[i],q=projected[j];ctx.strokeStyle=(p[2]+q[2])>0?'#fb923c4f':'#fb923c20';ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();});
+      // The graphic lives in its own right-hand region, away from the copy.
+      const orbit = radius * 1.08;
+      ctx.lineWidth=.8;
+      ctx.strokeStyle='#a99aff35';
+      ctx.beginPath();ctx.ellipse(w*.5,h*.47,orbit,orbit*.30,-.35+px*.06,0,Math.PI*2);ctx.stroke();
+      ctx.strokeStyle='#65b7ff25';
+      ctx.beginPath();ctx.ellipse(w*.5,h*.47,orbit,orbit*.48,.55+py*.04,0,Math.PI*2);ctx.stroke();
+      ctx.lineWidth=1.3;
+      edges.forEach(([i,j])=>{const p=projected[i],q=projected[j];ctx.strokeStyle=(p[2]+q[2])>0?'#ffab77b3':'#a99aff50';ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.stroke();});
+      projected.forEach(p=>point(ctx,p[0],p[1],p[2]>0?2:1.2,p[2]>0?'#ffd1ab':'#a99aff90'));
     }
     if(b.ctx && b.w && b.h){
       const {ctx,w,h}=b; ctx.clearRect(0,0,w,h);

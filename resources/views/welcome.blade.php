@@ -65,7 +65,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-14">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-15">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=10">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
@@ -78,8 +78,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 @include('public.partials.navigation')
 <main id="main">
   <section class="pz-hero pz-hero-clean pz-hero-reference" id="top" aria-labelledby="pz-hero-title">
-   <canvas class="pz-hero-space" data-pz-hero-space aria-hidden="true"></canvas>
-   <div class="shell pz-hero-reference-copy">
+   <div class="shell pz-hero-reference-layout">
+    <div class="pz-hero-reference-copy">
     <h1 id="pz-hero-title">
      <span class="pz-hero-reference-label">Website Development Company in Noida, India</span>
      Your business,<br>
@@ -91,11 +91,11 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
      <a href="{{ route('services.index') }}" class="btn btn-outline">Explore services</a>
      <a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="pz-hero-start">{{ auth()->check() ? 'Dashboard' : 'Get started' }}</a>
     </div>
-    <div class="pz-hero-reference-proof"><strong>Built around your workflow</strong> <span>· Designed for everyday coordination</span></div>
-   </div>
-   <div class="shell pz-hero-particle-field">
-    <canvas data-pz-hero-particles aria-hidden="true"></canvas>
-    <span>Less friction · More focus · Better work</span>
+    </div>
+    <div class="pz-hero-reference-visual" aria-hidden="true">
+     <canvas class="pz-hero-space" data-pz-hero-space aria-hidden="true"></canvas>
+     <div class="pz-hero-particle-field"><canvas data-pz-hero-particles aria-hidden="true"></canvas></div>
+    </div>
    </div>
    <div class="shell pz-hero-services">
     <ul class="pz-hero-clean-points" aria-label="Explore Patrozen services">
@@ -313,7 +313,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <small class="chat-disclaimer">Messages processed by Google Gemini. AI can make mistakes. Don’t share sensitive information.</small>
 </section>
 <script defer src="{{ asset('js/public-navigation.js') }}?v=4"></script>
-<script defer src="{{ asset('js/patrozen-hero.js') }}?v=1"></script>
+<script defer src="{{ asset('js/patrozen-hero.js') }}?v=2"></script>
 <script type="module" src="{{ asset('js/homepage.js') }}?v=3"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
