@@ -259,7 +259,7 @@ body.patrozen-public{background:#080912;background-image:radial-gradient(ellipse
 .pz-marquee-group{display:flex;align-items:stretch;gap:14px;padding-right:14px}
 .pz-logo-tile{display:grid;justify-items:center;align-content:center;gap:12px;width:146px;height:115px;flex:none;border-radius:15px;border:1px solid #423b5b;background:linear-gradient(145deg,#232037,#181727);color:#eae5f5;box-sizing:border-box}
 .pz-logo-tile svg{width:47px;height:47px;overflow:visible;display:block}
-.pz-logo-tile strong{font-size:14px}
+.pz-logo-tile strong,.pz-logo-tile .pz-tech-name{font-size:14px;font-weight:700}
 @keyframes pz-marquee{to{transform:translateX(-50%)}}
 .pz-marquee:hover .pz-marquee-track,.pz-marquee:focus-within .pz-marquee-track{animation-play-state:paused}
 .pz-showcase-panel[hidden]{display:none!important}
@@ -283,7 +283,7 @@ body.patrozen-public{background:#080912;background-image:radial-gradient(ellipse
 .pz-motion-paused .pz-marquee-track,.pz-motion-paused .pz-hero::before,.pz-motion-paused .pz-hero-float,.pz-motion-paused .pz-hero-satellite{animation-play-state:paused!important}
 .pz-motion-paused .pz-reveal,.pz-motion-paused .pz-switch-in,.pz-motion-paused .pz-motion-enter{animation:none!important}
 .pz-motion-paused [data-pz-tilt]{transform:none!important}
-@media(max-width:720px){.pz-hero-grid{padding-block:36px 60px;gap:33px}.pz-hero-art{padding:12px 13px 36px 10px}.pz-hero-satellite{left:0;padding:7px 9px}.pz-satellite-alt{left:auto;right:0}.pz-hero-satellite>span{width:27px;height:27px;font-size:15px}.pz-hero-satellite strong{font-size:12px}.pz-hero-satellite small{font-size:10px}.pz-hero-art .pz-photo img{aspect-ratio:1.48}.pz-showcase-panel{grid-template-columns:1fr;gap:20px}.pz-logo-tile{width:110px;height:94px}.pz-logo-tile svg{width:38px;height:38px}.pz-logo-tile strong{font-size:12px}}
+@media(max-width:720px){.pz-hero-grid{padding-block:36px 60px;gap:33px}.pz-hero-art{padding:12px 13px 36px 10px}.pz-hero-satellite{left:0;padding:7px 9px}.pz-satellite-alt{left:auto;right:0}.pz-hero-satellite>span{width:27px;height:27px;font-size:15px}.pz-hero-satellite strong{font-size:12px}.pz-hero-satellite small{font-size:10px}.pz-hero-art .pz-photo img{aspect-ratio:1.48}.pz-showcase-panel{grid-template-columns:1fr;gap:20px}.pz-logo-tile{width:110px;height:94px}.pz-logo-tile svg{width:38px;height:38px}.pz-logo-tile strong,.pz-logo-tile .pz-tech-name{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.pz-motion-canvas{display:none}.pz-marquee{mask-image:none}.pz-marquee-track{animation:none;width:auto}.pz-marquee-group{flex-wrap:wrap;justify-content:center;padding:0;width:100%}.pz-marquee-group[aria-hidden=true]{display:none}.pz-logo-tile{width:calc(25% - 14px);min-width:66px}.pz-motion-controls button{display:none}.pz-hero-satellite,.pz-motion-enter,.pz-switch-in{animation:none!important}}
 
 .pz-page .pz-banner .intro-copy{position:relative;z-index:2}.pz-page .pz-banner .pz-motion-canvas{z-index:1}.pz-page-motion-control{position:absolute;bottom:10px;right:14px;z-index:3}.pz-page-motion-control button{font:inherit;font-size:11px;padding:5px 10px;border-radius:20px;color:#e3d8fa;background:#211a36;border:1px solid #79659d;cursor:pointer}.pz-page-motion-control button[hidden]{display:none}.pz-marquee.pz-offscreen .pz-marquee-track{animation-play-state:paused}
@@ -733,7 +733,7 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 .pz-gallery-slide{width:clamp(240px,34vw,460px);flex:none;scroll-snap-align:start;min-width:0}
 .pz-gallery-slide>a{display:block;text-decoration:none;color:#fff}
 .pz-gallery-slide img{display:block;width:100%;height:auto;aspect-ratio:1.7;object-fit:cover;border-radius:10px}
-.pz-gallery-slide h3{font-size:clamp(18px,2vw,26px);line-height:1.2;margin:14px 0}
+.pz-gallery-slide h3,.pz-gallery-slide .pz-gallery-title{display:block;font-weight:700;font-size:clamp(18px,2vw,26px);line-height:1.2;margin:14px 0}
 .pz-gallery-pinned .pz-gallery-viewport{overflow:hidden;scroll-snap-type:none}
 .pz-image-comparison{--pz-compare:50%;position:relative;max-width:860px;margin:auto;aspect-ratio:2.05;overflow:hidden;border:1px solid #48566d;border-radius:14px;cursor:ew-resize;touch-action:pan-y}
 .pz-image-comparison img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
