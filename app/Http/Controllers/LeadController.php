@@ -691,14 +691,23 @@ class LeadController extends Controller
                     $query->where('id', '!=', $validated['exclude_id']);
                 }
 
-                $query->where(function ($q) use ($validated) {
-                    if (!empty($validated['email'])) {
-                        $q->orWhere('email', trim($validated['email']));
-                    }
-                    if (!empty($validated['phone'])) {
-                        $q->orWhere('phone', trim($validated['phone']));
-                    }
-                });
+                $email = trim((string) ($validated['email'] ?? ''));
+                $phone = trim((string) ($validated['phone'] ?? ''));
+
+                // PHP empty('0') is true; a supplied phone must never turn
+                // an exact duplicate lookup into an unfiltered lead query.
+                if ($email === '' && $phone === '') {
+                    $query->whereRaw('1 = 0');
+                } else {
+                    $query->where(function ($q) use ($email, $phone) {
+                        if ($email !== '') {
+                            $q->orWhere('email', $email);
+                        }
+                        if ($phone !== '') {
+                            $q->orWhere('phone', $phone);
+                        }
+                    });
+                }
 
                 $count = (clone $query)->count();
                 $results = [

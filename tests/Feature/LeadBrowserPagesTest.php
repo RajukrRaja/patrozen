@@ -99,6 +99,9 @@ class LeadBrowserPagesTest extends TestCase
         ]))->assertOk()->assertJsonPath('has_duplicates', true)->assertJsonPath('count', 1)
             ->assertJsonPath('leads.0.id', $match->id);
 
+        $this->getJson(route('admin.leads.duplicate-check', ['phone' => '0']))
+            ->assertOk()->assertJsonPath('count', 0)->assertJsonPath('has_duplicates', false);
+
         $this->getJson(route('admin.leads.duplicate-check'))
             ->assertUnprocessable()->assertJsonValidationErrors(['email', 'phone']);
     }
