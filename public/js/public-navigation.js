@@ -7,14 +7,30 @@
   const toggle = header.querySelector('[data-pz-nav-toggle]');
   const groups = [...header.querySelectorAll('[data-pz-nav-group]')];
   if (!nav || !toggle) return;
-  const desktop = window.matchMedia('(min-width: 1180px)');
+  const desktop = window.matchMedia('(min-width: 1280px)');
   const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const search = header.querySelector('[data-pz-nav-search]');
+  const query = search?.querySelector('[data-pz-nav-query]');
+  const results = [...(search?.querySelectorAll('[data-pz-nav-results] li') || [])];
+  const empty = search?.querySelector('[data-pz-nav-empty]');
+  const closeSearch = () => { if (search?.open) search.open = false; };
+  const filterSearch = () => {
+    const words = (query?.value || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    let matches = 0;
+    results.forEach(item => {
+      item.hidden = !words.every(word => item.textContent.toLowerCase().includes(word));
+      if (!item.hidden) matches++;
+    });
+    if (empty) empty.hidden = matches !== 0;
+  };
+  query?.addEventListener('input', filterSearch);
   const timers = new Map();
   const clear = group => { clearTimeout(timers.get(group)); timers.delete(group); };
   const warmImages = group => group.querySelectorAll('img[loading="lazy"]').forEach(img => { img.fetchPriority = 'low'; img.loading = 'eager'; });
   const update = group => { group.querySelector('summary')?.setAttribute('aria-expanded', String(group.open)); if(group.open) warmImages(group); };
   const closeGroups = except => groups.forEach(group => { if (group !== except) { clear(group); if(group.open){group.open = false; update(group);} } });
   const setMobile = open => {
+    if (open) closeSearch();
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
@@ -24,12 +40,21 @@
   let lastHeight=0;
   const sizeHeader=entries=>{const height=Math.round(entries?.[0]?.borderBoxSize?.[0]?.blockSize||header.offsetHeight);if(height!==lastHeight){lastHeight=height;header.style.setProperty('--pz-header-height',height+'px');}};
   if('ResizeObserver' in window)new ResizeObserver(sizeHeader).observe(header);else {sizeHeader();window.addEventListener('resize',()=>sizeHeader(),{passive:true});}
+  search?.addEventListener('toggle', () => {
+    search.querySelector('summary')?.setAttribute('aria-expanded', String(search.open));
+    if (search.open) {
+      setMobile(false);
+      closeGroups();
+      filterSearch();
+      query?.focus();
+    }
+  });
   toggle.addEventListener('click', () => setMobile(toggle.getAttribute('aria-expanded') !== 'true'));
   groups.forEach(group => {
     update(group);
     group.addEventListener('toggle', () => {
       update(group);
-      if (group.open) closeGroups(group);
+      if (group.open) { closeSearch(); closeGroups(group); }
     });
     group.addEventListener('pointerenter', event => {
       if (!desktop.matches || !hover.matches || event.pointerType !== 'mouse') return;
@@ -39,6 +64,7 @@
         if (!desktop.matches || !group.matches(':hover')) return;
         // Do not hide the currently keyboard-focused link just because a mouse passed over another category.
         if (groups.some(other => other !== group && other.open && other.querySelector('.pz-mega')?.contains(document.activeElement))) return;
+        closeSearch();
         closeGroups(group);
         group.open = true;
         update(group);
@@ -62,13 +88,19 @@
   });
   nav.addEventListener('click',event=>{if(event.target.closest('a[href]'))setMobile(false);});
   document.addEventListener('pointerdown', event => {
-    if (!header.contains(event.target)) setMobile(false);
+    if (!header.contains(event.target)) { setMobile(false); closeSearch(); }
   });
   header.addEventListener('focusout', event => {
-    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMobile(false);
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) { setMobile(false); closeSearch(); }
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || document.getElementById('leadModalBackdrop')?.classList.contains('open') || document.getElementById('panChatPanel')?.classList.contains('open')) return;
+    if (search?.open) {
+      closeSearch();
+      search.querySelector('summary')?.focus();
+      event.preventDefault();
+      return;
+    }
     const group = groups.find(item => item.open);
     if (group) {
       clear(group);
@@ -85,6 +117,7 @@
   });
   desktop.addEventListener('change', () => {
     const focused = nav.contains(document.activeElement);
+    closeSearch();
     setMobile(false);
     if (!desktop.matches && focused) toggle.focus();
     else if (desktop.matches && document.activeElement === toggle) header.querySelector('.pz-nav-brand')?.focus();
