@@ -130,6 +130,11 @@ class LightDesignTest extends TestCase
             $this->assertSame(9, $xpath->query('//*[@id="primary-navigation"]//*[contains(concat(" ", normalize-space(@class), " "), " pz-nav-item-icon ")]')->length);
             $this->assertSame(0, $xpath->query('//*[@id="primary-navigation"]//*[contains(concat(" ", normalize-space(@class), " "), " pz-nav-chevron ")]')->length);
             $this->assertGreaterThan(10, $xpath->query('//*[@data-pz-nav-results]//a')->length);
+            $this->assertSame(1, $xpath->query('//dialog[@data-pz-nav-drawer and @aria-labelledby="pz-drawer-title"]')->length);
+            $this->assertSame(1, $xpath->query('//dialog//button[@data-pz-drawer-close and @aria-label="Close menu"]')->length);
+            $this->assertSame(1, $xpath->query('//dialog//*[@data-pz-drawer-content]')->length);
+            $this->assertSame(1, $xpath->query('//nav[@id="primary-navigation"]')->length);
+            $this->assertSame(1, $xpath->query('//link[contains(@href, "css/public-responsive.css")]')->length);
         }
         $this->assertStringContainsString('position:sticky', file_get_contents(public_path('css/patrozen-navigation.css')));
     }

@@ -60,12 +60,13 @@
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-20">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=12">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=13">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
 @php $faqSchema=['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>collect($faqs)->map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]])->all()]; @endphp
 <script type="application/ld+json">{!! json_encode($faqSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 <link rel="stylesheet" href="{{ asset('css/public-engagement.css') }}?v=1">
 @include('public.partials.motion-assets')
+<link rel="stylesheet" href="{{ asset('css/public-responsive.css') }}?v=1">
 </head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -315,7 +316,7 @@
   <small class="chat-disclaimer">Messages processed by Google Gemini. AI can make mistakes. Don’t share sensitive information.</small>
 </section>
 @include('public.partials.engagement')
-<script defer src="{{ asset('js/public-navigation.js') }}?v=5"></script>
+<script defer src="{{ asset('js/public-navigation.js') }}?v=6"></script>
 <script defer src="{{ asset('js/public-engagement.js') }}?v=2"></script>
 <script defer src="{{ asset('js/patrozen-hero.js') }}?v=3"></script>
 @php

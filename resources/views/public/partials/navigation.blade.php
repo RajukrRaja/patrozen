@@ -82,7 +82,7 @@
 <header class="pz-global-header" id="patrozen-navigation" data-pz-navigation>
     <div class="pz-nav-width pz-nav-shell">
         <a class="pz-nav-brand" href="{{ route('home') }}" aria-label="Patrozen home"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121"></a>
-        <button type="button" class="pz-nav-toggle" data-pz-nav-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
+        <button type="button" class="pz-nav-toggle" data-pz-nav-toggle aria-haspopup="dialog" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
         <nav class="pz-main-nav" id="primary-navigation" aria-label="Primary navigation">
             <a class="pz-nav-link{{ request()->routeIs('home') ? ' is-current' : '' }}" href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif><svg class="pz-nav-item-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $pzMenuIcons['home'] }}"/></svg><span>Home</span></a>
             @foreach($pzNavigation as $navKey=>$navEntry)
@@ -148,4 +148,12 @@
             @auth <a class="pz-nav-start" href="{{ route('dashboard') }}">Dashboard <span aria-hidden="true">→</span></a> @else <a class="pz-nav-login" href="{{ route('login') }}">Sign in</a><a class="pz-nav-start" href="{{ route('register') }}">Get started <span aria-hidden="true">→</span></a> @endauth
         </div>
     </div>
+    <dialog class="pz-mobile-drawer" id="pz-mobile-drawer" data-pz-nav-drawer aria-labelledby="pz-drawer-title">
+        <div class="pz-drawer-heading">
+            <a href="{{ route('home') }}" class="pz-drawer-brand" aria-label="Patrozen home"><img src="{{ asset('images/patrozen-logo.svg') }}" width="620" height="121" alt="Patrozen"></a>
+            <span id="pz-drawer-title" class="sr-only">Navigation</span>
+            <button class="pz-drawer-close" type="button" data-pz-drawer-close aria-label="Close menu" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="pz-drawer-content" data-pz-drawer-content></div>
+    </dialog>
 </header>

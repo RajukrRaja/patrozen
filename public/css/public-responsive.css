@@ -1,0 +1,462 @@
+body.patrozen-public {
+    margin: 0;
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+}
+
+.patrozen-public :where(main, section, article, aside, header, footer, nav, form) {
+    min-inline-size: 0;
+}
+
+.patrozen-public :where(img, video, canvas, iframe) {
+    max-inline-size: 100%;
+}
+
+.patrozen-public :where(input, select, textarea, button) {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+}
+
+.patrozen-public .pz-hero-reference-layout,
+.patrozen-public .pz-hero-services {
+    box-sizing: border-box;
+    max-inline-size: 1440px;
+}
+
+.patrozen-public .pz-hero-reference-visual {
+    min-inline-size: 0;
+}
+
+.patrozen-public .pz-hero-reference-visual .pz-hero-support-image {
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+.patrozen-public .pz-work-scene-portrait {
+    max-width: clamp(235px, 23vw, 320px);
+}
+
+.patrozen-public .pz-scene-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(180px, clamp(235px, 23vw, 320px));
+}
+
+.patrozen-public .pz-scene-layout-reverse:has(.pz-work-scene) {
+    grid-template-columns: minmax(180px, clamp(220px, 21vw, 290px)) minmax(0, 1fr);
+}
+
+.patrozen-public .pz-scene-layout:not(:has(.pz-work-scene)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.patrozen-public .pz-quote-scene {
+    grid-template-columns: minmax(0, 1fr) minmax(145px, 210px);
+}
+
+.patrozen-public .pz-quote-scene:not(:has(.pz-work-scene)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.patrozen-public .pz-work-scene img {
+    max-height: none;
+}
+
+.patrozen-public .pz-eng-badges > a,
+.patrozen-public .pz-eng-strip-actions > button {
+    transition: background-color .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.patrozen-public .pz-eng-badges > a:active,
+.patrozen-public .pz-eng-strip-actions > button:active {
+    transform: scale(.97);
+}
+
+@media (min-width: 1600px) {
+    .pz-home .pz-hero-reference-layout {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 54px;
+    }
+
+    .pz-home .pz-hero-reference-visual {
+        min-height: 420px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .patrozen-public .pz-scene-layout,
+    .patrozen-public .pz-scene-layout-reverse:has(.pz-work-scene) {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .patrozen-public .pz-scene-layout > .pz-work-scene {
+        grid-column: 1;
+        grid-row: 1;
+        width: min(100%, 300px);
+        max-width: none;
+    }
+
+    .patrozen-public .pz-scene-layout > .pz-work-scene img {
+        max-height: none;
+    }
+
+    .patrozen-public .pz-scene-layout > .pz-scene-content {
+        grid-column: 1;
+        grid-row: 2;
+        min-width: 0;
+    }
+
+    .patrozen-public .pz-scene-layout:not(:has(.pz-work-scene)) > .pz-scene-content {
+        grid-row: 1;
+    }
+}
+
+@media (max-width: 900px) {
+    .pz-home .pz-hero-reference-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: 'visual' 'copy';
+        width: 100%;
+        max-width: 100%;
+        padding: 0 0 20px;
+        gap: 0;
+    }
+
+    .pz-home .pz-hero-reference-visual {
+        width: 100%;
+        aspect-ratio: 26 / 17;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+        margin: 0;
+        overflow: hidden;
+        align-self: start;
+    }
+
+    .pz-home .pz-hero-reference-visual .pz-hero-support-image {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain !important;
+        object-position: center !important;
+    }
+
+    .pz-home .pz-hero-reference-copy {
+        padding: 12px clamp(16px, 4vw, 32px) 0;
+        width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+    }
+
+    .pz-home .pz-hero-reference h1 {
+        font-size: clamp(35px, 6.3vw, 53px);
+        line-height: 1.08;
+        overflow-wrap: anywhere;
+    }
+
+    .pz-home .pz-hero-reference-label {
+        font-size: clamp(12px, 2.1vw, 15px);
+        line-height: 1.4;
+        margin-bottom: 10px;
+    }
+
+    .pz-home .pz-hero-reference-sub {
+        max-width: 100%;
+    }
+
+    .pz-home .pz-hero-services {
+        width: 100%;
+        padding-inline: clamp(16px, 4vw, 32px);
+    }
+
+    .pz-home .pz-hero-clean-points {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0 14px;
+        padding-block: 6px;
+    }
+
+    .pz-home .pz-hero-clean-points > li {
+        min-width: 0;
+    }
+
+    .pz-home .pz-hero-clean-points a {
+        display: flex;
+        width: 100%;
+        justify-content: flex-start;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        padding-block: 5px;
+        min-height: 44px;
+    }
+
+    .patrozen-public .pz-eng-strip-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        width: calc(100% - 32px);
+        max-width: 800px;
+    }
+
+    .patrozen-public .pz-eng-badges {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        align-items: stretch;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .patrozen-public .pz-eng-strip-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .patrozen-public .pz-eng-badges > a,
+    .patrozen-public .pz-eng-strip-actions > button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px 8px;
+        border-radius: 10px;
+        font-size: 13px;
+        line-height: 1.25;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .patrozen-public .pz-eng-badges svg,
+    .patrozen-public .pz-eng-strip-actions svg {
+        width: 18px;
+        height: 18px;
+        flex-basis: 18px;
+    }
+
+    .patrozen-public .pz-quote-grid,
+    .patrozen-public .pz-planner-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 18px;
+    }
+
+    .patrozen-public .pz-quote-scene {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .patrozen-public .pz-quote-scene > .pz-work-scene {
+        grid-row: 1;
+        width: min(100%, 310px);
+        max-width: none;
+    }
+}
+
+@media (max-width: 650px) {
+    .patrozen-public .shell {
+        width: calc(100% - 32px);
+        min-width: 0;
+    }
+
+    .pz-home .pz-hero-reference-layout,
+    .pz-home .pz-hero-services {
+        width: 100%;
+    }
+
+    .pz-home .pz-hero-reference-visual {
+        aspect-ratio: 26 / 17;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .pz-home .pz-hero-reference h1 {
+        font-size: clamp(30px, 8.2vw, 42px);
+        line-height: 1.08;
+    }
+
+    .pz-home .pz-hero-reference-line {
+        min-width: 0;
+    }
+
+    .pz-home .pz-hero-type-size,
+    .pz-home .pz-hero-type {
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .pz-home .pz-hero-type-stage {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .pz-home .pz-hero-clean-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .pz-home .pz-hero-clean-actions .btn {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 9px;
+        font-size: 13px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .pz-home .pz-hero-clean-actions .pz-hero-start {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        min-height: 42px;
+        padding-inline: 0;
+    }
+
+    .pz-home .pz-hero-clean-points {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .patrozen-public .pz-eng-badges {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .patrozen-public .pz-eng-badges > a:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+    }
+
+    .patrozen-public .pz-eng-strip-actions > button {
+        min-height: 46px;
+        font-size: 13px;
+    }
+
+    .patrozen-public .pz-scene-layout > .pz-work-scene {
+        width: min(100%, 300px);
+    }
+
+    .patrozen-public .pz-quote-grid > div:first-child {
+        padding: 16px;
+    }
+
+    .patrozen-public .pz-quote-scene > .pz-work-scene {
+        width: min(100%, 300px);
+    }
+
+    .patrozen-public .pz-service-panel,
+    .patrozen-public .pz-choices,
+    .patrozen-public .pz-form-fields,
+    .patrozen-public .pz-quote-benefits,
+    .patrozen-public.pz-home .pz-service-editorial,
+    .patrozen-public .pz-topic-collection,
+    .patrozen-public.pz-home .pz-editorial-publications,
+    .patrozen-public .pz-showcase-panel,
+    .patrozen-public .pz-workplace-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .patrozen-public .pz-filter {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .patrozen-public .pz-filter[hidden] {
+        display: none !important;
+    }
+
+    .patrozen-public .pz-filter button {
+        min-width: 0;
+        width: 100%;
+        min-height: 44px;
+        white-space: normal;
+        text-align: center;
+        padding-inline: 8px;
+    }
+
+    .patrozen-public.pz-home .pz-service-row {
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .patrozen-public .pz-service-row-image,
+    .patrozen-public .pz-topic-photo,
+    .patrozen-public .pz-showcase-picture,
+    .patrozen-public .pz-work-section .pz-work-scene,
+    .patrozen-public .pz-motion-figure {
+        width: 100%;
+        max-width: 100%;
+        margin-inline: auto;
+    }
+
+    .patrozen-public .pz-service-row-image img,
+    .patrozen-public .pz-topic-photo img,
+    .patrozen-public .pz-showcase-picture img {
+        width: 100%;
+        max-height: none;
+        object-fit: contain !important;
+    }
+
+    .patrozen-public .pz-showcase-picture {
+        grid-row: 1;
+    }
+
+    .patrozen-public .pz-work-section {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .patrozen-public .pz-work-section .pz-work-scene {
+        grid-row: 1;
+    }
+
+    .patrozen-public.pz-home .pz-service-index {
+        grid-template-columns: minmax(0, 1fr);
+        max-height: none;
+    }
+
+    .patrozen-public.pz-page .intro-visual {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .patrozen-public.pz-page .intro-visual .hero-figure {
+        grid-row: 1;
+    }
+
+    .patrozen-public .pz-gallery-viewport {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 360px) {
+    .pz-home .pz-hero-type-stage {
+        display: grid;
+        width: fit-content;
+        max-width: 100%;
+    }
+
+    .pz-home .pz-hero-clean-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .patrozen-public .pz-eng-strip-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .patrozen-public .pz-eng-badges > a {
+        font-size: 12px;
+    }
+
+    .patrozen-public .pz-scene-layout > .pz-work-scene,
+    .patrozen-public .pz-quote-scene > .pz-work-scene {
+        width: min(100%, 275px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .patrozen-public .pz-eng-badges > a,
+    .patrozen-public .pz-eng-strip-actions > button {
+        transition: none;
+        transform: none;
+    }
+}
