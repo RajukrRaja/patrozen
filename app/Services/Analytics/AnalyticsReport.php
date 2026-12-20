@@ -49,11 +49,12 @@ class AnalyticsReport
 
     private function summary(Builder $query): array
     {
+        $returningColumn = DB::connection()->getQueryGrammar()->wrap('returning');
         $row = $query->selectRaw('COUNT(*) AS sessions, COUNT(DISTINCT visitor_id) AS visitors,
             COALESCE(SUM(pageviews), 0) AS pageviews,
             COALESCE(SUM(leads), 0) AS leads,
             COALESCE(SUM(contact_clicks), 0) AS clicks,
-            COALESCE(SUM(CASE WHEN returning = true THEN 1 ELSE 0 END), 0) AS returning_sessions,
+            COALESCE(SUM(CASE WHEN '.$returningColumn.' = true THEN 1 ELSE 0 END), 0) AS returning_sessions,
             COALESCE(SUM(CASE WHEN pageviews > 1 OR engaged_seconds >= 10 OR leads > 0 OR contact_clicks > 0 THEN 1 ELSE 0 END), 0) AS engaged_sessions,
             COALESCE(SUM(CASE WHEN leads > 0 THEN 1 ELSE 0 END), 0) AS converted_sessions,
             COALESCE(SUM(CASE WHEN contact_clicks > 0 OR leads > 0 THEN 1 ELSE 0 END), 0) AS intent_sessions,
