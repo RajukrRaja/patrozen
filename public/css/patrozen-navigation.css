@@ -74,8 +74,8 @@
 .pz-nav-shell{grid-template-columns:auto minmax(0,1fr) auto;gap:12px;min-height:60px}
 .pz-nav-width{max-width:1600px;width:calc(100% - 48px)}
 .pz-nav-brand img{width:clamp(148px,12vw,190px)}
-.pz-main-nav{align-items:center;gap:clamp(2px,.35vw,6px)}
-.pz-global-header .pz-main-nav>.pz-nav-link,.pz-global-header .pz-nav-group>summary{min-height:40px;padding:8px 7px;border-radius:7px;color:#e3e6f0;font-size:clamp(13px,.92vw,14px);font-weight:650;white-space:nowrap}
+.pz-main-nav{align-items:center;gap:clamp(8px,.8vw,14px)}
+.pz-global-header .pz-main-nav>.pz-nav-link,.pz-global-header .pz-nav-group>summary{min-height:40px;padding:8px 8px;border-radius:7px;color:#e3e6f0;font-size:clamp(13px,.92vw,14px);font-weight:650;white-space:nowrap}
 .pz-global-header .pz-main-nav>.pz-nav-link:hover,.pz-global-header .pz-nav-group>summary:hover,.pz-global-header .pz-nav-group[open]>summary,.pz-global-header .pz-main-nav>.is-current,.pz-global-header .pz-nav-group.is-current>summary{color:var(--accent,#78bcff);background:#202238}
 .pz-nav-actions{gap:6px}
 .pz-global-header .pz-nav-login{border:0;color:#e3e6f0;font-size:13px;padding:9px 8px}
@@ -96,7 +96,7 @@
 .pz-global-header .pz-mega-category-title{font-size:15px}
 .pz-global-header .pz-mega-category-link{padding-bottom:7px}
 @media(min-width:1180px){.pz-global-header .pz-main-nav{height:60px}.pz-global-header .pz-nav-group{display:flex;align-items:center;height:100%;flex:none}.pz-global-header .pz-main-nav>.pz-nav-link{flex:none}.pz-global-header .pz-mega-category li a{padding-block:6px}}
-@media(min-width:1180px) and (max-width:1320px){.pz-nav-width{width:calc(100% - 32px)}.pz-nav-shell{gap:8px}.pz-global-header .pz-main-nav>.pz-nav-link,.pz-global-header .pz-nav-group>summary{padding-inline:5px;gap:5px;font-size:13px}.pz-nav-brand img{width:146px}.pz-global-header .pz-nav-start{padding-inline:10px}}
+@media(min-width:1180px) and (max-width:1320px){.pz-global-header .pz-main-nav{gap:6px}.pz-nav-width{width:calc(100% - 32px)}.pz-nav-shell{gap:8px}.pz-global-header .pz-main-nav>.pz-nav-link,.pz-global-header .pz-nav-group>summary{padding-inline:5px;gap:6px;font-size:13px}.pz-nav-brand img{width:146px}.pz-global-header .pz-nav-start{padding-inline:10px}}
 @media(max-width:1179px){.pz-nav-width{width:calc(100% - 32px)}.pz-nav-shell{grid-template-columns:1fr auto;min-height:56px;gap:0}.pz-nav-brand img{width:clamp(154px,43vw,190px)}.pz-main-nav{border-color:#303147}
  :is(.pz-nav-enhanced,html.pz-js .pz-global-header) .pz-main-nav{background:#171827;border-color:#303147;box-shadow:0 14px 35px #0008;border-radius:0 0 12px 12px;max-height:calc(100dvh - var(--pz-header-height,57px));padding:6px 14px 14px}
  :is(.pz-nav-enhanced,html.pz-js .pz-global-header) .pz-nav-toggle{color:#f5f7fb;border:1px solid #494963;background:#202138;border-radius:9px}
