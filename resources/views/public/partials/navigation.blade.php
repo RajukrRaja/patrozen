@@ -57,7 +57,16 @@
     $pzNavigation['company']['label'] = 'About Us';
     $pzNavigation['resources']['label'] = 'Blogs';
     $pzNavigation['work']['label'] = 'Portfolio';
+    $pzServiceDescriptions = [
+        'website-development'=>'Business websites & marketing sites','mobile-app-development'=>'iOS, Android & cross-platform apps','wordpress-development'=>'Flexible content management','laravel-development'=>'Custom web apps & APIs','custom-software-development'=>'Business tools & SaaS platforms',
+        'shopify-development'=>'Store setup & custom themes','ecommerce-development'=>'Online stores & checkout experiences','ecommerce-seo'=>'Product visibility & organic traffic',
+        'crm-solutions'=>'Connected sales & client data','workflow-automation'=>'Streamline repetitive tasks','ai-integration'=>'AI assistants & integrations','project-management-solutions'=>'Teams, projects & tasks','business-operations-management'=>'Connected business processes',
+        'seo-services'=>'Organic search growth','digital-marketing'=>'Digital campaigns & strategy','technical-seo'=>'Site speed & crawlability','local-seo'=>'Local search visibility','social-media-marketing'=>'Social content & engagement',
+    ];
     $pzNavigation = collect(['services','collaboration','company','resources','industries','work'])->mapWithKeys(fn ($key) => [$key => $pzNavigation[$key]])->all();
+    $pzSearchLinks = collect($pzNavigation)->flatMap(fn ($entry) => collect($entry['groups'])->flatMap(fn ($group) => $group['links']))
+        ->concat([['Home','home'],['All services','services.index'],['Pricing','pricing'],['Contact','contact'],['Blog','blog.index']])
+        ->unique(fn ($item) => $item[1].':'.($item[2] ?? ''))->sortBy(fn ($item) => $item[0])->values();
 @endphp
 <header class="pz-global-header" id="patrozen-navigation" data-pz-navigation>
     <div class="pz-nav-width pz-nav-shell">
@@ -68,23 +77,40 @@
             @foreach($pzNavigation as $navKey=>$navEntry)
                 <details class="pz-nav-group{{ request()->routeIs(...$navEntry['active']) ? ' is-current' : '' }}" data-pz-nav-group>
                     <summary aria-controls="pz-nav-{{ $navKey }}">{{ $navEntry['label'] }} <span class="pz-nav-chevron" aria-hidden="true"></span></summary>
-                    <div class="pz-mega" id="pz-nav-{{ $navKey }}">
-                        <div class="pz-mega-header"><a class="pz-mega-all" href="{{ route($navEntry['route']) }}">Explore {{ strtolower($navEntry['label']) }}</a></div>
+                    <div class="pz-mega{{ $navKey === 'services' ? ' pz-mega-services' : '' }}" id="pz-nav-{{ $navKey }}">
+                        <div class="pz-mega-header">
+                            <span class="pz-mega-heading">{{ $navEntry['heading'] }}</span>
+                            <a class="pz-mega-all" href="{{ route($navEntry['route']) }}">Explore {{ strtolower($navEntry['label']) }} <span aria-hidden="true">→</span></a>
+                        </div>
+                        <div class="pz-mega-content">
                         <div class="pz-mega-columns pz-mega-columns-{{ count($navEntry['groups']) }}">
                             @foreach($navEntry['groups'] as $navGroup)
-                                <section class="pz-mega-category">
+                                <section class="pz-mega-category pz-mega-tone-{{ $loop->index % 4 }}">
                                     <a class="pz-mega-category-link" href="{{ route($navGroup['route'], isset($navGroup['param']) ? [$navGroup['param']] : []) }}">
+                                        <span class="pz-mega-category-icon" aria-hidden="true">{{ ['⌘','◇','✳','↗'][$loop->index % 4] }}</span>
                                         <span class="pz-mega-category-title">{{ $navGroup['title'] }}</span>
                                     </a>
                                     <ul>
                                         @foreach($navGroup['links'] as $navItem)
-                                            <li><a href="{{ route($navItem[1], isset($navItem[2]) ? [$navItem[2]] : []) }}" @if(request()->routeIs($navItem[1]) && (!isset($navItem[2]) || request()->route('slug') === $navItem[2])) aria-current="page" @endif>{{ $navItem[0] }}</a></li>
+                                            <li><a href="{{ route($navItem[1], isset($navItem[2]) ? [$navItem[2]] : []) }}" @if(request()->routeIs($navItem[1]) && (!isset($navItem[2]) || request()->route('slug') === $navItem[2])) aria-current="page" @endif><span>{{ $navItem[0] }}</span>@if($navKey === 'services' && isset($pzServiceDescriptions[$navItem[2] ?? '']))<small>{{ $pzServiceDescriptions[$navItem[2]] }}</small>@endif</a></li>
                                         @endforeach
                                     </ul>
                                 </section>
                             @endforeach
                         </div>
-                        
+                        @if($navKey === 'services')
+                            <aside class="pz-mega-project">
+                                <div class="pz-mega-project-art" aria-hidden="true"><span></span><span></span><span></span></div>
+                                <h3>Ready to build?</h3>
+                                <p>Tell us what you need. We'll help plan the right solution.</p>
+                                <a class="pz-mega-project-button" href="{{ route('contact') }}">Start a project <span aria-hidden="true">→</span></a>
+                                <a class="pz-mega-consult" href="{{ route('contact') }}">Request a consultation</a>
+                            </aside>
+                        @endif
+                        </div>
+                        @if($navKey === 'services')
+                            <div class="pz-mega-footer"><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('pricing') }}">Explore pricing</a><a href="{{ route('login') }}">Client workspace</a></div>
+                        @endif
                     </div>
                 </details>
             @endforeach
@@ -95,7 +121,20 @@
             </div>
         </nav>
         <div class="pz-nav-actions">
-            @auth <a class="pz-nav-start" href="{{ route('dashboard') }}">Dashboard</a> @else <a class="pz-nav-login" href="{{ route('login') }}">Sign in</a><a class="pz-nav-start" href="{{ route('register') }}">Get started</a> @endauth
+            <details class="pz-nav-search" data-pz-nav-search>
+                <summary aria-label="Search Patrozen" aria-controls="pz-navigation-search"><span class="pz-nav-search-icon" aria-hidden="true"></span></summary>
+                <div class="pz-nav-search-panel" id="pz-navigation-search">
+                    <label for="pz-navigation-query">Search services and pages</label>
+                    <input id="pz-navigation-query" type="search" placeholder="Search…" autocomplete="off" data-pz-nav-query>
+                    <ul data-pz-nav-results>
+                        @foreach($pzSearchLinks as $searchItem)
+                            <li><a href="{{ route($searchItem[1], isset($searchItem[2]) ? [$searchItem[2]] : []) }}">{{ $searchItem[0] }}</a></li>
+                        @endforeach
+                    </ul>
+                    <p data-pz-nav-empty hidden>No matching pages.</p>
+                </div>
+            </details>
+            @auth <a class="pz-nav-start" href="{{ route('dashboard') }}">Dashboard <span aria-hidden="true">→</span></a> @else <a class="pz-nav-login" href="{{ route('login') }}">Sign in</a><a class="pz-nav-start" href="{{ route('register') }}">Get started <span aria-hidden="true">→</span></a> @endauth
         </div>
     </div>
 </header>

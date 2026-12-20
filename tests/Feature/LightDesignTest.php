@@ -105,6 +105,20 @@ class LightDesignTest extends TestCase
         }
     }
 
+    public function test_shared_sticky_navigation_has_service_panels_and_search(): void
+    {
+        foreach (['/', '/services', '/contact'] as $path) {
+            $document = new \DOMDocument();
+            $document->loadHTML($this->get($path)->assertOk()->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($document);
+            $this->assertSame(4, $xpath->query('//*[@id="pz-nav-services"]//*[contains(concat(" ", normalize-space(@class), " "), " pz-mega-category ")]')->length);
+            $this->assertSame(1, $xpath->query('//*[@id="pz-nav-services"]//*[contains(concat(" ", normalize-space(@class), " "), " pz-mega-project-button ")]')->length);
+            $this->assertSame(1, $xpath->query('//*[@id="pz-navigation-query" and @type="search"]')->length);
+            $this->assertGreaterThan(10, $xpath->query('//*[@data-pz-nav-results]//a')->length);
+        }
+        $this->assertStringContainsString('position:sticky', file_get_contents(public_path('css/patrozen-navigation.css')));
+    }
+
     public function test_homepage_uses_clean_single_hero_without_slider(): void
     {
         $response = $this->get('/')->assertOk();
