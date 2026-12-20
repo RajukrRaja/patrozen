@@ -8,7 +8,8 @@ use Illuminate\Support\Facades\Cache;
 
 final class HomepageCatalog
 {
-    private const KEY = 'patrozen.homepage.catalog.v1';
+    private const KEY = 'patrozen.homepage.catalog.v2';
+    private const TTL = 120;
 
     public static function services(): Collection
     {
@@ -23,23 +24,56 @@ final class HomepageCatalog
             ->orderBy('sort_order')
             ->get();
 
-        // A database cache would add a database round trip on every page request.
-        if (!self::usesFastCache()) {
+        // On the single-server deployment, keep this public catalog in the file
+        // cache when Laravel's default store is database-backed. Do not change
+        // the default cache/session stores or cache personalized HTML.
+        $store = self::storeName();
+        if ($store === null) {
             return $load();
         }
 
-        return Cache::remember(self::KEY, 120, $load);
+        try {
+            $cache = Cache::store($store);
+            $cached = $cache->get(self::KEY);
+            if ($cached instanceof Collection) {
+                return $cached;
+            }
+        } catch (\Exception $exception) {
+            report($exception);
+            return $load();
+        }
+
+        $services = $load();
+        try {
+            $cache->put(self::KEY, $services, self::TTL);
+        } catch (\Exception $exception) {
+            // A cache failure must not prevent the homepage from rendering.
+            report($exception);
+        }
+
+        return $services;
     }
 
     public static function invalidate(): void
     {
-        if (self::usesFastCache()) {
-            Cache::forget(self::KEY);
+        $store = self::storeName();
+        if ($store !== null) {
+            try {
+                Cache::store($store)->forget(self::KEY);
+            } catch (\Exception $exception) {
+                // The short TTL bounds staleness if the cache is temporarily unavailable.
+                report($exception);
+            }
         }
     }
 
-    private static function usesFastCache(): bool
+    private static function storeName(): ?string
     {
-        return in_array(config('cache.default'), ['file', 'redis', 'memcached', 'array'], true);
+        $default = config('cache.default');
+        if ($default === 'database') {
+            return 'file';
+        }
+
+        return in_array($default, ['file', 'redis', 'memcached', 'array'], true) ? $default : null;
     }
 }

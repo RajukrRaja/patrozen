@@ -64,7 +64,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-3">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-4">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=3"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -118,7 +118,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
  @for($copy=0;$copy<2;$copy++)
  <div class="pz-marquee-group" @if($copy) aria-hidden="true" @endif>
  @foreach(['laravel'=>'Laravel','react'=>'React','nodejs'=>'Node.js','wordpress'=>'WordPress','shopify'=>'Shopify','php'=>'PHP','mysql'=>'MySQL','javascript'=>'JavaScript'] as $key=>$label)
- <div class="pz-logo-tile"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="{{ asset('images/technology-marks.svg') }}#tech-{{ $key }}"></use></svg><strong>{{ $label }}</strong></div>
+ <div class="pz-logo-tile"><svg viewBox="0 0 128 128" aria-hidden="true"><use href="{{ asset('images/technology-marks.svg') }}#tech-{{ $key }}"></use></svg><span class="pz-tech-name">{{ $label }}</span></div>
  @endforeach
  </div>
  @endfor
@@ -132,7 +132,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
         ['mobile-app-development','App development','development','Mobile applications and connected business experiences.','Mobile'],
         ['crm-solutions','CRM & business systems','automation','Manage enquiries, customer relationships and day-to-day workflows.','Business'],
         ['ai-integration','AI & automation','automation','Connect tools and automate repetitive processes.','AI'],
-        ['seo-services','SEO & digital marketing','marketing','Improve search visibility and reach relevant customers.','Growth']
+        ['seo-services','SEO and digital marketing services','marketing','Improve search visibility and reach relevant customers.','Growth']
       ] as $serviceEntry)
       <article class="pz-service-row" data-aos="fade-up">
         <figure class="pz-service-row-image"><img src="{{ asset('images/agency/core-'.$serviceEntry[0].'.webp') }}" alt="Illustrative workspace for {{ strtolower($serviceEntry[1]) }}" width="1200" height="800" loading="lazy" decoding="async"></figure>
@@ -181,7 +181,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 
   <section class="pz-workplace pz-expanded-section" id="our-approach"><div class="shell">
  <div class="pz-workplace-grid">
- <div class="pz-workplace-copy" data-aos="fade-up"><p class="pz-kicker">How we collaborate</p><h2>Good software begins with people.</h2><p>We approach each engagement as a collaboration: discuss requirements, define a practical scope, then build, test and review the solution together.</p><ul><li>Clear project milestones and deliverables</li><li>Purposeful design and engineering</li><li>Communication throughout delivery</li></ul><a class="btn btn-primary" href="{{ route('contact') }}">Discuss your project</a></div>
+ <div class="pz-workplace-copy" data-aos="fade-up"><p class="pz-kicker">How we collaborate</p><h2>Good software begins with people.</h2><p>We approach each engagement as a collaboration: discuss requirements, define a practical scope, then build, test and review the solution together.</p><ul><li>Clear project milestones and deliverables</li><li>Purposeful design and engineering</li><li>Communication throughout delivery</li></ul><a class="btn btn-primary" href="{{ route('contact') }}">Talk through your requirements</a></div>
  <div class="pz-workplace-photos" data-aos="fade-up" data-aos-delay="90"><figure><img src="{{ asset('images/agency/team.webp') }}" alt="Stock photograph of people collaborating around a desk" width="900" height="600" loading="lazy" decoding="async"></figure><figure><img src="{{ asset('images/agency/office.webp') }}" alt="Stock photograph of a modern office meeting space" width="900" height="675" loading="lazy" decoding="async"></figure></div>
  </div><p class="pz-image-disclosure">Illustrative workplace photography; not photographs of Patrozen personnel or premises.</p></div></section>
   <section class="shell pz-expanded-section pz-motion-gallery" id="project-gallery">
@@ -189,7 +189,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <div class="pz-gallery-controls"><button type="button" data-pz-gallery-prev aria-label="Previous project" hidden>Previous</button><button type="button" data-pz-gallery-next aria-label="Next project" hidden>Next</button></div>
     <div class="pz-gallery-viewport" tabindex="0" aria-label="Project gallery"><div class="pz-gallery-track">
     @foreach([['showcase-development','Custom applications','custom-software-development'],['showcase-commerce','Commerce experiences','ecommerce-development'],['showcase-automation','Connected workflows','crm-solutions'],['core-seo-services','Digital visibility','seo-services']] as $galleryItem)
-      <article class="pz-gallery-slide"><a href="{{ route('services.show',$galleryItem[2]) }}"><img src="{{ asset('images/agency/'.$galleryItem[0].'.webp') }}" width="900" height="600" alt="Illustrative concept for {{ strtolower($galleryItem[1]) }}" loading="lazy" decoding="async"><h3>{{ $galleryItem[1] }}</h3></a></article>
+      <article class="pz-gallery-slide"><a href="{{ route('services.show',$galleryItem[2]) }}"><img src="{{ asset('images/agency/'.$galleryItem[0].'.webp') }}" width="900" height="600" alt="Illustrative concept for {{ strtolower($galleryItem[1]) }}" loading="lazy" decoding="async"><span class="pz-gallery-title">{{ $galleryItem[1] }}</span></a></article>
     @endforeach
     </div></div>
   </section>
@@ -221,7 +221,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
               @if(is_scalar($featureText) && filled($featureText))<li>{{ $featureText }}</li>@endif
             @endforeach</ul>
           @endif
-          <a class="btn btn-outline" href="{{ route('contact') }}" data-open-lead data-lead-purpose="{{ $service->name }}">Enquire about {{ $plan->name }}</a></article>
+          <a class="btn btn-outline" href="{{ route('contact') }}" data-open-lead data-lead-purpose="{{ $service->name }}">Enquire about {{ $service->name }} {{ $plan->name }}</a></article>
           @endforeach
           </div>
           @else
