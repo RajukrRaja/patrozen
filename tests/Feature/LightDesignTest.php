@@ -73,6 +73,32 @@ class LightDesignTest extends TestCase
         $this->assertStringContainsString('prefers-reduced-motion', file_get_contents(public_path('css/aos-presets.css')));
     }
 
+    public function test_homepage_uses_five_distinct_compact_webp_banners(): void
+    {
+        $response = $this->get('/')->assertOk();
+        $document = new \DOMDocument();
+        $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new \DOMXPath($document);
+        $images = $xpath->query('//*[@data-pz-hero-slide]/img');
+        $this->assertSame(5, $images->length);
+        $names = ['website-development', 'mobile-app-development', 'shopify-development', 'ai-automation', 'seo-digital-marketing'];
+        $hashes = [];
+        foreach ($names as $index => $name) {
+            $path = 'images/banners/'.$name.'.webp';
+            $image = $images->item($index);
+            $this->assertSame(asset($path), $image->getAttribute('src'));
+            $this->assertNotEmpty($image->getAttribute('alt'));
+            $this->assertSame('1920', $image->getAttribute('width'));
+            $this->assertSame('640', $image->getAttribute('height'));
+            $this->assertFileExists(public_path($path));
+            $this->assertSame([1920, 640, IMAGETYPE_WEBP], array_slice(getimagesize(public_path($path)), 0, 3));
+            $this->assertLessThan(100000, filesize(public_path($path)));
+            $hashes[] = hash_file('sha256', public_path($path));
+            $this->assertSame($index === 0 ? 'high' : 'lazy', $image->getAttribute($index === 0 ? 'fetchpriority' : 'loading'));
+        }
+        $this->assertCount(5, array_unique($hashes));
+    }
+
     public function test_homepage_has_search_metadata_and_descriptive_image_alts(): void
     {
         $response = $this->get('/')->assertOk();

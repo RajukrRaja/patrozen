@@ -64,7 +64,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-5">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-6">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=3"></head>
 <body class="patrozen-public pz-home">
@@ -77,17 +77,17 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <div class="pz-hero-slider" tabindex="0" data-pz-hero-slider role="region" aria-roledescription="carousel" aria-label="Featured Patrozen services">
    @php
     $featuredHeroServices = [
-     ['website-development','Website development','Build a better online experience','Responsive websites designed around your business goals.','core-website-development','Illustrative website development workspace','#63b3ff','#26d9d0'],
-     ['mobile-app-development','App development','Launch your next mobile app','Customer-facing apps and connected mobile workflows.','core-mobile-app-development','Illustrative mobile application development workspace','#ffab57','#ff7f91'],
-     ['shopify-development','Shopify & ecommerce','Turn browsing into buying','Online stores, product discovery and checkout experiences.','core-shopify-development','Illustrative ecommerce design workspace','#8ce88a','#f5d16b'],
-     ['ai-integration','AI & automation','Make everyday work simpler','Connect systems and automate repetitive tasks.','core-ai-integration','Illustrative AI and automation workspace','#cc9bff','#62bfff'],
-     ['seo-services','SEO & digital marketing','Get found by the right audience','Search visibility, content and measurable digital growth.','core-seo-services','Illustrative digital marketing workspace','#ff97c8','#ffd778'],
+     ['website-development','Website development','Build a better online experience','Responsive websites designed around your business goals.','website-development','Custom website development banner with responsive desktop, laptop and mobile interfaces','#63b3ff','#26d9d0'],
+     ['mobile-app-development','App development','Launch your next mobile app','Customer-facing apps and connected mobile workflows.','mobile-app-development','Custom mobile app development banner with two smartphone application interfaces','#ffab57','#ff7f91'],
+     ['shopify-development','Shopify & ecommerce','Turn browsing into buying','Online stores, product discovery and checkout experiences.','shopify-development','Custom Shopify and ecommerce banner with a product catalog, shopping bag and checkout interface','#8ce88a','#f5d16b'],
+     ['ai-integration','AI & automation','Make everyday work simpler','Connect systems and automate repetitive tasks.','ai-automation','Custom AI and automation banner illustrating connected workflow modules','#cc9bff','#62bfff'],
+     ['seo-services','SEO & digital marketing','Get found by the right audience','Search visibility, content and measurable digital growth.','seo-digital-marketing','Custom SEO and digital marketing banner with search and analytics visualizations','#ff97c8','#ffd778'],
     ];
    @endphp
    <div class="pz-hero-slide-stage" id="pz-hero-slides">
     @foreach($featuredHeroServices as $heroService)
     <article class="pz-hero-banner" data-pz-hero-slide id="pz-hero-slide-{{ $loop->iteration }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ count($featuredHeroServices) }}: {{ $heroService[1] }}" style="--pz-banner-accent:{{ $heroService[6] }};--pz-banner-secondary:{{ $heroService[7] }}" @unless($loop->first) hidden @endunless>
-     <img src="{{ asset('images/agency/'.$heroService[4].'.webp') }}" alt="{{ $heroService[5] }}" width="1200" height="800" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+     <img src="{{ asset('images/banners/'.$heroService[4].'.webp') }}" alt="{{ $heroService[5] }}" width="1920" height="640" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif decoding="async">
      <div class="pz-hero-banner-copy"><p class="pz-hero-banner-label">{{ $heroService[1] }}</p><h2>{{ $heroService[2] }}</h2><p>{{ $heroService[3] }}</p><a href="{{ route('services.show',$heroService[0]) }}" class="pz-hero-banner-link">Explore {{ $heroService[1] }}</a></div>
     </article>
     @endforeach
