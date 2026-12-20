@@ -23,7 +23,7 @@ class LightDesignTest extends TestCase
             ->assertSee('Website Development Company in Noida | Patrozen')
             ->assertSee('pz-hero-clean', false)
             ->assertSee('patrozen-logo-light.svg')
-            ->assertSee('images/patrozen-logo-light.svg')
+            ->assertSee('images/patrozen-logo.svg')
             ->assertSee('images/seo/automation.webp')
             ->assertSee('css/homepage.css')
             ->assertSee('js/homepage.js')
@@ -37,7 +37,7 @@ class LightDesignTest extends TestCase
             ->assertDontSee('brand-light.css')
             ->assertDontSee('This demo form needs a Laravel endpoint');
 
-        $this->get('/services')->assertOk()->assertSee('images/patrozen-logo-light.svg')->assertSee('Contact us');
+        $this->get('/services')->assertOk()->assertSee('images/patrozen-logo.svg')->assertSee('Contact us');
         $this->get('/contact')->assertOk()->assertSee('Send project enquiry')->assertSee('Privacy policy');
         $this->get('/login')->assertOk()->assertSee('patrozen-logo-light.svg');
         $this->get('/register')->assertOk()->assertSee('patrozen-logo-light.svg');
