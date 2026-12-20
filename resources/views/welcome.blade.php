@@ -65,6 +65,7 @@
 @php $faqSchema=['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>collect($faqs)->map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]])->all()]; @endphp
 <script type="application/ld+json">{!! json_encode($faqSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 <link rel="stylesheet" href="{{ asset('css/public-engagement.css') }}?v=1">
+@include('public.partials.motion-assets')
 </head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -76,7 +77,8 @@
     <div class="pz-hero-reference-visual">
      <canvas class="pz-hero-space" data-pz-hero-space aria-hidden="true"></canvas>
      <div class="pz-hero-particle-field"><canvas data-pz-hero-particles aria-hidden="true"></canvas></div>
-     <img class="pz-hero-support-image" src="{{ asset('images/agency/hero-support.webp') }}" alt="Illustration of a friendly customer support specialist with a headset and laptop" width="900" height="850" fetchpriority="high" decoding="async">
+     @include('public.partials.motion-image', ['motionName' => 'home', 'motionClass' => 'pz-hero-support-image', 'motionAlt' => 'Patrozen consultant presenting software and digital growth', 'motionPriority' => true, 'motionFallback' => asset('images/agency/hero-support.webp'), 'motionFallbackWidth' => 900, 'motionFallbackHeight' => 850])
+     @include('public.partials.motion-toggle')
     </div>
     <div class="pz-hero-reference-copy">
     <h1 id="pz-hero-title">
@@ -135,7 +137,7 @@
         ['seo-services','SEO and digital marketing services','marketing','Improve search visibility and reach relevant customers.','Growth']
       ] as $serviceEntry)
       <article class="pz-service-row">
-        <figure class="pz-service-row-image"><img src="{{ asset('images/agency/core-'.$serviceEntry[0].'.webp') }}" alt="Illustrative workspace for {{ strtolower($serviceEntry[1]) }}" width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="pz-service-row-image">@include('public.partials.motion-image', ['motionName' => $serviceEntry[0], 'motionAlt' => 'Illustration of '.$serviceEntry[1], 'motionFallback' => asset('images/agency/core-'.$serviceEntry[0].'.webp')])</figure>
         <div class="pz-service-row-copy"><p class="pz-kicker">{{ $serviceEntry[4] }}</p><h3><a href="{{ route('services.show',$serviceEntry[0]) }}">{{ $serviceEntry[1] }}</a></h3><p>{{ $serviceEntry[3] }}</p></div>
         <a class="pz-service-row-link" href="{{ route('services.show',$serviceEntry[0]) }}">Explore {{ strtolower($serviceEntry[1]) }}</a>
       </article>
@@ -156,7 +158,7 @@
  ['automation','crm-solutions','Your business, connected.','Lead capture, customer records and reporting in one connected workflow.',['Enquiry','CRM','Reporting']],
  ['development','custom-software-development','Software built for your exact process.','Purpose-built workflows, portals and integrations.',['Plan','Build','Launch']]
  ] as $demo)
- <article class="pz-showcase-panel" data-pz-category="{{ $demo[0] }}"><div class="pz-showcase-copy"><h3>{{ $demo[2] }}</h3><p>{{ $demo[3] }}</p><div class="pz-workflow" aria-label="Example workflow">@foreach($demo[4] as $step)<span>{{ $step }}</span>@endforeach</div><svg class="pz-workflow-path" viewBox="0 0 240 30" aria-hidden="true"><path data-pz-path d="M 5 15 C 55 15 65 4 120 15 S 185 26 235 15" fill="none" stroke="#65b7ff" stroke-width="2"/><circle data-pz-path-dot cx="5" cy="15" r="4" fill="#ff914d"/></svg><a class="btn btn-primary" href="{{ route('services.show',$demo[1]) }}">Explore {{ ['commerce'=>'online store development','automation'=>'CRM workflows','development'=>'custom software'][$demo[0]] }}</a></div><figure class="pz-showcase-picture" data-pz-tilt><img src="{{ asset('images/agency/showcase-'.$demo[0].'.webp') }}" alt="Illustrative workspace for {{ $demo[0] }} projects" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Illustrative project concept</figcaption></figure></article>
+ <article class="pz-showcase-panel" data-pz-category="{{ $demo[0] }}"><div class="pz-showcase-copy"><h3>{{ $demo[2] }}</h3><p>{{ $demo[3] }}</p><div class="pz-workflow" aria-label="Example workflow">@foreach($demo[4] as $step)<span>{{ $step }}</span>@endforeach</div><svg class="pz-workflow-path" viewBox="0 0 240 30" aria-hidden="true"><path data-pz-path d="M 5 15 C 55 15 65 4 120 15 S 185 26 235 15" fill="none" stroke="#65b7ff" stroke-width="2"/><circle data-pz-path-dot cx="5" cy="15" r="4" fill="#ff914d"/></svg><a class="btn btn-primary" href="{{ route('services.show',$demo[1]) }}">Explore {{ ['commerce'=>'online store development','automation'=>'CRM workflows','development'=>'custom software'][$demo[0]] }}</a></div><figure class="pz-showcase-picture" data-pz-tilt>@include('public.partials.motion-image', ['motionName' => $demo[1], 'motionAlt' => 'Illustrative workspace for '.$demo[0].' projects', 'motionFallback' => asset('images/agency/showcase-'.$demo[0].'.webp')])<figcaption>Illustrative project concept</figcaption></figure></article>
  @endforeach
  </div><a class="text-link pz-showcase-link" href="{{ route('portfolio') }}">Explore our project types</a></div></section><section class="section approach" id="workflow-map">
     <div class="shell approach-layout">
@@ -180,7 +182,7 @@
     <div class="pz-gallery-controls"><button type="button" data-pz-gallery-prev aria-label="Previous project" hidden>Previous</button><button type="button" data-pz-gallery-next aria-label="Next project" hidden>Next</button></div>
     <div class="pz-gallery-viewport" tabindex="0" aria-label="Project gallery"><div class="pz-gallery-track">
     @foreach([['showcase-development','Custom applications','custom-software-development'],['showcase-commerce','Commerce experiences','ecommerce-development'],['showcase-automation','Connected workflows','crm-solutions'],['core-seo-services','Digital visibility','seo-services']] as $galleryItem)
-      <article class="pz-gallery-slide"><a href="{{ route('services.show',$galleryItem[2]) }}"><img src="{{ asset('images/agency/'.$galleryItem[0].'.webp') }}" width="900" height="600" alt="Illustrative concept for {{ strtolower($galleryItem[1]) }}" loading="lazy" decoding="async"><span class="pz-gallery-title">{{ $galleryItem[1] }}</span></a></article>
+      <article class="pz-gallery-slide"><a href="{{ route('services.show',$galleryItem[2]) }}">@include('public.partials.motion-image', ['motionName' => $galleryItem[2], 'motionAlt' => 'Illustration of '.$galleryItem[1], 'motionFallback' => asset('images/agency/'.$galleryItem[0].'.webp')])<span class="pz-gallery-title">{{ $galleryItem[1] }}</span></a></article>
     @endforeach
     </div></div>
   </section>
@@ -237,7 +239,7 @@
     <div class="section-heading"><div><p class="eyebrow">Insights</p><h2>Ideas you can<br>put to work.</h2></div><a class="text-link" href="{{ route('blog.index') }}">Read all articles</a></div>
     <div class="pz-editorial-publications">
       @foreach([['website-launch-checklist','development','Development','A practical website launch checklist'],['map-your-workflow','automation','Automation','How to map your business workflow'],['seo-audit-priorities','marketing','SEO','What to prioritize in an SEO audit']] as $article)
-      <article class="pz-publication"><a href="{{ route('blog.show',$article[0]) }}"><img src="{{ asset('images/agency/insight-'.$article[0].'.webp') }}" alt="Illustration for {{ strtolower($article[3]) }}" width="1200" height="800" loading="lazy" decoding="async"><div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><span class="pz-publication-action">Read article</span></div></a></article>
+      <article class="pz-publication"><a href="{{ route('blog.show',$article[0]) }}">@include('public.partials.motion-image', ['motionName' => $article[0], 'motionAlt' => 'Illustration for '.$article[3], 'motionFallback' => asset('images/agency/insight-'.$article[0].'.webp')])<div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><span class="pz-publication-action">Read article</span></div></a></article>
       @endforeach
     </div>
   </section>

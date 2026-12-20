@@ -51,6 +51,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=12">
 <link rel="stylesheet" href="{{ asset('css/public-engagement.css') }}?v=1">
+@include('public.partials.motion-assets')
 </head>
 <body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
 <a class="pz-nav-skip" href="#main">Skip to content</a>
@@ -63,7 +64,24 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     @endisset
     <span aria-hidden="true">/</span><span aria-current="page">{{ $title }}</span>
   </nav>
-  <section class="intro {{ request()->routeIs('services.index', 'contact', 'portfolio', 'testimonials') ? 'pz-banner pz-motion-scene' : ($heroImage ? 'intro-visual' : '') }}">
+  @php
+    $motionSegments = request()->segments();
+    $motionKey = $motionSegments[0] ?? 'home';
+    if (in_array($motionKey, ['services','service-categories','industries','blog'], true) && count($motionSegments) === 2) {
+        $motionCandidate = $motionSegments[1];
+        if (array_key_exists($motionCandidate, config('patrozen-motion.assets', []))) {
+            $motionKey = $motionCandidate;
+        }
+    }
+    if ($motionKey === 'project-guides' && isset($motionSegments[1]) && array_key_exists($motionSegments[1], config('patrozen-motion.assets', []))) {
+        $motionKey = $motionSegments[1];
+    }
+    $hasMotionHero = config('patrozen-motion.enabled') && array_key_exists($motionKey, config('patrozen-motion.assets', []));
+    if (isset($blogArticle) && request()->routeIs('blog.show') && !array_key_exists($motionSegments[1] ?? '', config('patrozen-motion.assets', [])) && $heroImage) {
+        $hasMotionHero = false;
+    }
+  @endphp
+  <section class="intro {{ $hasMotionHero ? 'intro-visual pz-motion-intro' : (request()->routeIs('services.index', 'contact', 'portfolio', 'testimonials') ? 'pz-banner pz-motion-scene' : ($heroImage ? 'intro-visual' : '')) }}">
     
     <div class="intro-copy"><h1>{{ $title }}</h1>
     <p>{{ $heroSummary ?? $description }}</p>
@@ -74,8 +92,15 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
       <a class="button" href="#project-enquiry">Send an enquiry</a>
     @endunless
     </div>
-    @if(request()->routeIs('services.index','contact','portfolio','testimonials'))<div class="pz-page-motion-control"><button type="button" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button></div>@endif
-    @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ filled($heroAlt) ? $heroAlt : $title }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
+    @if($hasMotionHero)
+      <figure class="hero-figure pz-motion-figure">
+        @include('public.partials.motion-image', ['motionName' => $motionKey, 'motionAlt' => config('patrozen-motion.assets.'.$motionKey).' illustration', 'motionPriority' => true, 'motionFallback' => $heroImage])
+        @include('public.partials.motion-toggle')
+      </figure>
+    @else
+      @if(request()->routeIs('services.index','contact','portfolio','testimonials'))<div class="pz-page-motion-control"><button type="button" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button></div>@endif
+      @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ filled($heroAlt) ? $heroAlt : $title }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
+    @endif
   </section>
   @if(request()->routeIs('pricing','noida') || (request()->routeIs('services.show') && request()->route('slug') === 'website-development'))
   <section class="section"><h2>Plan your website budget</h2>
@@ -87,13 +112,13 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   @if(request()->routeIs('services.index'))
   <section class="section pz-catalog-overview"><h2>Discover the right service</h2><div class="pz-catalog-grid pz-catalog-editorial">
     @foreach(['development'=>['Web & software engineering','Websites, mobile apps and custom software.'],'commerce'=>['Ecommerce','Shopify, online stores and product experiences.'],'automation'=>['Automation & AI','CRM, connected workflows and integrations.'],'marketing'=>['Digital growth','SEO, content and customer acquisition.']] as $key=>$category)
-      <a href="{{ route('service-categories.show',$key) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="Illustrative workspace for {{ strtolower($category[0]) }}" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $category[0] }}</h3><p>{{ $category[1] }}</p><strong>Explore services</strong></div></a>
+      <a href="{{ route('service-categories.show',$key) }}">@include('public.partials.motion-image', ['motionName' => $key, 'motionAlt' => 'Illustration of '.$category[0], 'motionFallback' => asset('images/seo/'.$key.'.webp')])<div><h3>{{ $category[0] }}</h3><p>{{ $category[1] }}</p><strong>Explore services</strong></div></a>
     @endforeach
   </div></section>
   @elseif(request()->routeIs('portfolio'))
   <section class="section pz-catalog-overview"><h2>Project types we can help you build</h2><p>Explore sample project scopes. Select a service to see what a build could include.</p><div class="pz-catalog-grid pz-catalog-editorial">
     @foreach(['development'=>['Custom web applications','Planning, dashboards, portals and integrations.','custom-software-development'],'commerce'=>['Online stores','Product discovery, checkout and order workflows.','ecommerce-development'],'automation'=>['Business systems','CRM, lead management and workflow automation.','crm-solutions'],'marketing'=>['Digital growth projects','Search visibility, useful content and measurement.','seo-services']] as $key=>$project)
-      <a href="{{ route('services.show',$project[2]) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="Illustrative project concept for {{ strtolower($project[0]) }}" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $project[0] }}</h3><p>{{ $project[1] }}</p><strong>View service details</strong></div></a>
+      <a href="{{ route('services.show',$project[2]) }}">@include('public.partials.motion-image', ['motionName' => $project[2], 'motionAlt' => 'Illustration of '.$project[0], 'motionFallback' => asset('images/seo/'.$key.'.webp')])<div><h3>{{ $project[0] }}</h3><p>{{ $project[1] }}</p><strong>View service details</strong></div></a>
     @endforeach
   </div></section>
   @endif
