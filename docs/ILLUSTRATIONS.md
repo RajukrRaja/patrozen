@@ -1,12 +1,12 @@
 # Patrozen animated illustrations
 
-This package is based on GitHub main commit 6037b1be623f67773b217196d8b2cfe53ec51e32.
+This revision replaces the shared-mascot illustrations introduced in commit 8974abc0cb54e83d0e208a032675a26cfb34c269.
 
 ## Included
 
-- 62 topic-specific transparent animated GIFs, 520 × 340, 14 frames per loop.
+- 62 independently illustrated transparent animated GIFs, 416 × 272, approximately two seconds per loop.
 - 62 transparent WebP posters for reduced motion, lazy loading and fallback.
-- Shared Patrozen consultant mascot with topic-specific artwork, colors and animated elements.
+- Distinct role-specific Indian professional characters, diverse ages, genders, clothing, workspaces and poses. No shared mascot.
 - Public homepage, service, category, industry, editorial and company-page integration.
 - Visibility-aware playback, hover/focus priority, pause/play controls, reduced-motion and data-saver handling.
 - Configuration in config/patrozen-motion.php and asset catalog in public/images/motion/manifest.json.
@@ -50,4 +50,4 @@ php artisan test --filter=PublicSeoTest
 
 To disable illustrations, set PATROZEN_MOTION_ENABLED=false in the existing .env and rebuild the config cache. Original artwork remains in the source.
 
-GIF files have binary transparency; WebP posters retain smooth alpha edges. The GIFs themselves are looping media; the website's JavaScript handles interactivity. Production deployment must be verified separately. All GIF files, distinct byte hashes, frame count, alpha and corresponding posters were verified locally. PHP/Laravel end-to-end testing and real-browser playback testing were not completed in the build environment.
+GIF files have binary transparency; WebP posters retain smooth alpha edges. The GIFs themselves are looping media; the website's JavaScript handles interactivity. Production deployment must be verified separately. All GIF files, distinct byte hashes, frame count, alpha and corresponding posters were verified locally. Animation uses subtle image deformation and native GIF playback rather than frame-by-frame character acting. PHP/Laravel end-to-end testing and real-browser playback testing were not completed in the build environment.

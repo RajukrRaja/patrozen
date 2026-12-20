@@ -95,3 +95,13 @@
         transform: none !important;
     }
 }
+
+.patrozen-public .pz-hero-reference-visual:has([data-pz-motion-gif]) .pz-hero-space,
+.patrozen-public .pz-hero-reference-visual:has([data-pz-motion-gif]) .pz-hero-particle-field {
+    opacity: 0;
+}
+.patrozen-public .pz-service-row-image:has([data-pz-motion-gif]),
+.patrozen-public .pz-topic-photo:has([data-pz-motion-gif]),
+.patrozen-public .pz-showcase-picture:has([data-pz-motion-gif]) {
+    padding: 0;
+}

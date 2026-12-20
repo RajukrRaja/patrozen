@@ -12,12 +12,15 @@ class PublicIllustrationsTest extends TestCase
 
         $this->assertGreaterThanOrEqual(50, count($assets));
 
+        $hashes = [];
         foreach ($assets as $slug => $label) {
             $this->assertFileExists(public_path('images/motion/'.$slug.'.gif'));
             $this->assertFileExists(public_path('images/motion/'.$slug.'.webp'));
             $this->assertSame(IMAGETYPE_GIF, getimagesize(public_path('images/motion/'.$slug.'.gif'))[2]);
             $this->assertSame(IMAGETYPE_WEBP, getimagesize(public_path('images/motion/'.$slug.'.webp'))[2]);
+            $hashes[] = hash_file('sha256', public_path('images/motion/'.$slug.'.gif'));
         }
+        $this->assertCount(count($assets), array_unique($hashes));
     }
 
     public function test_each_editorial_service_has_a_motion_illustration(): void

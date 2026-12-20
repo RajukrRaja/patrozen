@@ -53,7 +53,16 @@ $expansionContent = [
    @foreach($expansionContent as $idx=>$block)
    @if($block[0] === $expansionPart)
    <article id="{{ $block[1] }}" class="pz-topic">
-    <figure class="pz-topic-photo">@include('public.partials.motion-image', ['motionName' => $block[5], 'motionAlt' => 'Illustration of '.$block[2], 'motionFallback' => asset('images/agency/'.$block[1].'.webp')])</figure>
+    <figure class="pz-topic-photo">@include('public.partials.motion-image', ['motionName' => [
+        'website-redesign' => 'wordpress-development',
+        'mobile-product' => 'development',
+        'crm-pipelines' => 'business-operations-management',
+        'ai-assistants' => 'automation',
+        'search-strategy' => 'on-page-seo',
+        'accessibility-speed' => 'website-development-company-in-noida',
+        'data-governance' => 'privacy-policy',
+        'handover' => 'delivery-policy',
+    ][$block[1]] ?? $block[5], 'motionAlt' => 'Illustration of '.$block[2], 'motionFallback' => asset('images/agency/'.$block[1].'.webp')])</figure>
     <div class="pz-topic-copy"><p class="pz-kicker">{{ $block[2] }}</p><h3>{{ $block[3] }}</h3><p>{{ $block[4] }}</p>
     <a class="text-link pz-topic-link" href="{{ $block[5] === 'how-we-work' ? route('how-we-work') : route('services.show',$block[5]) }}">Explore {{ $block[2] }}</a>
     </div>

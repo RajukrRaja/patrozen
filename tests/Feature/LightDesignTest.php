@@ -174,8 +174,14 @@ class LightDesignTest extends TestCase
         $this->assertSame(2, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-visual ")]//canvas', $hero->item(0))->length);
         $this->assertSame(0, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-copy ")]//canvas', $hero->item(0))->length);
         $this->assertSame(1, $xpath->query('.//*[@data-pz-hero-words]', $hero->item(0))->length);
-        $this->assertSame(1, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-visual ")]/img[@class="pz-hero-support-image" and @src="'.asset('images/motion/home.webp').'"]', $hero->item(0))->length);
+        $this->assertSame(1, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-visual ")]/img[@class="pz-hero-support-image" and @src="'.asset('images/motion/home.webp').'?v=2'.'"]', $hero->item(0))->length);
         $this->assertSame(1, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-layout ")]/*[1][contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-visual ")]', $hero->item(0))->length);
+        $illustrations = $xpath->query('//img[@data-pz-motion-gif]');
+        $sources = [];
+        foreach ($illustrations as $illustration) {
+            $sources[] = $illustration->getAttribute('data-pz-motion-gif');
+        }
+        $this->assertCount(count($sources), array_unique($sources));
         $this->assertFileExists(public_path('images/agency/hero-support.webp'));
         $this->assertSame(0, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
         $this->assertSame(1, $xpath->query('.//a[@href="#pricing"]', $hero->item(0))->length);
