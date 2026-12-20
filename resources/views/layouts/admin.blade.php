@@ -1,5 +1,6 @@
 @php
     $workspaceTitle = match (true) {
+        request()->routeIs('admin.analytics.*') => 'Visitor analytics',
         request()->routeIs('admin.leads.*') => 'Leads',
         request()->routeIs('admin.projects.tasks.*', 'admin.tasks.*') => 'Tasks',
         request()->routeIs('admin.projects.*', 'portal.projects.*') => 'Projects',

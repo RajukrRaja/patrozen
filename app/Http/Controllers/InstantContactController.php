@@ -64,6 +64,14 @@ class InstantContactController extends Controller
             abort(429, 'Please retry your enquiry shortly.');
         }
 
+        if ($created) {
+            try {
+                app(\App\Services\Analytics\VisitorTracker::class)->lead($request);
+            } catch (\Throwable $exception) {
+                report($exception);
+            }
+        }
+
         $message = 'Thank you! Your enquiry has been received.';
         return $request->expectsJson()
             ? response()->json(['message' => $message, 'created' => $created])

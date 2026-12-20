@@ -400,3 +400,24 @@ Route::middleware(['auth','role:admin'])->prefix('admin/blog')->name('admin.blog
     Route::put('/{blog}', 'update')->whereNumber('blog')->name('update');
     Route::patch('/{blog}/archive', 'archive')->whereNumber('blog')->name('archive');
 });
+
+Route::prefix('visitor-analytics')
+    ->name('visitor-analytics.')
+    ->controller(\App\Http\Controllers\VisitorAnalyticsController::class)
+    ->group(function () {
+        Route::get('/bootstrap', 'bootstrap')->middleware('throttle:analytics-bootstrap')->name('bootstrap');
+        Route::post('/consent', 'consent')->middleware('throttle:analytics-consent')->name('consent');
+        Route::post('/event', 'event')->middleware('throttle:analytics-event')->name('event');
+    });
+
+Route::middleware(['auth', 'role:admin', 'throttle:analytics-admin'])
+    ->prefix('admin/analytics')
+    ->name('admin.analytics.')
+    ->controller(\App\Http\Controllers\Admin\VisitorAnalyticsController::class)
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::get('/summary', 'summary')->name('summary');
+        Route::get('/live', 'live')->name('live');
+        Route::get('/google', 'google')->middleware('throttle:analytics-google')->name('google');
+        Route::get('/export', 'export')->name('export');
+    });

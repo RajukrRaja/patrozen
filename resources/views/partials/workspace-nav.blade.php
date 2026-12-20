@@ -27,6 +27,7 @@
             ['Paid invoices', 'admin.invoices.paid', ['admin.invoices.paid']],
         ]],
         ['label' => 'Reports', 'icon' => 'bar-chart-line', 'route' => 'admin.reports.index', 'patterns' => ['admin.reports.*']],
+        ['label' => 'Visitor analytics', 'icon' => 'activity', 'route' => 'admin.analytics.index', 'patterns' => ['admin.analytics.*']],
         ['section' => 'Content', 'label' => 'Website', 'icon' => 'globe2', 'children' => [
             ['Blog management', 'admin.blog.index', ['admin.blog.*']],
             ['Services', 'admin.services.index', ['admin.services.*']],

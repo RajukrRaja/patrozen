@@ -39,6 +39,12 @@ class AppServiceProvider extends ServiceProvider
             $model::restored(static fn () => SeoCatalog::invalidate());
         }
 
+        foreach (['analytics-bootstrap' => 60, 'analytics-consent' => 20, 'analytics-event' => 240, 'analytics-admin' => 120, 'analytics-google' => 10] as $name => $limit) {
+            RateLimiter::for($name, static fn (Request $request) => Limit::perMinute($limit)->by(
+                $name.':'.($request->user()?->id ?? hash('sha256', (string) $request->ip()))
+            ));
+        }
+
         RateLimiter::for('ai-chat', static fn (Request $request) => [
             Limit::perMinute(10)->by('ai-ip:'.$request->ip()),
             Limit::perMinute(120)->by('ai-global'),

@@ -46,3 +46,10 @@ Artisan::command('patrozen:admin-create', function () {
     $this->info('Administrator created. Sign in at /admin/login.');
     return 0;
 })->purpose('Create a new administrator interactively without exposing the password');
+
+Artisan::command('analytics:prune', function () {
+    $deleted = app(\App\Services\Analytics\AnalyticsRetention::class)->prune();
+    $this->info("Removed {$deleted} expired analytics sessions.");
+})->purpose('Remove expired visitor analytics');
+
+\Illuminate\Support\Facades\Schedule::command('analytics:prune')->dailyAt('03:15')->withoutOverlapping();

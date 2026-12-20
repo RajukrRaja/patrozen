@@ -1,0 +1,58 @@
+.pz-analytics-preferences {
+    position: fixed;
+    z-index: 1040;
+    bottom: 12px;
+    left: 12px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    color: #172033;
+    border-radius: 999px;
+    padding: 8px 13px;
+    font: 600 12px/1.4 system-ui, sans-serif;
+    box-shadow: 0 4px 16px #17203316;
+    cursor: pointer;
+}
+.pz-analytics-consent {
+    box-sizing: border-box;
+    position: fixed;
+    z-index: 1060;
+    left: 12px;
+    bottom: 54px;
+    width: min(440px, calc(100vw - 24px));
+    max-height: calc(100dvh - 76px);
+    overflow: auto;
+    padding: 20px;
+    background: #fff;
+    color: #172033;
+    border: 1px solid #dce3ed;
+    border-radius: 14px;
+    box-shadow: 0 16px 55px #17203326;
+    font: 14px/1.55 system-ui, sans-serif;
+    animation: pz-consent-enter .25s ease-out;
+}
+.pz-analytics-consent[hidden] { display: none; }
+.pz-analytics-consent h2 { margin: 0 0 8px; font-size: 18px; color: inherit; }
+.pz-analytics-consent p { margin: 0 0 8px; color: inherit; }
+.pz-analytics-consent a { color: #245ac0; text-decoration: underline; }
+.pz-analytics-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 15px; }
+.pz-analytics-actions button {
+    flex: 1 1 120px;
+    padding: 10px 12px;
+    border: 1px solid #a8b5c9;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-weight: 650;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.pz-analytics-actions .pz-analytics-primary { background: #2558c4; border-color: #2558c4; color: #fff; }
+.pz-analytics-actions button:disabled { opacity: .65; cursor: wait; }
+.pz-analytics-consent :focus-visible, .pz-analytics-preferences:focus-visible { outline: 3px solid #6096ff; outline-offset: 3px; }
+.pz-analytics-status:not(:empty) { margin-top: 10px; }
+@keyframes pz-consent-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-color-scheme: dark) {
+    .pz-analytics-consent, .pz-analytics-preferences { background: #172033; color: #f0f4fa; border-color: #46536b; }
+    .pz-analytics-consent a { color: #a9c9ff; }
+}
+@media (prefers-reduced-motion: reduce) { .pz-analytics-consent { animation: none; } }
