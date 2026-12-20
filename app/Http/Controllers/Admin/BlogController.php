@@ -10,23 +10,83 @@ use Illuminate\Validation\ValidationException;
 
 class BlogController extends Controller
 {
+    private function storageUnavailable()
+    {
+        return response()->view('admin.blog.storage-unavailable', [], 503)
+            ->header('Cache-Control', 'private, no-store');
+    }
+
     public function index(Request $request)
     {
-        $q=BlogPost::query();
-        $search=trim((string)$request->input('q',''));
-        if ($search !== '') $q->where(fn($b)=>$b->where('title','like','%'.$search.'%')->orWhere('slug','like','%'.$search.'%')->orWhere('focus_keyword','like','%'.$search.'%'));
-        $status=$request->input('status');
-        if ($status==='scheduled') $q->where('status','published')->where('published_at','>',now());
-        elseif ($status==='published') $q->published();
-        elseif (in_array($status,['draft','archived'],true)) $q->where('status',$status);
-        if ($request->filled('category')) $q->where('category_slug',$request->input('category'));
-        $posts=$q->latest('updated_at')->paginate(20)->withQueryString();
-        $counts=['Published'=>BlogPost::published()->count(),'Scheduled'=>BlogPost::where('status','published')->where('published_at','>',now())->count(),'Drafts'=>BlogPost::where('status','draft')->count(),'Archived'=>BlogPost::where('status','archived')->count()];
-        $categories=BlogPost::select('category_slug','category')->distinct()->orderBy('category')->get();
-        $legacy=array_diff_key(config('patrozen-seo.blogs',[]),array_flip(BlogPost::whereIn('slug',array_keys(config('patrozen-seo.blogs',[])))->pluck('slug')->all()));
-        return view('admin.blog.index',compact('posts','counts','categories','legacy'));
+        if (!BlogPost::storageReady()) {
+            return $this->storageUnavailable();
+        }
+
+        $q = BlogPost::query();
+        $rawSearch = $request->query('q', '');
+        $search = is_string($rawSearch) ? trim(mb_substr($rawSearch, 0, 180)) : '';
+        $rawStatus = $request->query('status');
+        $statusFilter = in_array($rawStatus, ['published', 'scheduled', 'draft', 'archived'], true) ? $rawStatus : '';
+        $rawCategory = $request->query('category');
+        $categoryFilter = is_string($rawCategory) ? trim(mb_substr($rawCategory, 0, 100)) : '';
+
+        if ($search !== '') {
+            $q->where(fn ($b) => $b->where('title', 'like', '%'.$search.'%')
+                ->orWhere('slug', 'like', '%'.$search.'%')
+                ->orWhere('focus_keyword', 'like', '%'.$search.'%'));
+        }
+        if ($statusFilter === 'scheduled') {
+            $q->where('status', 'published')->where('published_at', '>', now());
+        } elseif ($statusFilter === 'published') {
+            $q->published();
+        } elseif (in_array($statusFilter, ['draft', 'archived'], true)) {
+            $q->where('status', $statusFilter);
+        }
+        if ($categoryFilter !== '') {
+            $q->where('category_slug', $categoryFilter);
+        }
+
+        $posts = $q->latest('updated_at')->latest('id')->paginate(20)->appends(array_filter([
+            'q' => $search, 'status' => $statusFilter, 'category' => $categoryFilter,
+        ], fn ($value) => $value !== ''));
+        $counts = [
+            'Published' => BlogPost::published()->count(),
+            'Scheduled' => BlogPost::where('status', 'published')->where('published_at', '>', now())->count(),
+            'Drafts' => BlogPost::where('status', 'draft')->count(),
+            'Archived' => BlogPost::where('status', 'archived')->count(),
+        ];
+        $categories = BlogPost::select('category_slug', 'category')->distinct()->orderBy('category')->get();
+        $legacy = config('patrozen-seo.blogs', []);
+        $legacy = array_diff_key($legacy, array_flip(BlogPost::whereIn('slug', array_keys($legacy))->pluck('slug')->all()));
+
+        return view('admin.blog.index', compact(
+            'posts', 'counts', 'categories', 'legacy', 'search', 'statusFilter', 'categoryFilter'
+        ));
     }
-    public function create() { return view('admin.blog.form',['post'=>new BlogPost(['status'=>'draft','category'=>'Development'])]); }
+
+    public function create()
+    {
+        if (!BlogPost::storageReady()) {
+            return $this->storageUnavailable();
+        }
+
+        return view('admin.blog.form', ['post' => new BlogPost(['status' => 'draft', 'category' => 'Development'])]);
+    }
+    public function uploadImage(Request $request)
+    {
+        if (!BlogPost::storageReady()) {
+            return response()->json(['message' => 'Blog storage is not ready.'], 503);
+        }
+
+        $request->validate(['image' => 'required|image|mimes:jpg,jpeg,png,webp|max:4096']);
+        $path = $request->file('image')->store('blog/inline', 'public');
+        if (!$path) {
+            throw ValidationException::withMessages(['image' => 'Upload failed. Please try again.']);
+        }
+
+        return response()->json(['url' => asset('storage/'.$path)], 201);
+    }
+
     public function edit(BlogPost $blog) { return view('admin.blog.form',['post'=>$blog]); }
     private function save(Request $request, BlogPost $post)
     {
@@ -58,7 +118,14 @@ class BlogController extends Controller
         $post->save();
         return redirect()->route('admin.blog.edit',$post)->with('success','Article saved.');
     }
-    public function store(Request $request) { return $this->save($request,new BlogPost()); }
+    public function store(Request $request)
+    {
+        if (!BlogPost::storageReady()) {
+            return $this->storageUnavailable();
+        }
+
+        return $this->save($request, new BlogPost());
+    }
     public function update(Request $request,BlogPost $blog) { return $this->save($request,$blog); }
     public function archive(BlogPost $blog) {
         $blog->update(['status'=>'archived']);
@@ -69,6 +136,10 @@ class BlogController extends Controller
     }
     public function import(Request $request,string $slug)
     {
+        if (!BlogPost::storageReady()) {
+            return $this->storageUnavailable();
+        }
+
         $entry=config('patrozen-seo.blogs',[])[$slug]??null;
         abort_unless($entry,404);
         if($post=BlogPost::where('slug',$slug)->first()) return redirect()->route('admin.blog.edit',$post);

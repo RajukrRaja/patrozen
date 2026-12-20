@@ -1,0 +1,38 @@
+/* Admin-only styling; the third-party editor is loaded by Vite. */
+.blog-editor [hidden] { display: none !important; }
+.blog-editor-nav { justify-content: space-between; }
+.blog-list-actions { justify-content: flex-end; }
+.blog-editor .blog-edit-columns { grid-template-columns: minmax(0, 1fr) minmax(245px, 300px); align-items: start; }
+.blog-editor-main, .blog-editor-sidebar { display: grid; gap: 14px; min-width: 0; }
+.blog-editor .ws-card { min-width: 0; margin: 0; }
+.blog-editor .ws-card h2 { font-size: 16px; font-weight: 650; margin: 0 0 16px; }
+.blog-editor label { margin: 10px 0 6px; }
+.blog-editor small { color: var(--crm-muted, #64748b); }
+.blog-editor .blog-checkbox { display: flex; align-items: center; gap: 8px; }
+.blog-editor .blog-excerpt { min-height: 84px; font-family: inherit; }
+.blog-editor-header { margin-top: 18px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.blog-editor-header label { margin: 0; }
+.blog-editor-modes { display: flex; align-items: center; gap: 4px; }
+.blog-editor-modes button { color: var(--crm-text, #233448); border: 1px solid var(--crm-border, #d6dce2); background: var(--crm-card, white); border-radius: 6px; font-size: 12px; padding: 7px 10px; }
+.blog-editor-modes button[aria-pressed=true] { background: var(--crm-primary, #155e75); color: #fff; border-color: transparent; }
+.blog-editor-surface { border: 1px solid var(--crm-border, #d6dce2); border-radius: 8px; margin-top: 8px; min-width: 0; }
+.blog-editor .blog-editor-surface > textarea { border: 0; border-radius: 8px 8px 0 0; min-height: 430px; background: var(--crm-card, #fff); color: var(--crm-text, #233448); }
+.blog-editor .blog-editor-footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 9px 12px; border-top: 1px solid var(--crm-border, #d6dce2); font-size: 12px; color: var(--crm-muted, #64748b); }
+.blog-editor-footer .is-error { color: #c24141; font-weight: 600; }
+.blog-editor .blog-save { width: 100%; margin-top: 14px; }
+#blog-visual-editor { min-width: 0; }
+#blog-visual-editor .milkdown { border-radius: 8px 8px 0 0; --crepe-font-default: inherit; --crepe-font-title: inherit; --crepe-color-background: var(--crm-card, #fff); --crepe-color-on-background: var(--crm-text, #233448); --crepe-color-primary: var(--crm-primary, #155e75); --crepe-color-on-surface: var(--crm-text, #233448); --crepe-color-on-surface-variant: var(--crm-muted, #64748b); --crepe-color-outline: var(--crm-border, #d6dce2); }
+html[data-crm-theme=dark] #blog-visual-editor .milkdown { --crepe-color-surface: #26374a; --crepe-color-surface-low: #182635; --crepe-color-hover: #35475a; --crepe-color-selected: #40586d; --crepe-color-secondary: #40586d; --crepe-color-on-secondary: #eef5fa; --crepe-color-inverse: #35475a; --crepe-color-on-inverse: #eef5fa; --crepe-color-inline-area: #40586d; }
+#blog-visual-editor .milkdown .ProseMirror { padding: 26px 44px 46px; min-height: 430px; max-width: 100%; overflow-wrap: anywhere; }
+#blog-visual-editor .milkdown .ProseMirror img { max-width: 100%; }
+#blog-visual-editor .milkdown .milkdown-top-bar { flex-wrap: wrap; }
+#blog-visual-editor .milkdown input { font: inherit; padding: 5px 8px; max-width: 100%; }
+.blog-editor .blog-editor-expanded { position: fixed; z-index: 1055; inset: 10px; display: flex; flex-direction: column; overflow: auto; padding: 18px; background: var(--crm-card, #fff); }
+.blog-editor-expanded > :is(#blog-title, #blog-slug, #blog-excerpt, label) { display: none; }
+.blog-editor-expanded .blog-editor-header { margin-top: 0; }
+.blog-editor-expanded .blog-editor-surface { flex: 1; display: flex; flex-direction: column; }
+.blog-editor-expanded #blog-body, .blog-editor-expanded #blog-visual-editor { flex: 1; }
+.blog-editor-expanded #blog-visual-editor .ProseMirror { min-height: 65vh; }
+html.blog-editor-lock { overflow: hidden; }
+@media (max-width: 1050px) { .blog-editor .blog-edit-columns { grid-template-columns: minmax(0, 1fr); } .blog-editor-sidebar { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); } }
+@media (max-width: 600px) { #blog-visual-editor .milkdown .ProseMirror { padding: 20px 24px 32px; } .blog-editor-modes button { padding: 6px 8px; } .blog-editor-header { flex-wrap: wrap; } .blog-editor .blog-editor-expanded { inset: 4px; padding: 10px; } }
