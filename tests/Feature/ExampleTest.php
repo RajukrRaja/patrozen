@@ -12,6 +12,8 @@ class ExampleTest extends TestCase
             ->assertOk()
             ->assertSee('Patrozen | Web Development, Ecommerce & AI Automation')
             ->assertDontSee(route('testimonials'))
+            ->assertDontSee(route('case-studies.index'))
+            ->assertSee(route('portfolio'))
             ->assertSee(route('project-guides.index'))
             ->assertSee('js/enquiry-source.js')
             ->assertDontSee('title="Google"', false)

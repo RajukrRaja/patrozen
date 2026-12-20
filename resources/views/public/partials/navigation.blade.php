@@ -37,7 +37,7 @@
         'work'=>[
             'label'=>'Our work','route'=>'portfolio','active'=>['portfolio','case-studies.*','testimonials'],'heading'=>'Explore possible project types','intro'=>'Discover example solutions and our delivery approach.',
             'groups'=>[
-                ['title'=>'Digital products','image'=>'showcase-development','route'=>'portfolio','links'=>[['Custom web applications','services.show','custom-software-development'],['Case studies','case-studies.index']]],
+                ['title'=>'Digital products','image'=>'showcase-development','route'=>'portfolio','links'=>[['Custom web applications','services.show','custom-software-development'],['Sample project briefs','portfolio']]],
                 ['title'=>'Commerce experiences','image'=>'showcase-commerce','route'=>'services.show','param'=>'ecommerce-development','links'=>[['Ecommerce solutions','services.show','ecommerce-development'],['Shopify development','services.show','shopify-development']]],
                 ['title'=>'Connected workflows','image'=>'showcase-automation','route'=>'services.show','param'=>'crm-solutions','links'=>[['CRM software','services.show','crm-solutions'],['How we work','how-we-work']]],
             ],
