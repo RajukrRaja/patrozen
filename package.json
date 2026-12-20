@@ -16,7 +16,8 @@
     },
     "dependencies": {
         "@milkdown/crepe": "7.26.0",
-        "@codemirror/language-data": "6.5.2"
+        "@codemirror/language-data": "6.5.2",
+        "three": "0.180.0"
     },
     "name": "patrozen"
 }

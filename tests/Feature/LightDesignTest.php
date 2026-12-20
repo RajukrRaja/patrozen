@@ -33,7 +33,7 @@ class LightDesignTest extends TestCase
             ->assertSee(route('services.show', 'laravel-development'))
             ->assertSee(route('services.show', 'technical-seo'))
             ->assertSee(route('blog.show', 'website-launch-checklist'))
-            ->assertDontSee('three.min.js')
+            ->assertDontSee('three.min.js') // Three.js is bundled locally through Vite, never as an unversioned CDN script.
             ->assertDontSee('brand-light.css')
             ->assertDontSee('This demo form needs a Laravel endpoint');
 
@@ -129,6 +129,9 @@ class LightDesignTest extends TestCase
         $this->assertSame(0, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
         $this->assertSame(1, $xpath->query('.//a[@href="'.route('register').'"]', $hero->item(0))->length);
         $this->assertFileExists(public_path('js/patrozen-hero.js'));
+        $this->assertFileExists(resource_path('js/patrozen-three-hero.js'));
+        $this->assertStringContainsString("from 'three'", file_get_contents(resource_path('js/patrozen-three-hero.js')));
+        $this->assertStringContainsString('new THREE.WebGLRenderer', file_get_contents(resource_path('js/patrozen-three-hero.js')));
         $response->assertSee('js/patrozen-hero.js');
         $this->assertSame(1, $xpath->query('//header//nav[@id="primary-navigation"]')->length);
         $this->assertGreaterThanOrEqual(1, $xpath->query('//header//a[@href="'.route('register').'"]')->length);

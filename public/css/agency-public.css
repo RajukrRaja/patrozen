@@ -976,7 +976,10 @@ html.pz-js:not(.pz-interactive-ready) .pz-home .pz-gallery-controls button[hidde
 .pz-hero-reference-copy{position:relative;min-width:0;text-align:left}
 .pz-hero-reference-visual{position:relative;min-width:0;min-height:clamp(268px,24vw,348px);height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#35294a65 0%,transparent 65%);isolation:isolate}
 .pz-hero-space{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.pz-hero-particle-field{position:absolute;inset:auto 0 0;height:44px;pointer-events:none;overflow:hidden}
+.pz-three-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;visibility:hidden}
+.pz-three-ready .pz-three-canvas{visibility:visible}
+.pz-three-ready .pz-hero-space{visibility:hidden}
+.pz-hero-particle-field{position:absolute;inset:auto 0 0;height:44px;pointer-events:none;overflow:hidden;z-index:2}
 .pz-hero-particle-field canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .pz-home .pz-hero-reference h1{font-size:clamp(35px,3.8vw,60px);font-weight:760;line-height:1.02;letter-spacing:-.045em;max-width:none;margin:0 0 14px;color:var(--ink,#f5f7fb);text-wrap:initial}
 .pz-hero-reference-label{display:block;font-size:clamp(12px,1.05vw,14px);font-weight:650;line-height:1.45;color:var(--muted,#c0bfd1);letter-spacing:.025em;margin-bottom:12px}
@@ -1005,10 +1008,11 @@ html.pz-js:not(.pz-interactive-ready) .pz-home .pz-gallery-controls button[hidde
 @media(max-width:900px){.pz-hero-reference-layout{width:calc(100% - 48px);grid-template-columns:1fr;gap:14px;padding-block:28px 12px}.pz-home .pz-hero-reference h1{font-size:clamp(34px,6vw,48px)}.pz-hero-reference-visual{min-height:152px;height:clamp(152px,25vw,202px)}.pz-hero-particle-field{height:32px}.pz-hero-services{width:calc(100% - 48px)}.pz-hero-clean-points{justify-content:flex-start;gap:0 22px}}
 @media(max-width:440px){.pz-home .pz-hero-reference h1{font-size:clamp(27px,7.5vw,33px);margin-bottom:12px}.pz-hero-reference-layout,.pz-hero-services{width:calc(100% - 32px)}.pz-hero-reference-layout{padding-block:24px 8px;gap:10px}.pz-hero-reference-visual{height:127px;min-height:127px}.pz-home .pz-hero-reference p.pz-hero-reference-sub{margin-bottom:14px}.pz-home .pz-hero-clean-actions .btn{flex:0 1 auto;min-height:44px;padding:9px 11px;font-size:13px}.pz-hero-clean-actions{gap:4px 8px}.pz-hero-clean-points{gap:0 16px}.pz-hero-clean-points a{min-height:44px;font-size:12px}}
 @media(max-width:350px){.pz-hero-reference-line .pz-hero-type-stage{display:grid;width:max-content;max-width:100%;text-align:left}}
-/* Keep the desktop hero at 550px, including its service strip. Allow content to grow if needed. */
+/* Keep the desktop hero at 450px, including its service strip. Allow content to grow if needed. */
 @media(min-width:901px){
- .pz-home .pz-hero-reference{display:flex;flex-direction:column;min-height:550px;box-sizing:border-box}
- .pz-hero-reference-layout{flex:1 0 auto;box-sizing:border-box}
+ .pz-home .pz-hero-reference{display:flex;flex-direction:column;min-height:450px;box-sizing:border-box}
+ .pz-hero-reference-layout{flex:1 0 auto;box-sizing:border-box;padding-block:24px}
+ .pz-hero-reference-visual{min-height:clamp(240px,22vw,300px)}
  .pz-hero-services{flex:none}
 }
 @media(min-width:901px) and (max-height:700px){.pz-hero-reference-layout{padding-block:26px}.pz-home .pz-hero-reference h1{font-size:clamp(35px,3.6vw,54px)}.pz-hero-reference-visual{min-height:246px}}
