@@ -23,7 +23,7 @@ class LightDesignTest extends TestCase
             ->assertSee('Website Development Company in Noida | Patrozen')
             ->assertSee('pz-hero-clean', false)
             ->assertSee('patrozen-logo-light.svg')
-            ->assertSee('images/patrozen-logo.svg')
+            ->assertSee('images/patrozen-logo-light.svg')
             ->assertSee('images/seo/automation.webp')
             ->assertSee('css/homepage.css')
             ->assertSee('js/homepage.js')
@@ -37,7 +37,7 @@ class LightDesignTest extends TestCase
             ->assertDontSee('brand-light.css')
             ->assertDontSee('This demo form needs a Laravel endpoint');
 
-        $this->get('/services')->assertOk()->assertSee('images/patrozen-logo.svg')->assertSee('Contact us');
+        $this->get('/services')->assertOk()->assertSee('images/patrozen-logo-light.svg')->assertSee('Contact us');
         $this->get('/contact')->assertOk()->assertSee('Send project enquiry')->assertSee('Privacy policy');
         $this->get('/login')->assertOk()->assertSee('patrozen-logo-light.svg');
         $this->get('/register')->assertOk()->assertSee('patrozen-logo-light.svg');
@@ -119,18 +119,17 @@ class LightDesignTest extends TestCase
         $this->assertSame(1, $h1->length);
         $this->assertStringContainsString('Website Development Company in', $h1->item(0)->textContent);
         $this->assertStringContainsString('Noida, India', $h1->item(0)->textContent);
-        $images = $xpath->query('.//img', $hero->item(0));
-        $this->assertSame(1, $images->length);
-        $image = $images->item(0);
-        $this->assertSame(asset('images/agency/hero-studio-960.webp'), $image->getAttribute('src'));
-        $this->assertNotEmpty($image->getAttribute('alt'));
-        $this->assertStringContainsString('hero-studio-640.webp', $image->getAttribute('srcset'));
-        $this->assertStringContainsString('hero-studio-1536.webp', $image->getAttribute('srcset'));
-        $this->assertFileExists(public_path('images/agency/hero-studio-640.webp'));
-        $this->assertFileExists(public_path('images/agency/hero-studio-1536.webp'));
-        $this->assertSame('high', $image->getAttribute('fetchpriority'));
-        $this->assertFileExists(public_path('images/agency/hero-studio-960.webp'));
-        $this->assertSame(1, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
+        $this->assertStringContainsString('Your business,', $h1->item(0)->textContent);
+        $this->assertSame(2, $xpath->query('.//canvas[@aria-hidden="true"]', $hero->item(0))->length);
+        $this->assertSame(1, $xpath->query('.//*[@data-pz-hero-words]', $hero->item(0))->length);
+        $this->assertSame(0, $xpath->query('.//img', $hero->item(0))->length);
+        $this->assertSame(0, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
+        $this->assertSame(1, $xpath->query('.//a[@href="'.route('register').'"]', $hero->item(0))->length);
+        $this->assertFileExists(public_path('js/patrozen-hero.js'));
+        $response->assertSee('js/patrozen-hero.js');
+        $this->assertSame(1, $xpath->query('//header//nav[@id="primary-navigation"]')->length);
+        $this->assertGreaterThanOrEqual(1, $xpath->query('//header//a[@href="'.route('register').'"]')->length);
+        $this->assertGreaterThanOrEqual(1, $xpath->query('//header//a[@href="'.route('login').'"]')->length);
         $quote = $xpath->query('.//a[@data-open-lead]', $hero->item(0));
         $this->assertSame(1, $quote->length);
         $this->assertSame(route('contact'), $quote->item(0)->getAttribute('href'));
