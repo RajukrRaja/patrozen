@@ -3,6 +3,11 @@
 namespace Tests\Feature;
 
 use App\Models\Service;
+use App\Support\HomepageCatalog;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Str;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -44,6 +49,13 @@ class LightDesignTest extends TestCase
         $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
         $xpath = new \DOMXPath($document);
         $this->assertSame(1, $xpath->query('//h1')->length);
+        $headings = [];
+        foreach ($xpath->query('//h1 | //h2 | //h3 | //h4 | //h5 | //h6') as $heading) {
+            $normalized = mb_strtolower(trim(preg_replace('/\s+/u', ' ', $heading->textContent)));
+            $this->assertNotContains($normalized, $headings, 'Repeated heading: '.$normalized);
+            $headings[] = $normalized;
+        }
+        $this->assertSame(0, $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " pz-logo-tile ")]/strong')->length);
         $this->assertSame(0, $xpath->query('//img[not(@alt) or normalize-space(@alt)=""]')->length);
         $this->assertSame(1, $xpath->query('//link[@rel="apple-touch-icon"]')->length);
         $description = $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content');
@@ -63,6 +75,32 @@ class LightDesignTest extends TestCase
         $this->get('/')->assertOk()->assertSee('Updated service')->assertDontSee('Original service');
         $service->delete();
         $this->get('/')->assertOk()->assertDontSee('Updated service');
+    }
+
+    public function test_public_catalog_uses_file_cache_when_default_is_database(): void
+    {
+        $directory = sys_get_temp_dir().'/patrozen-catalog-test-'.Str::uuid();
+        config(['cache.default' => 'database', 'cache.stores.file.path' => $directory, 'cache.stores.file.lock_path' => $directory]);
+        Cache::forgetDriver('file');
+
+        try {
+            $service = Service::create(['name' => 'Cache probe', 'slug' => 'file-cache-probe', 'is_active' => true]);
+            $this->assertTrue(HomepageCatalog::services()->contains('name', 'Cache probe'));
+
+            DB::enableQueryLog();
+            DB::flushQueryLog();
+            $this->assertTrue(HomepageCatalog::services()->contains('name', 'Cache probe'));
+            $this->assertSame([], DB::getQueryLog());
+            DB::disableQueryLog();
+
+            $service->update(['name' => 'Fresh catalog']);
+            $this->assertTrue(HomepageCatalog::services()->contains('name', 'Fresh catalog'));
+            $this->assertFalse(HomepageCatalog::services()->contains('name', 'Cache probe'));
+        } finally {
+            DB::disableQueryLog();
+            Cache::forgetDriver('file');
+            File::deleteDirectory($directory);
+        }
     }
 
     public function test_new_homepage_renders_active_catalog_and_pricing(): void
