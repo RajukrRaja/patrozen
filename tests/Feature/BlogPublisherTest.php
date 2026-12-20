@@ -36,6 +36,7 @@ class BlogPublisherTest extends TestCase
     {
         $this->getJson('/api/blog-publisher/status')->assertUnauthorized();
         $this->withToken(str_repeat('b', 64))->postJson('/api/blog-publisher/daily', $this->payload())->assertUnauthorized();
+        $this->withToken(str_repeat('b', 64))->postJson('/api/blog-publisher/manual', $this->payload())->assertUnauthorized();
         config(['patrozen-blog-publisher.enabled' => false]);
         $this->withToken(self::TOKEN)->getJson('/api/blog-publisher/status')->assertUnauthorized();
         $this->assertDatabaseCount('blog_posts', 0);
@@ -64,6 +65,58 @@ class BlogPublisherTest extends TestCase
         $data = $this->payload('A new article about product search');
         $data['focus_keyword'] = 'product search checklist';
         $this->postJson('/api/blog-publisher/daily', $data)->assertCreated();
+        $this->assertDatabaseCount('blog_posts', 2);
+    }
+
+    public function test_four_manual_articles_preserve_the_automatic_slot_and_retries(): void
+    {
+        $this->withToken(self::TOKEN)->getJson('/api/blog-publisher/status')
+            ->assertOk()->assertJsonPath('quota.daily_limit', 5)->assertJsonPath('quota.manual_remaining', 4);
+
+        $first = null;
+        for ($i = 1; $i <= 4; $i++) {
+            $data = $this->payload('Manual article about ecommerce topic '.$i);
+            $data['focus_keyword'] = 'distinct ecommerce topic '.$i;
+            $response = $this->postJson('/api/blog-publisher/manual', $data)->assertCreated()
+                ->assertJsonPath('created', true)->assertJsonPath('quota.manual_remaining', 4 - $i);
+            if ($i === 1) {
+                $first = $response->json('article.slug');
+            }
+        }
+
+        $extra = $this->payload('Another distinct manual article');
+        $extra['focus_keyword'] = 'additional ecommerce topic';
+        $this->postJson('/api/blog-publisher/manual', $extra)->assertStatus(429)
+            ->assertJsonPath('reason', 'manual_daily_limit_reached')->assertJsonPath('quota.automatic_remaining', 1);
+
+        $firstData = $this->payload('Manual article about ecommerce topic 1');
+        $firstData['focus_keyword'] = 'distinct ecommerce topic 1';
+        $this->postJson('/api/blog-publisher/manual', $firstData)->assertOk()
+            ->assertJsonPath('created', false)->assertJsonPath('article.slug', $first);
+        $this->postJson('/api/blog-publisher/daily', $this->payload())->assertCreated()
+            ->assertJsonPath('quota.remaining_today', 0);
+        $this->getJson('/api/blog-publisher/status')->assertOk()
+            ->assertJsonCount(4, 'manual_articles')->assertJsonPath('quota.published_today', 5);
+        $this->assertDatabaseCount('blog_posts', 5);
+        $this->get('/blog/'.$first)->assertOk()->assertSee('A practical checklist');
+
+        $this->travel(1)->days();
+        $this->postJson('/api/blog-publisher/manual', $firstData)->assertOk()
+            ->assertJsonPath('created', false)->assertJsonPath('article.slug', $first);
+        $this->postJson('/api/blog-publisher/manual', $extra)->assertCreated()
+            ->assertJsonPath('quota.manual_remaining', 3);
+        $this->assertDatabaseCount('blog_posts', 6);
+    }
+
+    public function test_manual_duplicate_and_invalid_content_rejected_when_automatic_exists(): void
+    {
+        $this->withToken(self::TOKEN)->postJson('/api/blog-publisher/daily', $this->payload())->assertCreated();
+        $this->postJson('/api/blog-publisher/manual', ['title' => 'Incomplete'])->assertUnprocessable();
+        $this->postJson('/api/blog-publisher/manual', $this->payload('New title but same focus keyword'))->assertConflict();
+        $different = $this->payload('A useful article about product filtering');
+        $different['focus_keyword'] = 'product filtering usability';
+        $this->postJson('/api/blog-publisher/manual', $different)->assertCreated()
+            ->assertJsonPath('quota.published_today', 2)->assertJsonPath('quota.manual_remaining', 3);
         $this->assertDatabaseCount('blog_posts', 2);
     }
 }
