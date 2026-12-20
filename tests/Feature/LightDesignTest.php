@@ -15,12 +15,25 @@ class LightDesignTest extends TestCase
 {
     use RefreshDatabase;
 
+    public function test_source_is_saved_once_per_enquiry(): void
+    {
+        $payload = [
+            'name' => 'Example Buyer', 'phone' => '9999999999', 'service' => 'Website Development',
+            'utm_source' => 'linkedin', 'landing_path' => '/blog/demo', 'enquiry_path' => '/contact',
+        ];
+        $this->postJson('/instant-contact', $payload)->assertOk()->assertJsonPath('created', true);
+        $this->postJson('/instant-contact', $payload)->assertOk()->assertJsonPath('created', false);
+        $lead = \App\Models\Lead::where('phone', $payload['phone'])->sole();
+        $this->assertSame('linkedin', $lead->metadata['attribution']['utm_source']);
+        $this->assertSame('/blog/demo', $lead->metadata['attribution']['landing_path']);
+    }
+
     public function test_public_homepage_design_and_contact_paths_render(): void
     {
         $this->get('/')
             ->assertOk()
             ->assertSee('data-theme="dark"', false)
-            ->assertSee('Website Development Company in Noida | Patrozen')
+            ->assertSee('Patrozen | Web Development, Ecommerce & AI Automation')
             ->assertSee('pz-hero-clean', false)
             ->assertSee('patrozen-logo-light.svg')
             ->assertSee('images/patrozen-logo.svg')
@@ -131,12 +144,14 @@ class LightDesignTest extends TestCase
             $this->assertSame(1, $xpath->query('//*[@class="pz-contact-dock"]/a[starts-with(@href,"https://wa.me/917903185457?")]')->length);
             $this->assertSame(1, $xpath->query('//dialog[@id="pz-new-year-offer" and not(@open)]')->length);
             $this->assertStringContainsString('30% OFF', $xpath->query('//*[@id="pz-offer-title"]')->item(0)->textContent);
-            $this->assertSame(1, $xpath->query('//*[@data-pz-offer-stop]')->length);
+            $this->assertSame(1, $xpath->query('//dialog[@id="pz-new-year-offer"]//button[@data-pz-eng-close and normalize-space(.)="Close offer"]')->length);
             $this->assertSame(1, $xpath->query('//dialog[@id="pz-project-planner"]//*[@data-pz-plan-form]')->length);
             $this->assertGreaterThanOrEqual(10, $xpath->query('//*[@id="pz-plan-service"]/option')->length);
         }
         $this->get('/')->assertOk()->assertSee('pz-eng-strip', false)->assertSee('public-engagement.js', false);
-        $this->assertStringContainsString('[5000, 15000, 20000, 30000, 45000, 60000', file_get_contents(public_path('js/public-engagement.js')));
+        $script = file_get_contents(public_path('js/public-engagement.js'));
+        $this->assertStringContainsString('[data-pz-eng-open-offer]', $script);
+        $this->assertStringNotContainsString('schedule(', $script);
     }
 
     public function test_homepage_uses_clean_single_hero_without_slider(): void
@@ -151,8 +166,8 @@ class LightDesignTest extends TestCase
         $this->assertSame(1, $hero->length);
         $h1 = $xpath->query('.//h1', $hero->item(0));
         $this->assertSame(1, $h1->length);
-        $this->assertStringContainsString('Website Development Company in', $h1->item(0)->textContent);
-        $this->assertStringContainsString('Noida, India', $h1->item(0)->textContent);
+        $this->assertStringContainsString('Web development, ecommerce & AI automation', $h1->item(0)->textContent);
+        $this->assertStringContainsString('Serving businesses in Noida', $hero->item(0)->textContent);
         $this->assertStringContainsString('Your business,', $h1->item(0)->textContent);
         $this->assertSame(2, $xpath->query('.//canvas[@aria-hidden="true"]', $hero->item(0))->length);
         $this->assertSame(1, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-copy ")]//h1', $hero->item(0))->length);
@@ -163,7 +178,7 @@ class LightDesignTest extends TestCase
         $this->assertSame(1, $xpath->query('.//*[contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-layout ")]/*[1][contains(concat(" ", normalize-space(@class), " "), " pz-hero-reference-visual ")]', $hero->item(0))->length);
         $this->assertFileExists(public_path('images/agency/hero-support.webp'));
         $this->assertSame(0, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
-        $this->assertSame(1, $xpath->query('.//a[@href="'.route('register').'"]', $hero->item(0))->length);
+        $this->assertSame(1, $xpath->query('.//a[@href="#pricing"]', $hero->item(0))->length);
         $this->assertFileExists(public_path('js/patrozen-hero.js'));
         $this->assertFileExists(resource_path('js/patrozen-three-hero.js'));
         $this->assertStringContainsString("from 'three'", file_get_contents(resource_path('js/patrozen-three-hero.js')));
@@ -268,6 +283,8 @@ class LightDesignTest extends TestCase
             ->assertOk()
             ->assertSee('Integration Consulting')
             ->assertSee('Standard Integration')
+            ->assertSee('Project cost calculator')
+            ->assertSee('data-plan="Standard Integration"', false)
             ->assertSee('INR 15,000')
             ->assertSee('Workflow assessment')
             ->assertSee('API integration')

@@ -7,7 +7,7 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="theme-color" content="#080912">
 <title>Patrozen | Web Development, Ecommerce &amp; AI Automation</title>
-<meta name="description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for your business in India.">
+<meta name="description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for businesses in India.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{{ route('home') }}">
 <link rel="icon" type="image/png" href="{{ asset('apple-touch-icon.png') }}">
@@ -15,12 +15,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrozen">
 <meta property="og:title" content="Patrozen | Web Development, Ecommerce &amp; AI Automation">
-<meta property="og:description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for your business in India.">
+<meta property="og:description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for businesses in India.">
 <meta property="og:url" content="{{ route('home') }}">
 <meta property="og:image" content="{{ asset('images/seo/automation.webp') }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Patrozen | Web Development, Ecommerce &amp; AI Automation">
-<meta name="twitter:description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for your business in India.">
+<meta name="twitter:description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for businesses in India.">
 <meta name="twitter:image" content="{{ asset('images/seo/automation.webp') }}">
 <script type="application/ld+json">
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website development company in Noida, India offering website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.', 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
