@@ -65,7 +65,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-18">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-19">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=10">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
@@ -313,7 +313,19 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <small class="chat-disclaimer">Messages processed by Google Gemini. AI can make mistakes. Don’t share sensitive information.</small>
 </section>
 <script defer src="{{ asset('js/public-navigation.js') }}?v=4"></script>
-<script defer src="{{ asset('js/patrozen-hero.js') }}?v=2"></script>
+<script defer src="{{ asset('js/patrozen-hero.js') }}?v=3"></script>
+@php
+    // A stale/missing Vite build must not break the public homepage.
+    $heroThreeAsset = null;
+    try {
+        $heroThreeAsset = \Illuminate\Support\Facades\Vite::asset('resources/js/patrozen-three-hero.js');
+    } catch (\Illuminate\Foundation\ViteException $exception) {
+        // The existing Canvas 2D hero remains available until the new build is deployed.
+    }
+@endphp
+@if($heroThreeAsset)
+<script type="module" src="{{ $heroThreeAsset }}" data-pz-three-module></script>
+@endif
 <script type="module" src="{{ asset('js/homepage.js') }}?v=3"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>

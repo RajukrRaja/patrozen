@@ -1,4 +1,4 @@
-/* Lightweight reference hero: perspective wireframe, two particle layers and typewriter. */
+/* Shared hero motion: Canvas 2D fallback, particle strip and typewriter. */
 (() => {
   'use strict';
   const hero = document.querySelector('.pz-hero-reference');
@@ -39,7 +39,7 @@
     const t=ms/1000;
     const a=surfaces[0], b=surfaces[1];
     px+=(pointerX-px)*.08; py+=(pointerY-py)*.08;
-    if(a.ctx && a.w && a.h){
+    if(a.ctx && a.w && a.h && !hero.classList.contains('pz-three-ready')){
       const {ctx,w,h}=a; ctx.clearRect(0,0,w,h);
       stars.slice(0,w<400?45:85).forEach((p,i)=>{
         const x=p.x*w+Math.sin(t*.21+p.phase)*15+px*12, y=p.y*h+Math.cos(t*.18+p.phase)*18+py*9;
@@ -83,7 +83,7 @@
   function tick(now){
     frame=0;if(paused()){last=0;return;}
     if(!last)last=now-34;
-    if(now-last>=33){elapsed+=Math.min(now-last,67);last=now;draw(elapsed);type();}
+    if(now-last>=33){elapsed+=Math.min(now-last,67);last=now;draw(elapsed);type();hero.dispatchEvent(new CustomEvent('pz:hero-frame',{detail:{time:elapsed/1000,x:px,y:py}}));}
     frame=requestAnimationFrame(tick);
   }
   function sync(){if(paused()){cancelAnimationFrame(frame);frame=0;last=0;if(motion.matches){node.nodeValue=words[0];index=0;length=words[0].length;deleting=true;next=elapsed+1800;}}else if(!frame){frame=requestAnimationFrame(tick);}}
