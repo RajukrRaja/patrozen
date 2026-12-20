@@ -33,6 +33,7 @@ class AuthController extends Controller
                 'unique:users,email',
             ],
             'phone' => ['nullable', 'string', 'max:20'],
+            'company_name' => ['nullable', 'string', 'max:150'],
             'role' => [
                 'nullable',
                 Rule::in(['user']),
@@ -50,6 +51,7 @@ class AuthController extends Controller
             'name' => $validated['name'],
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
+            'company_name' => $validated['company_name'] ?? null,
             'password' => Hash::make($validated['password']),
             'role' => 'user',
             'status' => 'active',

@@ -103,6 +103,8 @@ Route::middleware(['auth', 'role:admin,staff,client,user'])->group(function () {
     Route::patch('/account/password', [DashboardController::class, 'password'])->name('account.password');
     Route::post('/account/verify-email', [DashboardController::class, 'sendVerification'])->middleware('throttle:3,1')->name('verification.send');
     Route::get('/email/verify/{id}/{hash}', [DashboardController::class, 'verifyEmail'])->middleware(['signed','throttle:6,1'])->name('verification.verify');
+    Route::get('/portal/projects', [DashboardController::class, 'projectIndex'])->name('portal.projects.index');
+    Route::get('/portal/invoices', [DashboardController::class, 'invoiceIndex'])->name('portal.invoices.index');
     Route::get('/portal/projects/{project}', [DashboardController::class, 'project'])->name('portal.projects.show');
     Route::get('/portal/invoices/{invoice}', [DashboardController::class, 'invoice'])->name('portal.invoices.show');
 });
