@@ -25,7 +25,7 @@
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
-<link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=3">
+<link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=4">
 @php
     $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
     $googleAdsId = trim((string) config('services.google_ads.conversion_id'));
@@ -64,9 +64,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-6">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-7">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=3"></head>
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=4"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
 @include('public.partials.navigation')
@@ -263,7 +263,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </main>
 <footer class="home-footer"><div class="shell">
   <div class="footer-grid">
-    <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch</a></div>
+    <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch</a></div>
     @foreach([
       'Explore services'=>['services.index'=>'All services','service-categories.index'=>'Service categories','industries.index'=>'Industries','pricing'=>'Pricing & plans','how-we-work'=>'How we work'],
       'About Patrozen'=>['about'=>'About us','portfolio'=>'Portfolio','case-studies.index'=>'Case studies','team.index'=>'Our team','testimonials'=>'Testimonials','careers'=>'Careers'],

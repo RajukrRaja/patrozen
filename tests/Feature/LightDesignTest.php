@@ -23,6 +23,7 @@ class LightDesignTest extends TestCase
             ->assertSee('Build a better online experience')
             ->assertSee('Get found by the right audience')
             ->assertSee('patrozen-logo-light.svg')
+            ->assertSee('images/patrozen-logo.svg')
             ->assertSee('images/seo/automation.webp')
             ->assertSee('css/homepage.css')
             ->assertSee('js/homepage.js')
@@ -36,7 +37,7 @@ class LightDesignTest extends TestCase
             ->assertDontSee('brand-light.css')
             ->assertDontSee('This demo form needs a Laravel endpoint');
 
-        $this->get('/services')->assertOk()->assertSee('patrozen-logo-light.svg')->assertSee('Contact us');
+        $this->get('/services')->assertOk()->assertSee('images/patrozen-logo.svg')->assertSee('Contact us');
         $this->get('/contact')->assertOk()->assertSee('Send project enquiry')->assertSee('Privacy policy');
         $this->get('/login')->assertOk()->assertSee('patrozen-logo-light.svg');
         $this->get('/register')->assertOk()->assertSee('patrozen-logo-light.svg');

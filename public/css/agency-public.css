@@ -5,7 +5,7 @@ body.patrozen-public{background:var(--paper);color:var(--ink);font-family:Inter,
 .patrozen-public a:hover{color:var(--accent)}
 .patrozen-public :focus-visible{outline:3px solid #a99aff;outline-offset:4px}
 .patrozen-public .home-header,.patrozen-public .site-header{background:#10111c;border-bottom:1px solid var(--line)}
-.patrozen-public .brand img{filter:brightness(0) invert(1);height:auto;object-fit:contain}
+.patrozen-public .brand img{filter:none;width:clamp(170px,15vw,200px);max-width:100%;height:auto;object-fit:contain}
 .pz-top{background:#18192a;color:#b8c9dc;font-size:12px;border-bottom:1px solid var(--line)}
 .pz-top>.shell,.pz-top>.wrap{display:flex;justify-content:space-between;gap:16px;align-items:center;padding-block:7px}
 .pz-top a{color:#c7bbff;font-weight:700}

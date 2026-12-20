@@ -177,7 +177,7 @@ html:not(.js-enhanced) .nav-toggle,html:not(.js-enhanced) .chat-fab{display:none
 /* Patrozen dark agency visual foundation */
 :root{color-scheme:dark;--ink:#f3f5ff;--muted:#b1bbcf;--paper:#050810;--white:#121a29;--line:#293348;--blue:#a5b8ff;--blue-hover:#c5a8ff;--light:#202a40;--nav-height:76px}
 body{background:radial-gradient(ellipse at 85% 4%,#241747 0,transparent 28%),radial-gradient(ellipse at 5% 22%,#102b36 0,transparent 25%),var(--paper)}
-.home-header{background:#080c16f5;backdrop-filter:blur(14px)}.brand img{filter:brightness(0) invert(1)}
+.home-header{background:#080c16f5;backdrop-filter:blur(14px)}.brand img{filter:none}
 .hero{padding-block:65px;gap:48px}.hero h1{font-size:clamp(42px,5.3vw,76px);letter-spacing:-.055em;line-height:1.08}.hero h1 em,.section-heading h2{background:linear-gradient(105deg,#83aaff,#c18aff,#f68ac6);background-clip:text;-webkit-background-clip:text;color:transparent}
 .eyebrow{color:#b8e875}.eyebrow>span{background:#b8e875}
 .btn{border-radius:9px}.btn-primary,.chat-fab{background:linear-gradient(110deg,#365ed7,#8345ce,#bd397e);color:#fff}.btn-primary:hover,.chat-fab:hover{background:linear-gradient(110deg,#284dbf,#7134b8,#a92b70)}
