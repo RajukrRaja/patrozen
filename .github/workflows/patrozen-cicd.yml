@@ -32,6 +32,14 @@ jobs:
         run: |
           composer install --no-interaction --prefer-dist --no-progress
           if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - name: PHP syntax check
+        run: find app config routes tests -name '*.php' -print0 | xargs -0 -n 1 php -l
+      - name: Dependency advisory report
+        continue-on-error: true
+        run: |
+          composer audit --locked --no-interaction || status=$?
+          npm audit --audit-level=high || status=$?
+          exit ${status:-0}
       - name: Build frontend
         run: npm run build
       - name: Prepare test database

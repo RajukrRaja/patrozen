@@ -56,9 +56,9 @@
     form.setAttribute('aria-busy', 'true');
     addMessage('user', content);
     const loading = addMessage('assistant', 'Thinking…');
-    const requestMessages = [...history.slice(-28), {role:'user', content}];
+    const requestMessages = [...history.slice(-5), {role:'user', content}];
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 90000);
+    const timeout = setTimeout(() => controller.abort(), 50000);
     try {
       const response = await fetch(panel.dataset.endpoint, {
         method:'POST',
@@ -70,7 +70,7 @@
       const data = await response.json().catch(() => ({}));
       if (!response.ok || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('Chat unavailable.');
       const reply = data.reply.trim();
-      history.splice(0, history.length, ...requestMessages, {role:'assistant', content:reply.slice(0,5000)});
+      history.splice(0, history.length, ...requestMessages, {role:'assistant', content:reply.slice(0,4000)});
       loading.remove();
       addMessage('assistant', reply);
     } catch (error) {

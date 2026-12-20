@@ -6,6 +6,7 @@ use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\LeadController;
+use App\Http\Controllers\LeadCsvController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\ProjectTaskController;
 use App\Http\Controllers\Admin\InvoiceController;
@@ -24,9 +25,9 @@ Route::post('/instant-contact', [InstantContactController::class, 'store'])
     ->name('instant-contact.store');
 
 Route::post('/ai/chat', [AiCallCOntroller::class, 'chat'])
-    ->middleware('throttle:20,1')->name('ai.chat');
+    ->middleware('throttle:ai-chat')->name('ai.chat');
 
-Route::post('/chat', [ChatProxyController::class, 'chat'])->middleware('throttle:20,1');
+Route::post('/chat', [ChatProxyController::class, 'chat'])->middleware('throttle:ai-chat');
 
 Route::get('/', [ServiceController::class, 'welcome'])->name('home');
 
@@ -156,13 +157,13 @@ Route::middleware(['auth', 'role:admin'])
         Route::post('/', [LeadController::class, 'store'])
             ->name('store');
 
-        Route::get('/export-csv', [LeadController::class, 'exportCsv'])
+        Route::get('/export-csv', [LeadCsvController::class, 'exportCsv'])
             ->name('export-csv');
 
-        Route::post('/import-csv', [LeadController::class, 'importCsv'])
+        Route::post('/import-csv', [LeadCsvController::class, 'importCsv'])
             ->name('import-csv');
 
-        Route::get('/download-csv-template', [LeadController::class, 'downloadCsvTemplate'])
+        Route::get('/download-csv-template', [LeadCsvController::class, 'downloadCsvTemplate'])
             ->name('download-csv-template');
 
         Route::get('/stats', [LeadController::class, 'stats'])
@@ -209,7 +210,6 @@ Route::middleware(['auth', 'role:admin'])
             ->whereNumber('lead')
             ->name('destroy');
 
-        Route::post('/admin/leads/{lead}/mark-contacted', [LeadController::class, 'markContacted']);
 
         Route::get('/{lead}', [LeadController::class, 'show'])
             ->whereNumber('lead')

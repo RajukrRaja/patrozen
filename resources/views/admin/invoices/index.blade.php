@@ -46,7 +46,7 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
                     <div class="text-muted">Invoice Value</div>
-                    <h3>₹{{ number_format((float) $totalAmount, 2) }}</h3>
+                    <h3>@forelse($currencyTotals as $totals)<span class="d-block">{{ $totals->currency }} {{ number_format((float) $totals->total_amount, 2) }}</span>@empty 0.00 @endforelse</h3>
                 </div>
             </div>
         </div>
@@ -54,7 +54,7 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
                     <div class="text-muted">Amount Received</div>
-                    <h3>₹{{ number_format((float) $totalPaid, 2) }}</h3>
+                    <h3>@forelse($currencyTotals as $totals)<span class="d-block">{{ $totals->currency }} {{ number_format((float) $totals->total_paid, 2) }}</span>@empty 0.00 @endforelse</h3>
                 </div>
             </div>
         </div>
@@ -62,7 +62,7 @@
             <div class="card border-0 shadow-sm">
                 <div class="card-body">
                     <div class="text-muted">Outstanding Amount</div>
-                    <h3>₹{{ number_format((float) $totalPending, 2) }}</h3>
+                    <h3>@forelse($currencyTotals as $totals)<span class="d-block">{{ $totals->currency }} {{ number_format((float) $totals->total_pending, 2) }}</span>@empty 0.00 @endforelse</h3>
                 </div>
             </div>
         </div>

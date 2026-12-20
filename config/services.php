@@ -32,7 +32,7 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Panatomics AI Chat Service
+    | Patrozen AI Chat Service
     |--------------------------------------------------------------------------
     */
 
@@ -42,9 +42,9 @@ return [
             'https://vaionex19.com/api/chat'
         ),
 
-        'timeout' => (int) env('AI_CHAT_TIMEOUT', 60),
+        'timeout' => (int) env('AI_CHAT_TIMEOUT', 30),
 
-        'connect_timeout' => (int) env('AI_CHAT_CONNECT_TIMEOUT', 15),
+        'connect_timeout' => (int) env('AI_CHAT_CONNECT_TIMEOUT', 5),
     ],
 
 ];

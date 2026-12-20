@@ -33,7 +33,7 @@ class LeadStatus extends Model
 
     public function leads(): HasMany
     {
-        return $his->hasMany(Lead::class, 'status_id');
+        return $this->hasMany(Lead::class, 'status_id');
     }
 
     public function statusHistories(): HasMany

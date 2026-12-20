@@ -34,13 +34,14 @@ class AuthController extends Controller
             ],
             'phone' => ['nullable', 'string', 'max:20'],
             'role' => [
-                'required',
-                Rule::in(['user', 'client']),
+                'nullable',
+                Rule::in(['user']),
             ],
             'password' => [
                 'required',
                 'string',
-                'min:8',
+                'min:12',
+                'max:72',
                 'confirmed',
             ],
         ]);
@@ -50,7 +51,7 @@ class AuthController extends Controller
             'email' => $validated['email'],
             'phone' => $validated['phone'] ?? null,
             'password' => Hash::make($validated['password']),
-            'role' => $validated['role'],
+            'role' => 'user',
             'status' => 'active',
         ]);
 

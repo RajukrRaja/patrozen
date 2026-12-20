@@ -2,11 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Service;
 use App\Support\ProjectGuideLibrary;
 use App\Models\BlogPost;
 use Illuminate\Support\Facades\Schema;
-use App\Models\ServiceCategory;
 use Illuminate\Support\Str;
 
 class PublicSeoController extends Controller
@@ -15,31 +13,7 @@ class PublicSeoController extends Controller
 
     private function catalog(): array
     {
-        $catalog = config('patrozen-seo.services');
-        // The admin catalog overrides matching editorial entries; inactive or deleted services stay hidden.
-        foreach (Service::withTrashed()->with('category')->orderBy('sort_order')->get() as $service) {
-            $slug = $service->slug;
-            if (!$service->is_active || $service->trashed()) {
-                unset($catalog[$slug]);
-                continue;
-            }
-            $default = $catalog[$slug] ?? [];
-            $catalog[$slug] = [
-                'title' => $service->name,
-                'group' => $default['group'] ?? 'development',
-                'category' => $service->category?->is_active ? $service->category->slug : null,
-                'description' => trim(strip_tags($service->description ?: $service->tagline ?: '')) ?: ($default['description'] ?? 'Discuss your requirements, scope and expected deliverables with Patrozen.'),
-                'items' => $service->deliverables ?: ($default['items'] ?? $service->highlights ?? []),
-                'technologies' => $service->technologies ?? [],
-                'price' => $service->starting_price,
-                'currency' => $service->currency,
-                'meta_title' => $service->meta_title,
-                'meta_description' => $service->meta_description,
-                'noindex' => empty($default) && blank($service->description) && blank($service->deliverables),
-                'updated' => $service->updated_at?->toAtomString(),
-            ];
-        }
-        return $catalog;
+        return \App\Support\SeoCatalog::services();
     }
 
     private function editorialGuide(string $key): ?array
@@ -141,15 +115,7 @@ class PublicSeoController extends Controller
 
     private function categoryCatalog(): array
     {
-        $groups = config('patrozen-seo.groups');
-        foreach (ServiceCategory::withTrashed()->get() as $category) {
-            if (!$category->is_active || $category->trashed()) {
-                unset($groups[$category->slug]);
-                continue;
-            }
-            $groups[$category->slug] = [$category->name, strip_tags($category->description ?: 'Explore available services in this category.')];
-        }
-        return $groups;
+        return \App\Support\SeoCatalog::categories();
     }
 
     public function categories()

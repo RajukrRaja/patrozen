@@ -264,8 +264,7 @@
                 <option value="25" @selected((string) request('per_page', '25') === '25')>25 leads</option>
                 <option value="100" @selected((string) request('per_page') === '100')>100 leads</option>
                 <option value="200" @selected((string) request('per_page') === '200')>200 leads</option>
-                <option value="500" @selected((string) request('per_page') === '500')>500 leads</option>
-                <option value="all" @selected(request('per_page') === 'all')>Show all leads</option>
+                <option value="500" @selected(in_array((string) request('per_page'), ['500', 'all'], true))>500 leads</option>
             </select>
         </div>
     </div>

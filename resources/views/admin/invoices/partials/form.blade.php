@@ -8,7 +8,7 @@
             ? $invoice->items->map(fn ($item) => [
                 'description' => $item->description,
                 'sku' => $item->sku,
-                'quantity' => $item->quantity,
+                'quantity' => (int) $item->quantity,
                 'unit_price' => $item->unit_price,
                 'discount_amount' => $item->discount_amount,
                 'tax_rate' => $item->tax_rate,
@@ -119,7 +119,7 @@
 
                         <div class="col-md-1">
                             <label class="form-label">Qty *</label>
-                            <input type="number" step="0.01" min="0.01"
+                            <input type="number" step="1" min="1" max="1000000"
                                    name="items[{{ $index }}][quantity]" class="form-control"
                                    value="{{ $item['quantity'] ?? 1 }}" required>
                         </div>
@@ -210,7 +210,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     </div>
                     <div class="col-md-1">
                         <label class="form-label">Qty *</label>
-                        <input type="number" step="0.01" min="0.01"
+                        <input type="number" step="1" min="1" max="1000000"
                             name="items[${index}][quantity]" class="form-control"
                             value="1" required>
                     </div>

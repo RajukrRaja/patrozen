@@ -4,6 +4,8 @@ namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
 use App\Models\Service;
+use App\Models\ServiceCategory;
+use App\Support\SeoCatalog;
 use App\Models\PricingPlan;
 use App\Support\HomepageCatalog;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -30,6 +32,17 @@ class AppServiceProvider extends ServiceProvider
             $model::deleted(static fn () => HomepageCatalog::invalidate());
             $model::restored(static fn () => HomepageCatalog::invalidate());
         }
+
+        foreach ([Service::class, ServiceCategory::class] as $model) {
+            $model::saved(static fn () => SeoCatalog::invalidate());
+            $model::deleted(static fn () => SeoCatalog::invalidate());
+            $model::restored(static fn () => SeoCatalog::invalidate());
+        }
+
+        RateLimiter::for('ai-chat', static fn (Request $request) => [
+            Limit::perMinute(10)->by('ai-ip:'.$request->ip()),
+            Limit::perMinute(120)->by('ai-global'),
+        ]);
 
         RateLimiter::for('admin-login', function (Request $request) {
             $email = $request->input('email');

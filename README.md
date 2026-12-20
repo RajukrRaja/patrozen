@@ -1,59 +1,38 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Patrozen
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Patrozen is a Laravel 12 application providing a public agency website, service and pricing catalog, SEO content, lead management, project workspaces, invoices, and an AI sales assistant.
 
-## About Laravel
+## Development
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Requirements: PHP 8.2 or newer (CI uses 8.4), Composer 2, Node.js 22, SQLite or MySQL, and PHP extensions required by Composer including MongoDB, mbstring, curl, XML, and PDO.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+touch database/database.sqlite
+php artisan migrate
+npm install
+npm run build
+php artisan serve
+```
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+Use `npm run dev` for frontend development and `php artisan test` for the regression suite. Use `php artisan queue:work` when processing queued jobs locally.
 
-## Learning Laravel
+## Configuration
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Keep the real `.env` outside version control. Configure database access, SMTP, application URL, and cache/session/queue stores for your environment. For production, set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://patrozen.com`, and secure session cookies. Serve only the `public/` directory and ensure `storage/` and `bootstrap/cache/` are writable by the application user.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+The assistant uses `AI_CHAT_API_URL` (HTTPS), `AI_CHAT_TIMEOUT`, and `AI_CHAT_CONNECT_TIMEOUT`. Both chat routes return the same JSON response and share rate limits. Only active services and pricing plans are included in its bounded public catalog.
 
-## Laravel Sponsors
+CSV lead imports accept up to 10 MB and process the first 10,000 data rows; split larger files before importing. Spreadsheet-sensitive exported text is prefixed with an apostrophe for safety. Lead listings are capped at 500 per page; CSV export uses the same filters.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+New public registrations receive the user role; client assignment is controlled by administrators. Invoice quantities must be positive integers and money inputs limited to two decimal places. Currency is immutable after payment, and dashboard totals are separated by currency.
 
-### Premium Partners
+## CI and deployment
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+The PATROZEN CI/CD workflow installs dependencies, builds assets, runs the Laravel regression suite, and checks the CloudPanel deployment script. The deployment job runs only on main after CI succeeds and when `DEPLOY_ENABLED=true` and the required production secrets are configured. See `scripts/deploy-cloudpanel.sh` for deployment guards and rollback handling. Do not store SSH credentials or production environment files in Git.
 
-## Contributing
+For production changes involving migrations, review database backups and the deployment script's migration guard before deploying. Check the production health endpoint, application logs, and core user journeys after each release.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Use `composer audit --locked` and `npm audit` to review dependency advisories; dependency changes should be tested before release.

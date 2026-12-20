@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Mail\InvoiceCreatedMail;
 use App\Models\Invoice;
-use App\Models\InvoiceItem;
+use App\Support\InvoiceTotals;
+use Illuminate\Validation\ValidationException;
 use App\Models\InvoicePayment;
 use App\Models\InvoiceStatusHistory;
 use Illuminate\Http\Request;
@@ -50,12 +51,11 @@ class InvoiceController extends Controller
             ->withQueryString();
 
         $totalInvoices = Invoice::count();
-        $totalAmount = Invoice::sum('total');
-        $totalPaid = Invoice::sum('amount_paid');
-
-        $totalPending = Invoice::where('balance_due', '>', 0)
-            ->where('status', 'sent')
-            ->sum('balance_due');
+        $currencyTotals = Invoice::query()
+            ->selectRaw("currency, SUM(CASE WHEN status != 'cancelled' THEN total ELSE 0 END) AS total_amount, SUM(amount_paid) AS total_paid, SUM(CASE WHEN status = 'sent' THEN balance_due ELSE 0 END) AS total_pending")
+            ->groupBy('currency')
+            ->orderBy('currency')
+            ->get();
 
         $pendingInvoiceCount = Invoice::where('status', 'sent')
             ->where('balance_due', '>', 0)
@@ -66,9 +66,7 @@ class InvoiceController extends Controller
         return view('admin.invoices.index', compact(
             'invoices',
             'totalInvoices',
-            'totalAmount',
-            'totalPaid',
-            'totalPending',
+            'currencyTotals',
             'pendingInvoiceCount',
             'paidInvoiceCount'
         ));
@@ -84,59 +82,24 @@ class InvoiceController extends Controller
         $validated = $this->validateInvoice($request);
 
         DB::transaction(function () use ($validated, &$invoice) {
-            $items = $validated['items'];
-            unset($validated['items']);
-
-            $subtotal = 0;
-            $discountAmount = 0;
-            $taxAmount = 0;
-
-            foreach ($items as $item) {
-                $base = round((float) $item['quantity'] * (float) $item['unit_price'], 2);
-                $discount = round((float) ($item['discount_amount'] ?? 0), 2);
-                $taxableAmount = max(0, $base - $discount);
-                $tax = round($taxableAmount * (float) ($item['tax_rate'] ?? 0) / 100, 2);
-
-                $subtotal += $base;
-                $discountAmount += $discount;
-                $taxAmount += $tax;
-            }
-
-            $total = round($subtotal - $discountAmount + $taxAmount, 2);
+            $totals = InvoiceTotals::calculate($validated['items']);
+            $items = $totals['items'];
+            unset($validated['items'], $totals['items']);
+            $total = $totals['total'];
 
             $invoice = Invoice::create([
                 ...$validated,
                 'invoice_number' => $this->generateInvoiceNumber(),
                 'public_token' => Str::random(64),
                 'currency' => $validated['currency'] ?? 'INR',
-                'subtotal' => $subtotal,
-                'discount_amount' => $discountAmount,
-                'tax_amount' => $taxAmount,
-                'total' => $total,
+                ...$totals,
                 'amount_paid' => 0,
                 'balance_due' => $total,
                 'status' => 'draft',
                 'created_by' => auth()->id(),
             ]);
 
-            foreach ($items as $item) {
-                $base = round((float) $item['quantity'] * (float) $item['unit_price'], 2);
-                $discount = round((float) ($item['discount_amount'] ?? 0), 2);
-                $taxableAmount = max(0, $base - $discount);
-                $tax = round($taxableAmount * (float) ($item['tax_rate'] ?? 0) / 100, 2);
-
-                InvoiceItem::create([
-                    'invoice_id' => $invoice->id,
-                    'description' => $item['description'],
-                    'sku' => $item['sku'] ?? null,
-                    'quantity' => $item['quantity'],
-                    'unit_price' => $item['unit_price'],
-                    'discount_amount' => $discount,
-                    'tax_rate' => $item['tax_rate'] ?? 0,
-                    'tax_amount' => $tax,
-                    'line_total' => round($taxableAmount + $tax, 2),
-                ]);
-            }
+            $invoice->items()->createMany($items);
 
             InvoiceStatusHistory::create([
                 'invoice_id' => $invoice->id,
@@ -188,64 +151,41 @@ class InvoiceController extends Controller
         $validated = $this->validateInvoice($request);
 
         DB::transaction(function () use ($validated, $invoice) {
-            $items = $validated['items'];
-            unset($validated['items']);
-
-            $subtotal = 0;
-            $discountAmount = 0;
-            $taxAmount = 0;
-
-            foreach ($items as $item) {
-                $base = round((float) $item['quantity'] * (float) $item['unit_price'], 2);
-                $discount = round((float) ($item['discount_amount'] ?? 0), 2);
-                $taxableAmount = max(0, $base - $discount);
-                $tax = round($taxableAmount * (float) ($item['tax_rate'] ?? 0) / 100, 2);
-
-                $subtotal += $base;
-                $discountAmount += $discount;
-                $taxAmount += $tax;
+            $invoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
+            if (in_array($invoice->status, ['paid', 'cancelled'], true)) {
+                throw ValidationException::withMessages(['invoice' => 'Paid or cancelled invoices cannot be edited.']);
             }
 
-            $total = round($subtotal - $discountAmount + $taxAmount, 2);
+            $totals = InvoiceTotals::calculate($validated['items']);
+            $items = $totals['items'];
+            unset($validated['items'], $totals['items']);
+            $total = $totals['total'];
             $amountPaid = (float) $invoice->amount_paid;
+
+            if ($amountPaid > 0 && ($validated['currency'] ?? $invoice->currency) !== $invoice->currency) {
+                throw ValidationException::withMessages(['currency' => 'Currency cannot change after a payment.']);
+            }
 
             if ($total < $amountPaid) {
                 abort(422, 'Invoice total cannot be less than the amount already paid.');
             }
 
             $oldStatus = $invoice->status;
+            $fullyPaid = $amountPaid > 0 && (float) $total === $amountPaid;
 
             $invoice->update([
                 ...$validated,
                 'currency' => $validated['currency'] ?? $invoice->currency ?? 'INR',
-                'subtotal' => $subtotal,
-                'discount_amount' => $discountAmount,
-                'tax_amount' => $taxAmount,
-                'total' => $total,
+                ...$totals,
                 'amount_paid' => $amountPaid,
                 'balance_due' => round($total - $amountPaid, 2),
+                'status' => $fullyPaid ? 'paid' : $oldStatus,
+                'paid_at' => $fullyPaid ? now() : $invoice->paid_at,
             ]);
 
             $invoice->items()->delete();
 
-            foreach ($items as $item) {
-                $base = round((float) $item['quantity'] * (float) $item['unit_price'], 2);
-                $discount = round((float) ($item['discount_amount'] ?? 0), 2);
-                $taxableAmount = max(0, $base - $discount);
-                $tax = round($taxableAmount * (float) ($item['tax_rate'] ?? 0) / 100, 2);
-
-                InvoiceItem::create([
-                    'invoice_id' => $invoice->id,
-                    'description' => $item['description'],
-                    'sku' => $item['sku'] ?? null,
-                    'quantity' => $item['quantity'],
-                    'unit_price' => $item['unit_price'],
-                    'discount_amount' => $discount,
-                    'tax_rate' => $item['tax_rate'] ?? 0,
-                    'tax_amount' => $tax,
-                    'line_total' => round($taxableAmount + $tax, 2),
-                ]);
-            }
+            $invoice->items()->createMany($items);
 
             if ($oldStatus !== $invoice->status) {
                 InvoiceStatusHistory::create([
@@ -265,13 +205,19 @@ class InvoiceController extends Controller
 
     public function destroy(Invoice $invoice)
     {
-        if ($invoice->payments()->where('status', 'completed')->exists()) {
+        $deleted = DB::transaction(function () use ($invoice) {
+            $invoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
+            if ($invoice->payments()->where('status', 'completed')->exists() || (float) $invoice->amount_paid > 0) {
+                return false;
+            }
+            return $invoice->delete();
+        });
+
+        if (!$deleted) {
             return redirect()
                 ->route('admin.invoices.index')
                 ->with('error', 'Invoices with completed payments cannot be deleted.');
         }
-
-        $invoice->delete();
 
         return redirect()
             ->route('admin.invoices.index')
@@ -313,6 +259,8 @@ class InvoiceController extends Controller
         }
 
         DB::transaction(function () use ($invoice) {
+            $invoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
+            abort_unless($invoice->status === 'draft', 422, 'Only draft invoices can be marked as sent.');
             $oldStatus = $invoice->status;
 
             $invoice->update([
@@ -357,6 +305,10 @@ class InvoiceController extends Controller
 
             if ($invoice->status === 'draft') {
                 DB::transaction(function () use ($invoice) {
+                    $invoice = Invoice::query()->lockForUpdate()->findOrFail($invoice->id);
+                    if ($invoice->status !== 'draft') {
+                        return;
+                    }
                     $oldStatus = $invoice->status;
 
                     $invoice->update([
@@ -397,6 +349,7 @@ class InvoiceController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
+            abort_if($invoice->status === 'cancelled', 422, 'Cancelled invoices cannot be marked as paid.');
             if ((float) $invoice->balance_due <= 0) {
                 return;
             }
@@ -444,16 +397,17 @@ class InvoiceController extends Controller
             'customer_address' => ['nullable', 'string', 'max:5000'],
             'issue_date' => ['required', 'date'],
             'due_date' => ['required', 'date', 'after_or_equal:issue_date'],
-            'currency' => ['nullable', 'string', 'size:3'],
+            'currency' => ['nullable', 'string', 'regex:/^[A-Z]{3}$/'],
             'notes' => ['nullable', 'string', 'max:10000'],
             'terms' => ['nullable', 'string', 'max:10000'],
-            'items' => ['required', 'array', 'min:1'],
+            'items' => ['required', 'array', 'min:1', 'max:100'],
+            'items.*' => ['required', 'array:description,sku,quantity,unit_price,discount_amount,tax_rate'],
             'items.*.description' => ['required', 'string', 'max:1000'],
             'items.*.sku' => ['nullable', 'string', 'max:100'],
-            'items.*.quantity' => ['required', 'numeric', 'gt:0'],
-            'items.*.unit_price' => ['required', 'numeric', 'min:0'],
-            'items.*.discount_amount' => ['nullable', 'numeric', 'min:0'],
-            'items.*.tax_rate' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'items.*.quantity' => ['required', 'integer', 'min:1', 'max:1000000'],
+            'items.*.unit_price' => ['required', 'numeric', 'decimal:0,2', 'min:0', 'max:9999999999.99'],
+            'items.*.discount_amount' => ['nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:999999999999.99'],
+            'items.*.tax_rate' => ['nullable', 'numeric', 'decimal:0,2', 'min:0', 'max:100'],
         ]);
     }
 

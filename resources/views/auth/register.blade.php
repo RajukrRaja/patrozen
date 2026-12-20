@@ -159,39 +159,7 @@
                 </div>
 
 
-                <div>
 
-                    <label class="mb-2 block text-sm font-medium text-slate-700">
-                        Account type
-                    </label>
-
-                    <select
-                        name="role"
-                        required
-                        class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
-                    >
-
-                        <option value="">
-                            Select account type
-                        </option>
-
-                        <option
-                            value="user"
-                            {{ old('role') === 'user' ? 'selected' : '' }}
-                        >
-                            User
-                        </option>
-
-                        <option
-                            value="client"
-                            {{ old('role') === 'client' ? 'selected' : '' }}
-                        >
-                            Client
-                        </option>
-
-                    </select>
-
-                </div>
 
 
                 <div>
@@ -203,8 +171,10 @@
                     <input
                         type="password"
                         name="password"
+                        minlength="12"
+                        maxlength="72"
                         required
-                        placeholder="Minimum 8 characters"
+                        placeholder="Minimum 12 characters"
                         class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                     >
 
@@ -220,6 +190,8 @@
                     <input
                         type="password"
                         name="password_confirmation"
+                        minlength="12"
+                        maxlength="72"
                         required
                         placeholder="Repeat your password"
                         class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
