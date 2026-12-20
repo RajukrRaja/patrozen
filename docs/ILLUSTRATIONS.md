@@ -51,3 +51,12 @@ php artisan test --filter=PublicSeoTest
 To disable illustrations, set PATROZEN_MOTION_ENABLED=false in the existing .env and rebuild the config cache. Original artwork remains in the source.
 
 GIF files have binary transparency; WebP posters retain smooth alpha edges. The GIFs themselves are looping media; the website's JavaScript handles interactivity. Production deployment must be verified separately. All GIF files, distinct byte hashes, frame count, alpha and corresponding posters were verified locally. Animation uses subtle image deformation and native GIF playback rather than frame-by-frame character acting. PHP/Laravel end-to-end testing and real-browser playback testing were not completed in the build environment.
+
+
+## Additional illustrated work scenes
+
+Six new image sheets supply 49 additional transparent WebP scenes: four distinct full-body homepage characters, 27 service scenes, four category scenes, four industry scenes and ten company-page scenes. Eight of these scenes also have animated GIF versions. Remaining scenes respond to hover using lightweight CSS. The four homepage illustrations respond to interactions within their corresponding controls and retain static fallback for reduced motion.
+
+The homepage hero uses five configured images and rotates every 10 seconds while visible. Refresh selects a different illustration via tab-session storage. Rotation respects the existing illustration pause control, data saver and reduced-motion preferences.
+
+The new assets live in public/images/scenes/ with their own manifest. The existing public/images/motion/ assets remain intact.

@@ -105,3 +105,137 @@
 .patrozen-public .pz-showcase-picture:has([data-pz-motion-gif]) {
     padding: 0;
 }
+
+.patrozen-public .pz-scene-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(145px, 235px);
+    gap: clamp(18px, 3.3vw, 46px);
+    align-items: center;
+}
+.patrozen-public .pz-scene-layout:not(:has(.pz-work-scene)) {
+    grid-template-columns: minmax(0, 1fr);
+}
+.patrozen-public .pz-scene-content {
+    min-width: 0;
+}
+.patrozen-public .pz-scene-layout-reverse:has(.pz-work-scene) {
+    grid-template-columns: minmax(145px, 200px) minmax(0, 1fr);
+}
+.patrozen-public .pz-scene-layout-reverse > .pz-work-scene {
+    grid-column: 1;
+    grid-row: 1;
+}
+.patrozen-public .pz-scene-layout-reverse > .pz-scene-content {
+    grid-column: 2;
+    grid-row: 1;
+}
+.patrozen-public .pz-scene-layout-reverse:not(:has(.pz-work-scene)) > .pz-scene-content {
+    grid-column: 1;
+}
+.patrozen-public .pz-work-scene {
+    margin: 0;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    isolation: isolate;
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+}
+.patrozen-public .pz-work-scene img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    transition: transform .35s cubic-bezier(.2,.75,.25,1);
+}
+.patrozen-public .pz-work-scene-portrait img[data-pz-motion-gif] {
+    aspect-ratio: 3 / 4 !important;
+}
+.patrozen-public .pz-work-scene-portrait {
+    max-width: 235px;
+}
+.patrozen-public .pz-quote-scene {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 160px);
+    align-items: center;
+    gap: 13px;
+}
+.patrozen-public .pz-quote-scene:not(:has(.pz-work-scene)) {
+    grid-template-columns: 1fr;
+}
+.patrozen-public .pz-work-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(200px, 375px);
+    align-items: center;
+    gap: clamp(20px, 4vw, 52px);
+}
+.patrozen-public .pz-work-section > .pz-work-section-copy {
+    min-width: 0;
+}
+.patrozen-public .final-cta.pz-work-section {
+    grid-template-columns: minmax(160px, 280px) minmax(0, 1fr);
+    text-align: left;
+}
+.patrozen-public:not(.pz-scenes-paused) .pz-work-scene:hover img {
+    transform: translateY(-5px) scale(1.018);
+}
+.patrozen-public:not(.pz-scenes-paused) .pz-work-scene[data-pz-scene-react] img {
+    animation: pz-scene-respond .6s ease both;
+}
+@keyframes pz-scene-respond {
+    0%,100% { transform: translateY(0) rotate(0); }
+    35% { transform: translateY(-5px) rotate(-1.2deg); }
+    70% { transform: translateY(-2px) rotate(.6deg); }
+}
+@media (max-width: 940px) {
+    .patrozen-public .pz-scene-layout,
+    .patrozen-public .pz-scene-layout-reverse:has(.pz-work-scene) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .patrozen-public .pz-scene-layout-reverse > .pz-scene-content,
+    .patrozen-public .pz-scene-layout-reverse > .pz-work-scene {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    .patrozen-public .pz-scene-layout > .pz-work-scene {
+        grid-row: 1;
+        max-width: 180px;
+    }
+    .patrozen-public .pz-scene-layout > .pz-work-scene img {
+        max-height: 210px;
+    }
+}
+@media (max-width: 650px) {
+    .patrozen-public .pz-work-section,
+    .patrozen-public .final-cta.pz-work-section {
+        grid-template-columns: 1fr;
+    }
+    .patrozen-public .pz-work-section .pz-work-scene {
+        max-width: 310px;
+    }
+    .patrozen-public .pz-quote-scene {
+        grid-template-columns: minmax(0, 1fr) minmax(90px, 118px);
+        gap: 8px;
+    }
+}
+@media (max-width: 360px) {
+    .patrozen-public .pz-quote-scene {
+        grid-template-columns: 1fr;
+    }
+    .patrozen-public .pz-quote-scene .pz-work-scene {
+        max-width: 135px;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .patrozen-public .pz-work-scene img {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

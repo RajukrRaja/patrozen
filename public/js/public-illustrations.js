@@ -39,6 +39,7 @@
 
     function updateControls() {
         const playing = enabled();
+        document.body.classList.toggle('pz-scenes-paused', !playing);
 
         for (const button of controls) {
             button.hidden = false;
@@ -141,6 +142,79 @@
             try { sessionStorage.setItem(key, userChoice); } catch {}
             refresh();
         });
+    }
+
+    const sceneTimers = new WeakMap();
+    function respondToScene(event) {
+        if (!enabled()) return;
+        const region = event.target.closest('[data-pz-scene-region]');
+        const scene = region?.querySelector('[data-pz-work-scene]');
+        if (!scene || scene.hasAttribute('data-pz-scene-react')) return;
+        if (event.type === 'click' && !event.target.closest('button, a, label')) return;
+        if (event.type === 'input' && !event.target.matches('input, textarea, select')) return;
+        clearTimeout(sceneTimers.get(scene));
+        scene.removeAttribute('data-pz-scene-react');
+        requestAnimationFrame(() => {
+            if (!enabled()) return;
+            scene.setAttribute('data-pz-scene-react', '');
+            sceneTimers.set(scene, setTimeout(() => scene.removeAttribute('data-pz-scene-react'), 650));
+        });
+    }
+
+    document.addEventListener('click', respondToScene);
+    document.addEventListener('change', respondToScene);
+    document.addEventListener('input', respondToScene);
+
+    const rotationSource = document.querySelector('[data-pz-hero-rotation]');
+    const hero = rotationSource?.parentElement.querySelector('img[data-pz-motion-gif]');
+    if (hero) {
+        let slides = [];
+        try {
+            slides = JSON.parse(rotationSource.textContent).filter(slide => slide.key && slide.poster && slide.gif && slide.alt);
+        } catch {}
+        if (slides.length > 1) {
+            const heroKey = 'patrozen-hero-last-illustration';
+            let current = 0;
+            let previous = null;
+            let loading = false;
+
+            try { previous = sessionStorage.getItem(heroKey); } catch {}
+            const previousIndex = slides.findIndex(slide => slide.key === previous);
+            const initial = previousIndex >= 0 ? (previousIndex + 1) % slides.length : Math.floor(Math.random() * slides.length);
+
+            function showSlide(index) {
+                if (loading) return;
+                loading = true;
+                const next = slides[index];
+                const preload = new Image();
+                preload.decoding = 'async';
+                preload.onload = () => {
+                    current = index;
+                    loading = false;
+                    try { sessionStorage.setItem(heroKey, next.key); } catch {}
+                    const item = state.get(hero);
+                    item.failed = false;
+                    hero.dataset.pzMotionPoster = next.poster;
+                    hero.dataset.pzMotionGif = next.gif;
+                    hero.dataset.pzMotionPlaying = 'false';
+                    hero.alt = next.alt;
+                    hero.src = next.poster;
+                    if (enabled() && !reduced.matches && typeof hero.animate === 'function') {
+                        hero.animate([{opacity:.25, transform:'translateY(5px)'},{opacity:1, transform:'translateY(0)'}], {duration:360,easing:'ease-out'});
+                    }
+                    schedule();
+                };
+                preload.onerror = () => { loading = false; };
+                preload.src = next.poster;
+            }
+
+            showSlide(initial);
+            window.setInterval(() => {
+                if (enabled() && document.visibilityState !== 'hidden' && (state.get(hero)?.ratio ?? 0) >= 0.12) {
+                    showSlide((current + 1) % slides.length);
+                }
+            }, 10000);
+        }
     }
 
     document.addEventListener('visibilitychange', refresh);

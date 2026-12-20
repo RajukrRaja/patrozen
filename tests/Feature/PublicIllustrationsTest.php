@@ -31,4 +31,28 @@ class PublicIllustrationsTest extends TestCase
             }
         }
     }
+    public function test_additional_scene_catalog_and_hero_rotation_are_complete(): void
+    {
+        $scenes = config('patrozen-motion.scenes');
+        $this->assertCount(49, $scenes);
+        $hashes = [];
+
+        foreach ($scenes as $scene) {
+            $poster = public_path('images/scenes/'.$scene['slug'].'.webp');
+            $this->assertFileExists($poster);
+            $this->assertSame(IMAGETYPE_WEBP, getimagesize($poster)[2]);
+            $hashes[] = hash_file('sha256', $poster);
+
+            if ($scene['animated']) {
+                $this->assertFileExists(public_path('images/scenes/'.$scene['slug'].'.gif'));
+            }
+        }
+
+        $this->assertCount(49, array_unique($hashes));
+        $this->assertCount(5, config('patrozen-motion.hero_rotation'));
+        foreach (config('patrozen-motion.hero_rotation') as $slide) {
+            $this->assertFileExists(public_path($slide['poster']));
+            $this->assertFileExists(public_path($slide['gif']));
+        }
+    }
 }

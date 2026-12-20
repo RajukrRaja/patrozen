@@ -1,0 +1,492 @@
+[
+  {
+    "slug": "section-service-explorer",
+    "route": null,
+    "scene": "A tall slim young Indian male solutions engineer in deep cobalt shirt and khaki trousers, full body standing beside a physical three-tier rack containing laptop, phone and ecommerce package, actively reaching and pointing toward one service option, feet visible",
+    "width": 420,
+    "height": 560,
+    "animated": true,
+    "frames": 10,
+    "sha256": "72fe403cc31c41273538582b4e4e1039c9dbbc40ad172d65a47f5bfb5e526063"
+  },
+  {
+    "slug": "section-project-planner",
+    "route": null,
+    "scene": "A full-body standing young Indian woman project manager with short wavy hair, maroon blazer, cream trousers, sneakers, actively ticking a paper project plan on a portable clipboard and holding pen up in anticipation, simple small roll of plans by feet",
+    "width": 420,
+    "height": 560,
+    "animated": true,
+    "frames": 10,
+    "sha256": "5fed4ebd0a5dc5afcf40b1b1120df8348939ca1d84764c10ea330bcd9b8745e6"
+  },
+  {
+    "slug": "section-service-directory",
+    "route": null,
+    "scene": "A full-body older Indian male customer adviser with gray hair, patterned mustard vest over cream kurta and trousers, standing and bending slightly forward while inspecting a catalog book with a magnifying glass, one hand holding the catalog, feet visible",
+    "width": 420,
+    "height": 560,
+    "animated": true,
+    "frames": 10,
+    "sha256": "af9c71a69fe836f31368683eae18b156531fe513510c772f4ab56d5d1161069b"
+  },
+  {
+    "slug": "section-business-enquiry",
+    "route": null,
+    "scene": "Full-body standing Indian woman business founder age 40 in green sari and sneakers, gesturing toward a young male consultant taking notes on a tablet, cordial conversation, expressive gestures, both people visible head to toe",
+    "width": 420,
+    "height": 560,
+    "animated": true,
+    "frames": 10,
+    "sha256": "0db7ab02107b977bc05b1a4f212073efdfc5114516d1d244f0b9aa0b99dc56a9"
+  },
+  {
+    "slug": "work-website-development",
+    "route": "website-development",
+    "scene": "Woman UX engineer seated at a desk, testing a physical laptop and phone side by side while adjusting a wireframe in a sketchbook",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "f71842bf04554b2f3cdb23398c509734c0679f9948a4adefd85dc842ee9a08a0"
+  },
+  {
+    "slug": "work-mobile-app-development",
+    "route": "mobile-app-development",
+    "scene": "Young man standing in profile, actually testing a phone app and comparing a second handheld device, messenger bag",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "5a674d2a2ede873cd57d458a7e4beab5f309721f353d05f99fc3480807cb9099"
+  },
+  {
+    "slug": "work-shopify-development",
+    "route": "shopify-development",
+    "scene": "Middle-aged female boutique owner kneeling to check merchandise and scanning a package using tablet, clothes rack and shipping boxes",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "ac5d9ef40ab152993dad187a25fedbe5043d377fc6138f282a73d74d177cfcd0"
+  },
+  {
+    "slug": "work-wordpress-development",
+    "route": "wordpress-development",
+    "scene": "Senior male editor seated in relaxed chair, editing article on laptop with notebook and camera beside him",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "14c6ddd34c68db1ad3d3f58d815f065f60137039f20bcafeadfef3044cda2895"
+  },
+  {
+    "slug": "work-laravel-development",
+    "route": "laravel-development",
+    "scene": "Young female backend engineer seated sideways at dual real computer monitors, hands typing, code and database schema displayed",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "9c9b32b8decf837fd8b757f04903d08ba566377aa041c68b0526a834e7f89d79"
+  },
+  {
+    "slug": "work-custom-software-development",
+    "route": "custom-software-development",
+    "scene": "Two different engineers standing and collaboratively drawing application architecture on a physical whiteboard",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "53ace5ee4f23813eb55f05e0c49c123e6924e285aac1260240e6ed0d96765781"
+  },
+  {
+    "slug": "work-business-operations-management",
+    "route": "business-operations-management",
+    "scene": "Middle-aged woman operations director in indigo kurta standing at inventory station, actively checking orders and clipboard with assistant",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "2edd324ed4a76094a2234b785e1e74c5c909669a62f06b7bc634d4177839eaa9"
+  },
+  {
+    "slug": "work-project-management-solutions",
+    "route": "project-management-solutions",
+    "scene": "Young man in orange sweatshirt standing and moving sticky notes onto planning board, dynamic reaching pose",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "b746d821b48c6ecd1cf547c77c0cc418013aeb11e198c339704a78471cd20ee8"
+  },
+  {
+    "slug": "work-crm-solutions",
+    "route": "crm-solutions",
+    "scene": "Female salesperson in office headset seated at actual desk while talking to a customer on a call, contact records on monitor",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "6e8ca85baa32c751a6b42bed128838b6de94db76a82d0fffc84cd2de08bc1a8f"
+  },
+  {
+    "slug": "work-workflow-automation",
+    "route": "workflow-automation",
+    "scene": "Male automation specialist crouching to connect wires between two equipment units, female coworker checks tablet",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "8b05c9bb47bffa9a3b6fdb69c87e26e93b1962b2dee316899539a87df09c16f2"
+  },
+  {
+    "slug": "work-ai-integration",
+    "route": "ai-integration",
+    "scene": "Woman AI engineer in white lab coat standing with a small friendly physical robot on desk, experimenting with sensors on laptop",
+    "width": 520,
+    "height": 340,
+    "animated": true,
+    "frames": 10,
+    "sha256": "43fac56aa875f40e5dba19315826bef6dc5b674ec69122e075c3fe152ca4b45f"
+  },
+  {
+    "slug": "work-ecommerce-development",
+    "route": "ecommerce-development",
+    "scene": "Young man warehouse merchant sitting on stool scanning barcode and packing merchandise, box and handheld scanner",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "2610fc9e62a37f6d35de8ca5430bea1e9119a7716e5cffea317580f5d3f027b4"
+  },
+  {
+    "slug": "work-digital-marketing",
+    "route": "digital-marketing",
+    "scene": "Older female marketing director standing by real presentation easel showing campaign graph, hands actively presenting to one seated colleague",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "0fdf050f5e99e9f75aeadbebc828a934799fbf6bd931e1de01141dc60d64b67e"
+  },
+  {
+    "slug": "work-seo-services",
+    "route": "seo-services",
+    "scene": "Male search analyst in crimson sweater seated at laptop analyzing search results with pencil and handwritten data notes",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "e78818cd23c3559b91c911cabbe6dafc01b0e3255fb523de2ecab3066f1e6d9c"
+  },
+  {
+    "slug": "work-seo-audits",
+    "route": "seo-audits",
+    "scene": "Woman technical SEO auditor kneeling beside a pile of reports and laptop, reviewing checklist, serious concentrative pose",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "6b337e4d48918d4f1ba92124f2a2141a2ef5f58df41376eca2967b5e5f3606f6"
+  },
+  {
+    "slug": "work-content-seo",
+    "route": "content-seo",
+    "scene": "Young female content writer seated cross-legged on floor with laptop and paper articles, actively underlining content in notebook",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "efe92dfcbf6cc1442df128b2c3ad351bf79f710417763e4928aea9b662e1e0cb"
+  },
+  {
+    "slug": "work-ecommerce-seo",
+    "route": "ecommerce-seo",
+    "scene": "Older man with salt-and-pepper hair standing at actual product shelves comparing search analytics on tablet",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "2a97ca26308c02a5e8bb05a2e9e314b53fe7511e2150b1386bc32f79943938d0"
+  },
+  {
+    "slug": "work-link-building",
+    "route": "link-building",
+    "scene": "Two professionals seated across small table comparing website partnership records and shaking hands",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "8a9a110304d28fa1ed5323a871b9de822cc91c43c58aaff7a873bfeaebcf894d"
+  },
+  {
+    "slug": "work-local-seo",
+    "route": "local-seo",
+    "scene": "Woman local search specialist in yellow jacket standing near storefront miniature and reviewing fold-out neighborhood map",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "b5979529795551db3d7ff1bc26c71736f4b10e1c34681276b2f2c599f479d090"
+  },
+  {
+    "slug": "work-on-page-seo",
+    "route": "on-page-seo",
+    "scene": "Young man in teal shirt sitting at desk editing web page headings on monitor and making notes",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "34eec97d2d1ba0301e10e6cc7aaa19785ea2ddf39613aaa7947e380561167bb3"
+  },
+  {
+    "slug": "work-technical-seo",
+    "route": "technical-seo",
+    "scene": "Older female engineer with gray braid seated in front of performance monitoring workstation and cable tester",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "b10a7b6ee38f433750225578bd6177c6d880bada64492d3c48e12d69f04c1eab"
+  },
+  {
+    "slug": "work-schema-seo",
+    "route": "schema-seo",
+    "scene": "Young female data engineer standing and sorting physical index cards of structured data fields on a whiteboard, laptop nearby",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "c4bd12fee2a0b9e1cdb2d84018fb76ea6241ba7d4acbbe39e9b7c6d139d2add2"
+  },
+  {
+    "slug": "work-seo-reporting",
+    "route": "seo-reporting",
+    "scene": "Male analytics specialist standing and examining a printed detailed chart with colleague seated in front, attentive gesture",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "c30cb1f0083c6b785a2f7d92ec59d2d958deb96f9e87cd0acb6857a03f16d678"
+  },
+  {
+    "slug": "work-google-search-console",
+    "route": "google-search-console",
+    "scene": "Female search console specialist with glasses seated at large monitor reviewing indexing and clicks line chart, hand on mouse",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "9392e8ea3bffc19b028f8e3d9f997966e42dec9ed6a6868c22a288925f852e62"
+  },
+  {
+    "slug": "work-content-marketing",
+    "route": "content-marketing",
+    "scene": "Older male editorial lead walking with notebook through idea planning meeting next to seated female writer",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "fef789112c355d0a8ee5b7c3023ae6e5df7bf7852b98027cae7af7f90de5584d"
+  },
+  {
+    "slug": "work-social-media-marketing",
+    "route": "social-media-marketing",
+    "scene": "Young female creator standing with professional phone tripod, actively recording product demo, camera equipment",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "3106b34a3c58be97ec1490a692c9296314b829987d9c06c3b9eb7a5e04d0ec9b"
+  },
+  {
+    "slug": "work-website-maintenance",
+    "route": "website-maintenance",
+    "scene": "Middle-aged male technical support engineer crouching by server rack with screwdriver and testing cables",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "bf9de16e38f1d622e0a785964509ab2be9461299fde1594fa9ae7867fb7b879b"
+  },
+  {
+    "slug": "work-development",
+    "route": "development",
+    "scene": "Woman full-stack team leader standing next to a seated junior programmer, collaborating at laptop and physical monitor",
+    "width": 520,
+    "height": 340,
+    "animated": true,
+    "frames": 10,
+    "sha256": "593952a1589a606cd0624965763d44229caa5ee0131fefe12c8292cce6880514"
+  },
+  {
+    "slug": "work-automation",
+    "route": "automation",
+    "scene": "Young male systems analyst in teal vest standing at process board and tracing real workflow steps with pen",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "b16f9c6916ef2ce853806a640fdca3acadbfa680b387192fde4f7a270bd690ed"
+  },
+  {
+    "slug": "work-commerce",
+    "route": "commerce",
+    "scene": "Female ecommerce operator in orange apron standing at packing table, actively labeling parcel and checking tablet",
+    "width": 520,
+    "height": 340,
+    "animated": true,
+    "frames": 10,
+    "sha256": "d93cbc87c6c667a00245f024dde3e32205c6a86044da78d28f2969e006c5ee8a"
+  },
+  {
+    "slug": "work-marketing",
+    "route": "marketing",
+    "scene": "Senior grandfather digital strategy mentor seated with small business owner reviewing real printed campaign data",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "876f02b50565edcf8de3d5c788a1ea635cd6042b9ade5c8e119cfd829a399e69"
+  },
+  {
+    "slug": "work-retail-ecommerce",
+    "route": "retail-ecommerce",
+    "scene": "Young male shopkeeper in checkered apron stocking items while holding handheld inventory scanner",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "e6dcf3703f14a10a3394d00afc3d16214683f83a3c0f20630c5a7d5c3fd99fd1"
+  },
+  {
+    "slug": "work-professional-services",
+    "route": "professional-services",
+    "scene": "Female professional adviser seated across from standing client reviewing signed documents at office desk",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "be489a6b68fe84aa0d5fa8e9e7dfb0459ae7a5f6434a863131e09b1b8a70fd66"
+  },
+  {
+    "slug": "work-education",
+    "route": "education",
+    "scene": "Older female teacher wearing glasses standing with students at actual tablet-learning workstation, teaching with book",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "e862283bf56fbce2998f1043df922fbd1c1a058f3bc19dd8a1d2857928835ed1"
+  },
+  {
+    "slug": "work-small-business",
+    "route": "small-business",
+    "scene": "Middle-aged Indian uncle in pale blue kurta busy at small neighborhood grocery counter using digital payment terminal",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "77b176176151c9f8909ea1e63d72c4846027eeeff64139cffd437fce74067893"
+  },
+  {
+    "slug": "work-about",
+    "route": "about",
+    "scene": "Two co-founders, one older man one young woman, standing and greeting each other in handshake with laptop bag",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "f7cb6a71d0c1af2b486d45773ff81f5e8c6f731d4d88cb64a37d18aa610e6c1e"
+  },
+  {
+    "slug": "work-contact",
+    "route": "contact",
+    "scene": "Young male support consultant in green shirt standing while talking on headset and recording notes on clipboard",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "3d41f19b26d0d9b69bc5571703f08aaff3a104984998d27218572004c21deaa1"
+  },
+  {
+    "slug": "work-pricing",
+    "route": "pricing",
+    "scene": "Woman finance professional sitting at desk comparing printed estimates with calculator, one hand pointing",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "c796685e4d48a9fd058c5826dadbeb78bf1af66516e45c8b284a19e4127c8d51"
+  },
+  {
+    "slug": "work-faq",
+    "route": "faq",
+    "scene": "Senior female advisor with gray bun sitting on stool and answering a young adult customer question, friendly gestures",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "0b0bf3d18493d4fea1c1f18911fce312dd0b9006358c63c7adae473c8b314990"
+  },
+  {
+    "slug": "work-how-we-work",
+    "route": "how-we-work",
+    "scene": "Three-person mixed-age engineering team standing around planning table reviewing sketch and pointing to blueprint",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "f68944330bc8088fd1e51b3fc79fe19f82db9a8df945e431957c97a3642bb5fd"
+  },
+  {
+    "slug": "work-careers",
+    "route": "careers",
+    "scene": "Young male candidate standing beside older female interviewer exchanging a résumé, laptop on desk",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "48b127fb68523037684ff21634e6536fe4688d0a5c02c12c68811c9b2870e6bf"
+  },
+  {
+    "slug": "work-portfolio",
+    "route": "portfolio",
+    "scene": "Female creative designer standing at easel showcasing detailed website mockups to seated clients",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "961deab1d5d91ec2041ef5ce5c9b158925a074f411f39a408e8c715862a37ce9"
+  },
+  {
+    "slug": "work-testimonials",
+    "route": "testimonials",
+    "scene": "Older male client sitting at desk giving friendly thumbs up while completing feedback survey on tablet",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "9badfbcb82d05e3ec0f08796850dd7a129a5282ff1f9465bf197dfaf323b0cf8"
+  },
+  {
+    "slug": "work-case-studies",
+    "route": "case-studies",
+    "scene": "Woman business analyst standing with paper before-and-after report alongside client at desk comparing evidence",
+    "width": 520,
+    "height": 340,
+    "animated": false,
+    "frames": null,
+    "sha256": "a1625603d0d708523a8a42495d3a788bef6bc2a680c3ecb28257a32cc594b1ec"
+  },
+  {
+    "slug": "work-team",
+    "route": "team",
+    "scene": "Three distinct professionals standing full-body posing with tools of their trade: programmer laptop, designer sketchpad, consultant portfolio",
+    "width": 520,
+    "height": 340,
+    "animated": true,
+    "frames": 10,
+    "sha256": "e1f38f3e385b1173ea83f55a2059d7687aec9b2a691bfe143c5a9b36b4ceaa45"
+  }
+]

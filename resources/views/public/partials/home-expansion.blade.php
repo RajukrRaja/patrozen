@@ -22,15 +22,15 @@ $expansionContent = [
 @endphp
 
 @if($expansionPart === 'discover')
-<section class="shell pz-expanded-section pz-planner" id="project-planner">
+<section class="shell pz-expanded-section pz-planner" id="project-planner"><div class="pz-scene-layout" data-pz-scene-region><div class="pz-scene-content">
  <div class="pz-expanded-heading"><p class="pz-kicker">Project planner</p><h2>Plan your digital project in real time</h2><p>Choose a service, scope and features. See the published starting price when available and prepare a brief for our enquiry form.</p></div>
  <div class="pz-planner-grid" data-pz-planner>
   <div class="pz-tool-panel"><label>Choose your service<select data-pz-plan-service><option value="">Select service</option>@foreach($leadOptions as $option) @php $listed = $servicesByName->get($option); @endphp <option value="{{ $option }}" data-price="{{ $listed?->starting_price !== null ? strtoupper($listed->currency ?? 'INR').' '.number_format((float)$listed->starting_price,0) : '' }}">{{ $option }}</option>@endforeach</select></label><label>Project scope<select data-pz-plan-scope><option>New project</option><option>Improve an existing website or app</option><option>Technical consultation</option><option>Ongoing support</option></select></label>
   <fieldset><legend>What do you need?</legend>@foreach(['Responsive design','Admin dashboard','Payment integration','API integration','SEO setup','Ongoing maintenance'] as $feature)<label class="pz-check"><input type="checkbox" value="{{ $feature }}" data-pz-plan-feature> {{ $feature }}</label>@endforeach</fieldset></div>
   <div class="pz-tool-result"><p class="pz-kicker">Your project summary</p><h3 data-pz-plan-title>Choose a service</h3><p class="pz-estimate" data-pz-plan-price>Request a quote</p><p data-pz-plan-summary aria-live="polite">Choose your requirements to prepare an enquiry.</p><p class="pz-note">Published starting price only. Final quote depends on agreed scope, subscriptions and integrations.</p><button type="button" class="btn btn-primary" data-pz-plan-apply disabled>Use this brief in enquiry</button><a href="#project-quote" class="text-link">Go to enquiry form</a></div>
  </div>
-</section>
-<section class="shell pz-expanded-section" id="service-directory">
+</div>@include('public.partials.work-scene', ['sceneKey'=>'section-project-planner'])</div></section>
+<section class="shell pz-expanded-section" id="service-directory"><div class="pz-scene-layout pz-scene-layout-reverse" data-pz-scene-region><div class="pz-scene-content">
  <div class="pz-expanded-heading"><h2>Find the right digital service</h2><p>Search our service directory — from custom web development and Shopify to AI, CRM and search engine optimization.</p></div>
  <div class="pz-directory-tools" data-pz-directory data-pz-page-size="8">
   <label for="pz-service-search">Search services<input id="pz-service-search" type="search" data-pz-search placeholder="Try Laravel, Shopify or technical SEO" autocomplete="off"></label>
@@ -42,7 +42,7 @@ $expansionContent = [
   </div>
   <div class="pz-directory-more"><button type="button" class="btn btn-outline" data-pz-show-more aria-controls="pz-service-results" aria-expanded="false" hidden>Show all {{ count(config('patrozen-seo.services',[])) }} services</button></div>
  </div>
-</section>
+</div>@include('public.partials.work-scene', ['sceneKey'=>'section-service-directory'])</div></section>
 @endif
 
 @if(in_array($expansionPart, ['build','growth','launch'], true))

@@ -76,6 +76,8 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     if ($motionKey === 'project-guides' && isset($motionSegments[1]) && array_key_exists($motionSegments[1], config('patrozen-motion.assets', []))) {
         $motionKey = $motionSegments[1];
     }
+    $workSceneKey = config('patrozen-motion.enabled') && array_key_exists($motionKey, config('patrozen-motion.scenes', [])) ? $motionKey : null;
+    $workSceneRendered = false;
     $hasMotionHero = config('patrozen-motion.enabled') && array_key_exists($motionKey, config('patrozen-motion.assets', []));
     if (isset($blogArticle) && request()->routeIs('blog.show') && !array_key_exists($motionSegments[1] ?? '', config('patrozen-motion.assets', [])) && $heroImage) {
         $hasMotionHero = false;
@@ -162,7 +164,12 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   @endisset
   @foreach($sections as $heading => $items)
     @if(count($items))
-    <section class="section">
+    @php
+      $showWorkScene = $workSceneKey && !$workSceneRendered;
+      if ($showWorkScene) $workSceneRendered = true;
+    @endphp
+    <section class="section{{ $showWorkScene ? ' pz-work-section' : '' }}">
+      @if($showWorkScene)<div class="pz-work-section-copy">@endif
       @if($heading)<h2>{{ $heading }}</h2>@endif
       @if(request()->routeIs('services.show') && $heading === 'Technologies')
         @php $technologies = collect($items)->filter(fn ($item) => is_string($item) && trim($item) !== '')->map(fn ($item) => trim($item))->unique(fn ($item) => \Illuminate\Support\Str::lower($item))->values(); @endphp
@@ -171,6 +178,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
       @else
         <ul class="list{{ request()->routeIs('services.show') && $heading === 'What we can help with' ? ' pz-deliverable-list' : '' }}">@foreach($items as $item)<li>{{ $item }}</li>@endforeach</ul>
       @endif
+      @if($showWorkScene)</div>@include('public.partials.work-scene', ['sceneKey'=>$workSceneKey])@endif
     </section>
     @endif
   @endforeach
@@ -210,7 +218,13 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   </section>
   @endisset
   @if(!empty($serviceDetail))
-  <section class="section pz-service-overview"><h2>Service overview</h2><p>{{ $serviceDetail }}</p><a class="button" href="{{ route('contact') }}">Discuss your project</a></section>
+  <section class="section pz-service-overview{{ $workSceneKey && !$workSceneRendered ? ' pz-work-section' : '' }}">
+      <div><h2>Service overview</h2><p>{{ $serviceDetail }}</p><a class="button" href="{{ route('contact') }}">Discuss your project</a></div>
+      @if($workSceneKey && !$workSceneRendered)
+        @include('public.partials.work-scene', ['sceneKey'=>$workSceneKey])
+        @php $workSceneRendered = true; @endphp
+      @endif
+  </section>
   @endif
   @if($guide)
 
@@ -267,10 +281,15 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     </div>
   </section>
   @endif
-  <section class="final-cta">
+  <section class="final-cta{{ $workSceneKey && !$workSceneRendered ? ' pz-work-section' : '' }}">
+    @if($workSceneKey && !$workSceneRendered)
+      @include('public.partials.work-scene', ['sceneKey'=>$workSceneKey])
+      @php $workSceneRendered = true; @endphp
+    @endif
+    <div>
     <h2>Have a project in mind?</h2>
     <a class="button" href="{{ route('contact') }}">Talk to Patrozen</a>
-  </section>
+  </div></section>
 </main>
 <footer class="wrap footer">
   <div><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology for ambitious businesses.</p><span>© {{ now()->year }} Patrozen</span>@include('public.partials.social-links')</div>

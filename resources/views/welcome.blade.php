@@ -75,6 +75,9 @@
   <section class="pz-hero pz-hero-clean pz-hero-reference" id="top" aria-labelledby="pz-hero-title">
    <div class="shell pz-hero-reference-layout">
     <div class="pz-hero-reference-visual">
+     @if(config('patrozen-motion.enabled'))
+        <script type="application/json" data-pz-hero-rotation>{!! json_encode(collect(config('patrozen-motion.hero_rotation', []))->map(fn ($item) => ['key'=>$item['key'],'poster'=>asset($item['poster']).'?v=3','gif'=>asset($item['gif']).'?v=3','alt'=>$item['alt']])->all(), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
+     @endif
      <canvas class="pz-hero-space" data-pz-hero-space aria-hidden="true"></canvas>
      <div class="pz-hero-particle-field"><canvas data-pz-hero-particles aria-hidden="true"></canvas></div>
      @include('public.partials.motion-image', ['motionName' => 'home', 'motionClass' => 'pz-hero-support-image', 'motionAlt' => 'Illustration of an entrepreneur launching a digital business', 'motionPriority' => true, 'motionFallback' => asset('images/agency/hero-support.webp'), 'motionFallbackWidth' => 900, 'motionFallbackHeight' => 850])
@@ -106,14 +109,14 @@
    </div>
   </section>
   @include('public.partials.engagement-strip')
-  <section class="shell pz-discovery" id="solution-finder">
+  <section class="shell pz-discovery" id="solution-finder"><div class="pz-scene-layout" data-pz-scene-region><div class="pz-scene-content">
  <div class="pz-center"><h2>Explore <em>our development services</em></h2><p>Choose a capability to discover the right solution.</p></div>
  <div class="pz-filter" data-pz-filter="solution-panels" hidden aria-label="Development service categories">@foreach($offerings as $offering)<button type="button" data-value="{{ $offering['image'] }}" aria-pressed="false"><span aria-hidden="true">{{ ['development'=>'⌘','commerce'=>'◈','automation'=>'✦','marketing'=>'◎'][$offering['image']] }}</span>{{ ['development'=>'Web & apps','commerce'=>'Ecommerce','automation'=>'Automation & AI','marketing'=>'Digital marketing'][$offering['image']] }}</button>@endforeach</div>
  <div id="solution-panels">@foreach($offerings as $offering)<article class="pz-service-panel" data-pz-category="{{ $offering['image'] }}"><div><h3>{{ $offering['name'] }}</h3><p>{{ $offering['description'] }}</p><a class="text-link" href="{{ route('service-categories.show',$offering['image']) }}">{{ $offering['name'] }} category</a></div><div class="pz-choices">@foreach($offering['links'] as $slug=>$label)<a href="{{ route('services.show',$slug) }}">{{ $label }}</a>@endforeach</div></article>@endforeach</div>
- </section>
+ </div>@include('public.partials.work-scene', ['sceneKey'=>'section-service-explorer'])</div></section>
  @include('public.partials.home-expansion',['expansionPart'=>'discover'])
- <section class="pz-quote" id="project-quote"><div class="shell pz-quote-grid">
- <div><p class="pz-kicker">Start a conversation</p><h2>Tell us what your business needs.</h2><p>Share a brief and receive a proposal based on your requirements, not a one-size-fits-all package.</p><div class="pz-quote-benefits"><div><strong>Website &amp; app projects</strong><p>New builds, redesigns and integrations.</p></div><div><strong>Automation &amp; AI</strong><p>Reduce repetitive work and connect your systems.</p></div><div><strong>Ecommerce</strong><p>Launch or improve your online store.</p></div><div><strong>Search &amp; marketing</strong><p>Improve discovery and digital engagement.</p></div></div><a class="text-link" href="{{ route('how-we-work') }}">See our delivery process</a></div>
+ <section class="pz-quote" id="project-quote"><div class="shell pz-quote-grid" data-pz-scene-region>
+ <div data-pz-scene-region><div class="pz-quote-scene"><div><p class="pz-kicker">Start a conversation</p><h2>Tell us what your business needs.</h2><p>Share a brief and receive a proposal based on your requirements, not a one-size-fits-all package.</p></div>@include('public.partials.work-scene', ['sceneKey'=>'section-business-enquiry'])</div><div class="pz-quote-benefits"><div><strong>Website &amp; app projects</strong><p>New builds, redesigns and integrations.</p></div><div><strong>Automation &amp; AI</strong><p>Reduce repetitive work and connect your systems.</p></div><div><strong>Ecommerce</strong><p>Launch or improve your online store.</p></div><div><strong>Search &amp; marketing</strong><p>Improve discovery and digital engagement.</p></div></div><a class="text-link" href="{{ route('how-we-work') }}">See our delivery process</a></div>
  @include('public.partials.project-enquiry', ['quoteTitle'=>'Get your project quotation'])
  </div></section><section class="pz-tech pz-motion-scene"><div class="shell"><h2>Technologies we build with</h2><p>Modern tools, chosen around the work.</p>
 <div class="pz-marquee" data-pz-marquee><div class="pz-marquee-track">

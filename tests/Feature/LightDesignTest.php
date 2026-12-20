@@ -182,6 +182,10 @@ class LightDesignTest extends TestCase
             $sources[] = $illustration->getAttribute('data-pz-motion-gif');
         }
         $this->assertCount(count($sources), array_unique($sources));
+        $this->assertSame(1, $xpath->query('//*[@data-pz-hero-rotation]')->length);
+        foreach (['section-service-explorer','section-project-planner','section-service-directory','section-business-enquiry'] as $scene) {
+            $this->assertSame(1, $xpath->query('//img[contains(@src, "images/scenes/'.$scene.'.webp")]')->length);
+        }
         $this->assertFileExists(public_path('images/agency/hero-support.webp'));
         $this->assertSame(0, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
         $this->assertSame(1, $xpath->query('.//a[@href="#pricing"]', $hero->item(0))->length);
