@@ -2,6 +2,9 @@
 namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Support\BlogPublisherLimits;
+use Illuminate\Contracts\Cache\LockTimeoutException;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Str;
@@ -59,9 +62,34 @@ class BlogController extends Controller
         $legacy = config('patrozen-seo.blogs', []);
         $legacy = array_diff_key($legacy, array_flip(BlogPost::whereIn('slug', array_keys($legacy))->pluck('slug')->all()));
 
+        $publisherQuota = BlogPublisherLimits::quota(now('Asia/Kolkata')->toDateString());
+        $publisherSettingsReady = BlogPublisherLimits::storageReady();
+
         return view('admin.blog.index', compact(
-            'posts', 'counts', 'categories', 'legacy', 'search', 'statusFilter', 'categoryFilter'
+            'posts', 'counts', 'categories', 'legacy', 'search', 'statusFilter', 'categoryFilter', 'publisherQuota', 'publisherSettingsReady'
         ));
+    }
+
+    public function updatePublishingLimits(Request $request)
+    {
+        if (!BlogPost::storageReady() || !BlogPublisherLimits::storageReady()) {
+            return back()->withErrors(['manual_limit' => 'Publishing settings storage is not ready. Apply the blog publisher settings migration.']);
+        }
+
+        $data = $request->validate([
+            'manual_limit' => ['required', 'integer', 'min:0', 'max:'.BlogPublisherLimits::MAX_PER_KIND],
+            'automatic_limit' => ['required', 'integer', 'min:0', 'max:'.BlogPublisherLimits::MAX_PER_KIND],
+        ]);
+
+        try {
+            Cache::lock(BlogPublisherLimits::LOCK, 60)->block(5, function () use ($data) {
+                BlogPublisherLimits::save((int) $data['manual_limit'], (int) $data['automatic_limit']);
+            });
+        } catch (LockTimeoutException) {
+            return back()->withErrors(['manual_limit' => 'Publishing is busy. Try saving your settings again.']);
+        }
+
+        return redirect()->route('admin.blog.index')->with('success', 'MCP publishing limits saved.');
     }
 
     public function create()

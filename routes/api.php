@@ -10,4 +10,5 @@ Route::prefix('blog-publisher')
         Route::get('/status', [DailyBlogPublisherController::class, 'status']);
         Route::get('/articles', [DailyBlogPublisherController::class, 'articles']);
         Route::post('/daily', [DailyBlogPublisherController::class, 'publish']);
+        Route::post('/manual', [DailyBlogPublisherController::class, 'publishManual']);
     });

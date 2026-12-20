@@ -393,6 +393,7 @@ Route::middleware(['auth','role:admin'])->prefix('admin/blog')->name('admin.blog
     Route::get('/create', 'create')->name('create');
     Route::post('/', 'store')->name('store');
     Route::post('/images', 'uploadImage')->middleware('throttle:20,1')->name('images');
+    Route::put('/publishing-settings', 'updatePublishingLimits')->name('publishing-settings');
     Route::post('/import/{slug}', 'import')->where('slug','[a-z0-9-]+')->name('import');
     Route::get('/{blog}/edit', 'edit')->whereNumber('blog')->name('edit');
     Route::get('/{blog}/preview', 'preview')->whereNumber('blog')->name('preview');
