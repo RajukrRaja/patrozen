@@ -3,7 +3,7 @@
  if(!backdrop||!form)return;
  const name=document.getElementById('leadName'), purpose=document.getElementById('leadPurpose'), btn=document.getElementById('leadSubmitButton'), status=document.getElementById('leadFormSuccess');
  let previous=null,busy=false;
- const close=()=>{backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true');document.body.classList.remove('lead-modal-open');previous?.focus();};
+ const close=()=>{backdrop.classList.remove('open');backdrop.setAttribute('aria-hidden','true');document.body.classList.remove('lead-modal-open');if(previous?.getClientRects().length)previous.focus();else document.querySelector('[data-pz-eng-open-planner], [data-pz-eng-open-offer]')?.focus();};
  const open=el=>{previous=el;if(purpose && el.dataset.leadPurpose && [...purpose.options].some(o=>o.value===el.dataset.leadPurpose))purpose.value=el.dataset.leadPurpose;backdrop.classList.add('open');backdrop.setAttribute('aria-hidden','false');document.body.classList.add('lead-modal-open');name?.focus();};
  document.querySelectorAll('a[href="#contact"],a[href="#contact-prep"],[data-open-lead]').forEach(el=>el.addEventListener('click',e=>{e.preventDefault();open(el);}));
  document.getElementById('leadModalClose')?.addEventListener('click',close);

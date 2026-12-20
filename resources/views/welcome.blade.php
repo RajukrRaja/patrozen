@@ -71,6 +71,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
 @php $faqSchema=['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>collect($faqs)->map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]])->all()]; @endphp
 <script type="application/ld+json">{!! json_encode($faqSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
+<link rel="stylesheet" href="{{ asset('css/public-engagement.css') }}?v=1">
 </head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -109,6 +110,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     </ul>
    </div>
   </section>
+  @include('public.partials.engagement-strip')
   <section class="shell pz-discovery" id="solution-finder">
  <div class="pz-center"><h2>Explore <em>our development services</em></h2><p>Choose a capability to discover the right solution.</p></div>
  <div class="pz-filter" data-pz-filter="solution-panels" hidden aria-label="Development service categories">@foreach($offerings as $offering)<button type="button" data-value="{{ $offering['image'] }}" aria-pressed="false"><span aria-hidden="true">{{ ['development'=>'⌘','commerce'=>'◈','automation'=>'✦','marketing'=>'◎'][$offering['image']] }}</span>{{ ['development'=>'Web & apps','commerce'=>'Ecommerce','automation'=>'Automation & AI','marketing'=>'Digital marketing'][$offering['image']] }}</button>@endforeach</div>
@@ -314,7 +316,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   </form>
   <small class="chat-disclaimer">Messages processed by Google Gemini. AI can make mistakes. Don’t share sensitive information.</small>
 </section>
+@include('public.partials.engagement')
 <script defer src="{{ asset('js/public-navigation.js') }}?v=5"></script>
+<script defer src="{{ asset('js/public-engagement.js') }}?v=1"></script>
 <script defer src="{{ asset('js/patrozen-hero.js') }}?v=3"></script>
 @php
     // A stale/missing Vite build must not break the public homepage.
@@ -329,7 +333,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script type="module" src="{{ $heroThreeAsset }}" data-pz-three-module></script>
 @endif
 <script type="module" src="{{ asset('js/homepage.js') }}?v=3"></script>
-<script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
+<script defer src="{{ asset('js/lead-form.js') }}?v=3"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261220-10"></script>
 <script defer src="{{ asset('js/agency-motion.js') }}?v=5"></script>
