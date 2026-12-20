@@ -6,10 +6,11 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="theme-color" content="#080912">
 <title>Patrozen | Web Development, Apps, SEO &amp; Automation</title>
-<meta name="description" content="Patrozen offers website development, mobile apps, Shopify, WordPress, Laravel software, CRM, AI automation and SEO services. Plan your project and get a quote.">
+<meta name="description" content="Patrozen builds websites, mobile apps, Shopify and WordPress stores, Laravel software, CRM, AI automation and SEO solutions. Request a quote.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{{ route('home') }}">
-<link rel="icon" type="image/svg+xml" href="{{ asset('images/patrozen-logo-light.svg') }}">
+<link rel="icon" type="image/png" href="{{ asset('apple-touch-icon.png') }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrozen">
 <meta property="og:title" content="Patrozen | Technology for ambitious businesses">
@@ -37,6 +38,7 @@
         ['name'=>'SEO & digital marketing','verb'=>'Grow','description'=>'Reach customers who are looking for your services with sound strategy, useful content and measurable improvements.','image'=>'marketing','alt'=>'Illustrative digital marketing analysis workspace','links'=>['seo-services'=>'SEO services','digital-marketing'=>'Digital marketing','technical-seo'=>'Technical SEO','social-media-marketing'=>'Social media marketing','local-seo'=>'Local SEO']],
     ];
     $serviceList = collect($services ?? []);
+    $servicesByName = $serviceList->keyBy('name');
     $servicesWithPricing = $serviceList->filter(fn ($service) => $service->starting_price !== null || $service->pricingPlans->isNotEmpty());
     $leadOptions = collect(['Website Development','Mobile App Development','Shopify Development','WordPress Development','Laravel Development','SEO & Digital Marketing','Business Operations','Workflow Automation','AI Integration','Other'])->merge($serviceList->pluck('name'))->unique()->values();
     $faqs = [
@@ -62,7 +64,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-2">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-3">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=3"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -70,7 +72,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <main id="main">
   <section class="pz-hero pz-motion-scene" id="top"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>
  <div class="pz-hero-grid pz-hero-full">
-  <h1 class="pz-hero-sr-heading">Patrozen — Website, App, Software &amp; Digital Marketing Services</h1>
+  <h1 class="pz-hero-sr-heading">Patrozen — Web Development, Apps, SEO &amp; Automation</h1>
   <div class="pz-hero-slider" tabindex="0" data-pz-hero-slider role="region" aria-roledescription="carousel" aria-label="Featured Patrozen services">
    @php
     $featuredHeroServices = [
@@ -105,7 +107,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <section class="shell pz-discovery" id="solution-finder">
  <div class="pz-center"><h2>Explore <em>our development services</em></h2><p>Choose a capability to discover the right solution.</p></div>
  <div class="pz-filter" data-pz-filter="solution-panels" hidden aria-label="Development service categories">@foreach($offerings as $offering)<button type="button" data-value="{{ $offering['image'] }}" aria-pressed="false"><span aria-hidden="true">{{ ['development'=>'⌘','commerce'=>'◈','automation'=>'✦','marketing'=>'◎'][$offering['image']] }}</span>{{ ['development'=>'Web & apps','commerce'=>'Ecommerce','automation'=>'Automation & AI','marketing'=>'Digital marketing'][$offering['image']] }}</button>@endforeach</div>
- <div id="solution-panels">@foreach($offerings as $offering)<article class="pz-service-panel" data-pz-category="{{ $offering['image'] }}"><div><h3>{{ $offering['name'] }}</h3><p>{{ $offering['description'] }}</p><a class="text-link" href="{{ route('service-categories.show',$offering['image']) }}">Explore category</a></div><div class="pz-choices">@foreach($offering['links'] as $slug=>$label)<a href="{{ route('services.show',$slug) }}">{{ $label }}</a>@endforeach</div></article>@endforeach</div>
+ <div id="solution-panels">@foreach($offerings as $offering)<article class="pz-service-panel" data-pz-category="{{ $offering['image'] }}"><div><h3>{{ $offering['name'] }}</h3><p>{{ $offering['description'] }}</p><a class="text-link" href="{{ route('service-categories.show',$offering['image']) }}">{{ $offering['name'] }} category</a></div><div class="pz-choices">@foreach($offering['links'] as $slug=>$label)<a href="{{ route('services.show',$slug) }}">{{ $label }}</a>@endforeach</div></article>@endforeach</div>
  </section>
  @include('public.partials.home-expansion',['expansionPart'=>'discover'])
  <section class="pz-quote" id="project-quote"><div class="shell pz-quote-grid">
@@ -133,9 +135,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
         ['seo-services','SEO & digital marketing','marketing','Improve search visibility and reach relevant customers.','Growth']
       ] as $serviceEntry)
       <article class="pz-service-row" data-aos="fade-up">
-        <figure class="pz-service-row-image"><img src="{{ asset('images/agency/core-'.$serviceEntry[0].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
+        <figure class="pz-service-row-image"><img src="{{ asset('images/agency/core-'.$serviceEntry[0].'.webp') }}" alt="Illustrative workspace for {{ strtolower($serviceEntry[1]) }}" width="1200" height="800" loading="lazy" decoding="async"></figure>
         <div class="pz-service-row-copy"><p class="pz-kicker">{{ $serviceEntry[4] }}</p><h3><a href="{{ route('services.show',$serviceEntry[0]) }}">{{ $serviceEntry[1] }}</a></h3><p>{{ $serviceEntry[3] }}</p></div>
-        <a class="pz-service-row-link" href="{{ route('services.show',$serviceEntry[0]) }}">Explore service</a>
+        <a class="pz-service-row-link" href="{{ route('services.show',$serviceEntry[0]) }}">Explore {{ strtolower($serviceEntry[1]) }}</a>
       </article>
       @endforeach
     </div>
@@ -154,7 +156,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
  ['automation','crm-solutions','Your business, connected.','Lead capture, customer records and reporting in one connected workflow.',['Enquiry','CRM','Reporting']],
  ['development','custom-software-development','Software built for your exact process.','Purpose-built workflows, portals and integrations.',['Plan','Build','Launch']]
  ] as $demo)
- <article class="pz-showcase-panel" data-pz-category="{{ $demo[0] }}"><div class="pz-showcase-copy"><h3>{{ $demo[2] }}</h3><p>{{ $demo[3] }}</p><div class="pz-workflow" aria-label="Example workflow">@foreach($demo[4] as $step)<span>{{ $step }}</span>@endforeach</div><svg class="pz-workflow-path" viewBox="0 0 240 30" aria-hidden="true"><path data-pz-path d="M 5 15 C 55 15 65 4 120 15 S 185 26 235 15" fill="none" stroke="#65b7ff" stroke-width="2"/><circle data-pz-path-dot cx="5" cy="15" r="4" fill="#ff914d"/></svg><a class="btn btn-primary" href="{{ route('services.show',$demo[1]) }}">Explore this solution</a></div><figure class="pz-showcase-picture" data-pz-tilt><img src="{{ asset('images/agency/showcase-'.$demo[0].'.webp') }}" alt="Illustrative workspace for {{ $demo[0] }} projects" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Illustrative project concept</figcaption></figure></article>
+ <article class="pz-showcase-panel" data-pz-category="{{ $demo[0] }}"><div class="pz-showcase-copy"><h3>{{ $demo[2] }}</h3><p>{{ $demo[3] }}</p><div class="pz-workflow" aria-label="Example workflow">@foreach($demo[4] as $step)<span>{{ $step }}</span>@endforeach</div><svg class="pz-workflow-path" viewBox="0 0 240 30" aria-hidden="true"><path data-pz-path d="M 5 15 C 55 15 65 4 120 15 S 185 26 235 15" fill="none" stroke="#65b7ff" stroke-width="2"/><circle data-pz-path-dot cx="5" cy="15" r="4" fill="#ff914d"/></svg><a class="btn btn-primary" href="{{ route('services.show',$demo[1]) }}">Explore {{ ['commerce'=>'online store development','automation'=>'CRM workflows','development'=>'custom software'][$demo[0]] }}</a></div><figure class="pz-showcase-picture" data-pz-tilt><img src="{{ asset('images/agency/showcase-'.$demo[0].'.webp') }}" alt="Illustrative workspace for {{ $demo[0] }} projects" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Illustrative project concept</figcaption></figure></article>
  @endforeach
  </div><a class="text-link pz-showcase-link" href="{{ route('portfolio') }}">Explore our project types</a></div></section><section class="section approach" id="workflow-map">
     <div class="shell approach-layout">
@@ -187,7 +189,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <div class="pz-gallery-controls"><button type="button" data-pz-gallery-prev aria-label="Previous project" hidden>Previous</button><button type="button" data-pz-gallery-next aria-label="Next project" hidden>Next</button></div>
     <div class="pz-gallery-viewport" tabindex="0" aria-label="Project gallery"><div class="pz-gallery-track">
     @foreach([['showcase-development','Custom applications','custom-software-development'],['showcase-commerce','Commerce experiences','ecommerce-development'],['showcase-automation','Connected workflows','crm-solutions'],['core-seo-services','Digital visibility','seo-services']] as $galleryItem)
-      <article class="pz-gallery-slide"><a href="{{ route('services.show',$galleryItem[2]) }}"><img src="{{ asset('images/agency/'.$galleryItem[0].'.webp') }}" width="900" height="600" alt="" loading="lazy" decoding="async"><h3>{{ $galleryItem[1] }}</h3></a></article>
+      <article class="pz-gallery-slide"><a href="{{ route('services.show',$galleryItem[2]) }}"><img src="{{ asset('images/agency/'.$galleryItem[0].'.webp') }}" width="900" height="600" alt="Illustrative concept for {{ strtolower($galleryItem[1]) }}" loading="lazy" decoding="async"><h3>{{ $galleryItem[1] }}</h3></a></article>
     @endforeach
     </div></div>
   </section>
@@ -207,7 +209,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
           @if($service->pricingPlans->isNotEmpty())
           <div class="plan-grid">
           @foreach($service->pricingPlans as $plan)
-          <article class="plan"><h3>{{ $plan->name }}</h3>
+          <article class="plan"><h3>{{ $service->name }} — {{ $plan->name }}</h3>
           <strong class="plan-price">{{ strtoupper($plan->currency ?? $service->currency ?? 'INR') }} {{ number_format((float) $plan->price, 0) }}</strong>
           @if($plan->compare_at_price && (float) $plan->compare_at_price > (float) $plan->price)<p>Reference price: <del>{{ strtoupper($plan->currency ?? $service->currency ?? 'INR') }} {{ number_format((float) $plan->compare_at_price, 0) }}</del></p>@endif
           <p>{{ \Illuminate\Support\Str::headline($plan->billing_type ?? 'one-time') }}</p>
@@ -219,13 +221,13 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
               @if(is_scalar($featureText) && filled($featureText))<li>{{ $featureText }}</li>@endif
             @endforeach</ul>
           @endif
-          <a class="btn btn-outline" href="{{ route('contact') }}" data-open-lead data-lead-purpose="{{ $service->name }}">Discuss this plan</a></article>
+          <a class="btn btn-outline" href="{{ route('contact') }}" data-open-lead data-lead-purpose="{{ $service->name }}">Enquire about {{ $plan->name }}</a></article>
           @endforeach
           </div>
           @else
           <p>Contact us to confirm the deliverables and final quote for {{ $service->name }}.</p>
           @endif
-          <a class="text-link" href="{{ route('services.show',$service->slug) }}">View service details</a>
+          <a class="text-link" href="{{ route('services.show',$service->slug) }}">View {{ $service->name }} details</a>
         </div>
       </details>
     @endforeach
@@ -244,7 +246,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <div class="section-heading"><div><p class="eyebrow">Insights</p><h2>Ideas you can<br>put to work.</h2></div><a class="text-link" href="{{ route('blog.index') }}">Read all articles</a></div>
     <div class="pz-editorial-publications">
       @foreach([['website-launch-checklist','development','Development','A practical website launch checklist'],['map-your-workflow','automation','Automation','How to map your business workflow'],['seo-audit-priorities','marketing','SEO','What to prioritize in an SEO audit']] as $article)
-      <article class="pz-publication" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 75 }}"><a href="{{ route('blog.show',$article[0]) }}"><img src="{{ asset('images/agency/insight-'.$article[0].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><strong>Read article</strong></div></a></article>
+      <article class="pz-publication" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 75 }}"><a href="{{ route('blog.show',$article[0]) }}"><img src="{{ asset('images/agency/insight-'.$article[0].'.webp') }}" alt="Illustration for {{ strtolower($article[3]) }}" width="1200" height="800" loading="lazy" decoding="async"><div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><span class="pz-publication-action">Read article</span></div></a></article>
       @endforeach
     </div>
   </section>
@@ -262,9 +264,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <div class="footer-grid">
     <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch</a></div>
     @foreach([
-      'Services'=>['services.index'=>'All services','service-categories.index'=>'Service categories','industries.index'=>'Industries','pricing'=>'Pricing & plans','how-we-work'=>'How we work'],
-      'Company'=>['about'=>'About us','portfolio'=>'Portfolio','case-studies.index'=>'Case studies','team.index'=>'Our team','testimonials'=>'Testimonials','careers'=>'Careers'],
-      'Resources'=>['blog.index'=>'Blog & insights','faq'=>'FAQs','contact'=>'Contact','login'=>'Client login','register'=>'Create account','dashboard'=>'Dashboard'],
+      'Explore services'=>['services.index'=>'All services','service-categories.index'=>'Service categories','industries.index'=>'Industries','pricing'=>'Pricing & plans','how-we-work'=>'How we work'],
+      'About Patrozen'=>['about'=>'About us','portfolio'=>'Portfolio','case-studies.index'=>'Case studies','team.index'=>'Our team','testimonials'=>'Testimonials','careers'=>'Careers'],
+      'Resources & account'=>['blog.index'=>'Blog & insights','faq'=>'FAQs','contact'=>'Contact','login'=>'Client login','register'=>'Create account','dashboard'=>'Dashboard'],
     ] as $heading=>$links)
     <div class="footer-column"><h2>{{ $heading }}</h2>@foreach($links as $routeName=>$label)<a href="{{ route($routeName) }}">{{ $label }}</a>@endforeach</div>
     @endforeach
@@ -310,9 +312,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script defer src="{{ asset('vendor/gsap/MotionPathPlugin.min.js') }}?v=3.13.0"></script>
 <script defer src="{{ asset('vendor/gsap/ScrambleTextPlugin.min.js') }}?v=3.13.0"></script>
 <script defer src="{{ asset('vendor/gsap/Observer.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-7"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-8"></script>
 <script defer src="{{ asset('js/agency-motion.js') }}?v=3"></script>
-<script defer src="{{ asset('js/agency-gsap.js') }}?v=1"></script>
+<script defer src="{{ asset('js/agency-gsap.js') }}?v=2"></script>
 <script defer src="{{ asset('js/agency-hero.js') }}?v=2"></script>
 </body>
 </html>

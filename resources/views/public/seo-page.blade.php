@@ -7,7 +7,8 @@
 <meta name="description" content="{{ $metaDescription }}">
 <meta name="robots" content="{{ $noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large' }}">
 <link rel="canonical" href="{{ $canonical }}">
-<link rel="icon" href="{{ asset('favicon.ico') }}">
+<link rel="icon" type="image/png" href="{{ asset('apple-touch-icon.png') }}">
+<link rel="apple-touch-icon" sizes="180x180" href="{{ asset('apple-touch-icon.png') }}">
 <meta property="og:title" content="{{ $metaTitle }}">
 <meta property="og:description" content="{{ $metaDescription }}">
 <meta property="og:url" content="{{ $canonical }}">
@@ -38,7 +39,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-2">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-3">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=3">
 </head>
 <body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
@@ -64,19 +65,19 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     @endunless
     </div>
     @if(request()->routeIs('services.index','contact','portfolio','testimonials'))<div class="pz-page-motion-control"><button type="button" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button></div>@endif
-    @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ $heroAlt }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
+    @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ filled($heroAlt) ? $heroAlt : $title }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
   </section>
   @if($contactForm)<div class="pz-contact-options"><a href="#project-enquiry"><strong>Project quotation</strong><span>Share your requirements with our team.</span></a><a href="{{ route('services.index') }}"><strong>Explore our expertise</strong><span>Find the right solution for your business.</span></a><a href="{{ route('login') }}"><strong>Existing clients</strong><span>Access your client workspace.</span></a></div>@endif
   @if(request()->routeIs('services.index'))
   <section class="section pz-catalog-overview"><h2>Discover the right service</h2><div class="pz-catalog-grid pz-catalog-editorial">
     @foreach(['development'=>['Web & software engineering','Websites, mobile apps and custom software.'],'commerce'=>['Ecommerce','Shopify, online stores and product experiences.'],'automation'=>['Automation & AI','CRM, connected workflows and integrations.'],'marketing'=>['Digital growth','SEO, content and customer acquisition.']] as $key=>$category)
-      <a href="{{ route('service-categories.show',$key) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $category[0] }}</h3><p>{{ $category[1] }}</p><strong>Explore services</strong></div></a>
+      <a href="{{ route('service-categories.show',$key) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="Illustrative workspace for {{ strtolower($category[0]) }}" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $category[0] }}</h3><p>{{ $category[1] }}</p><strong>Explore services</strong></div></a>
     @endforeach
   </div></section>
   @elseif(request()->routeIs('portfolio'))
   <section class="section pz-catalog-overview"><h2>Project types we can help you build</h2><p>These are illustrative solution categories, not published client case studies.</p><div class="pz-catalog-grid pz-catalog-editorial">
     @foreach(['development'=>['Custom web applications','Planning, dashboards, portals and integrations.','custom-software-development'],'commerce'=>['Online stores','Product discovery, checkout and order workflows.','ecommerce-development'],'automation'=>['Business systems','CRM, lead management and workflow automation.','crm-solutions'],'marketing'=>['Digital growth projects','Search visibility, useful content and measurement.','seo-services']] as $key=>$project)
-      <a href="{{ route('services.show',$project[2]) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $project[0] }}</h3><p>{{ $project[1] }}</p><strong>View service details</strong></div></a>
+      <a href="{{ route('services.show',$project[2]) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="Illustrative project concept for {{ strtolower($project[0]) }}" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $project[0] }}</h3><p>{{ $project[1] }}</p><strong>View service details</strong></div></a>
     @endforeach
   </div></section>
   @endif
@@ -87,7 +88,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   </section>
   @if($blogPosts)
   <div class="blog-grid pz-publication-list">@foreach($blogPosts as $post)
-  <article class="pz-blog-entry{{ $post->featured_image ? ' has-image' : '' }}">@if($post->featured_image)<a href="{{ route('blog.show',$post->slug) }}"><img src="{{ asset($post->featured_image) }}" alt="{{ $post->image_alt }}" loading="lazy" decoding="async" width="600" height="360"></a>@endif
+  <article class="pz-blog-entry{{ $post->featured_image ? ' has-image' : '' }}">@if($post->featured_image)<a href="{{ route('blog.show',$post->slug) }}"><img src="{{ asset($post->featured_image) }}" alt="{{ filled($post->image_alt) ? $post->image_alt : $post->title }}" loading="lazy" decoding="async" width="600" height="360"></a>@endif
   <div><p class="blog-meta">{{ $post->category }} · {{ $post->published_at->format('d M Y') }}</p><h2><a href="{{ route('blog.show',$post->slug) }}">{{ $post->title }}</a></h2><p>{{ $post->excerpt }}</p></div></article>
   @endforeach</div>
   @if($blogPosts->hasPages())<nav class="blog-chips" aria-label="Pagination">@if($blogPosts->previousPageUrl())<a href="{{ $blogPosts->previousPageUrl() }}">Previous page</a>@endif <span>Page {{ $blogPosts->currentPage() }} of {{ $blogPosts->lastPage() }}</span> @if($blogPosts->nextPageUrl())<a href="{{ $blogPosts->nextPageUrl() }}">Next page</a>@endif</nav>@endif

@@ -25,7 +25,7 @@ $expansionContent = [
 <section class="shell pz-expanded-section pz-planner" id="project-planner">
  <div class="pz-expanded-heading"><p class="pz-kicker">Project planner</p><h2>Plan your digital project in real time</h2><p>Choose a service, scope and features. See the published starting price when available and prepare a brief for our enquiry form.</p></div>
  <div class="pz-planner-grid" data-pz-planner>
-  <div class="pz-tool-panel"><label>Choose your service<select data-pz-plan-service><option value="">Select service</option>@foreach($leadOptions as $option) @php $listed = $serviceList->firstWhere('name', $option); @endphp <option value="{{ $option }}" data-price="{{ $listed?->starting_price !== null ? strtoupper($listed->currency ?? 'INR').' '.number_format((float)$listed->starting_price,0) : '' }}">{{ $option }}</option>@endforeach</select></label><label>Project scope<select data-pz-plan-scope><option>New project</option><option>Improve an existing website or app</option><option>Technical consultation</option><option>Ongoing support</option></select></label>
+  <div class="pz-tool-panel"><label>Choose your service<select data-pz-plan-service><option value="">Select service</option>@foreach($leadOptions as $option) @php $listed = $servicesByName->get($option); @endphp <option value="{{ $option }}" data-price="{{ $listed?->starting_price !== null ? strtoupper($listed->currency ?? 'INR').' '.number_format((float)$listed->starting_price,0) : '' }}">{{ $option }}</option>@endforeach</select></label><label>Project scope<select data-pz-plan-scope><option>New project</option><option>Improve an existing website or app</option><option>Technical consultation</option><option>Ongoing support</option></select></label>
   <fieldset><legend>What do you need?</legend>@foreach(['Responsive design','Admin dashboard','Payment integration','API integration','SEO setup','Ongoing maintenance'] as $feature)<label class="pz-check"><input type="checkbox" value="{{ $feature }}" data-pz-plan-feature> {{ $feature }}</label>@endforeach</fieldset></div>
   <div class="pz-tool-result"><p class="pz-kicker">Your project summary</p><h3 data-pz-plan-title>Choose a service</h3><p class="pz-estimate" data-pz-plan-price>Request a quote</p><p data-pz-plan-summary aria-live="polite">Choose your requirements to prepare an enquiry.</p><p class="pz-note">Published starting price only. Final quote depends on agreed scope, subscriptions and integrations.</p><button type="button" class="btn btn-primary" data-pz-plan-apply disabled>Use this brief in enquiry</button><a href="#project-quote" class="text-link">Go to enquiry form</a></div>
  </div>
@@ -37,7 +37,7 @@ $expansionContent = [
   <p data-pz-search-status aria-live="polite"></p>
   <div class="pz-service-index" id="pz-service-results">
    @foreach(config('patrozen-seo.services',[]) as $slug=>$entry)
-   <a data-pz-service-entry href="{{ route('services.show',$slug) }}"><strong>{{ $entry['title'] }}</strong><span>{{ $entry['description'] }}</span><span class="pz-service-card-action">Explore service</span></a>
+   <article data-pz-service-entry data-pz-search-text="{{ $entry['title'] }} {{ $entry['description'] }}"><a href="{{ route('services.show',$slug) }}">{{ $entry['title'] }}</a><span>{{ \Illuminate\Support\Str::limit($entry['description'], 115, '…') }}</span></article>
    @endforeach
   </div>
   <div class="pz-directory-more"><button type="button" class="btn btn-outline" data-pz-show-more aria-controls="pz-service-results" aria-expanded="false" hidden>Show all services</button></div>
@@ -53,14 +53,8 @@ $expansionContent = [
    @foreach($expansionContent as $idx=>$block)
    @if($block[0] === $expansionPart)
    <article id="{{ $block[1] }}" class="pz-topic" data-aos="fade-up" data-aos-duration="650">
-    <figure class="pz-topic-photo"><img src="{{ asset('images/agency/'.$block[1].'.webp') }}" alt="" width="900" height="600" loading="lazy" decoding="async"></figure>
+    <figure class="pz-topic-photo"><img src="{{ asset('images/agency/'.$block[1].'.webp') }}" alt="Illustrative concept for {{ strtolower($block[2]) }}" width="900" height="600" loading="lazy" decoding="async"></figure>
     <div class="pz-topic-copy"><p class="pz-kicker">{{ $block[2] }}</p><h3>{{ $block[3] }}</h3><p>{{ $block[4] }}</p>
-    <details class="pz-topic-detail"><summary>Project considerations</summary><dl>
-     @foreach($block[7] as $item)
-     @php [$label,$description]=explode('|',$item,2); @endphp
-     <dt>{{ $label }}</dt><dd>{{ $description }}</dd>
-     @endforeach
-    </dl></details>
     <a class="text-link pz-topic-link" href="{{ $block[5] === 'how-we-work' ? route('how-we-work') : route('services.show',$block[5]) }}">Explore {{ $block[2] }}</a>
     </div>
    </article>

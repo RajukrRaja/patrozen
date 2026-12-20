@@ -105,36 +105,11 @@ class ServiceController extends Controller
     }
 
     public function welcome(): View
-
-{
-
-    $services = Service::with([
-
-        'category',
-
-        'pricingPlans' => function ($query) {
-
-            $query->where('is_active', 1)
-
-                ->orderBy('price', 'asc');
-
-        },
-
-    ])
-
-        ->where('is_active', 1)
-
-        ->orderBy('sort_order', 'asc')
-
-        ->get();
-
-    return view('welcome', [
-
-        'services' => $services,
-
-    ]);
-
-}
+    {
+        return view('welcome', [
+            'services' => \App\Support\HomepageCatalog::services(),
+        ]);
+    }
 
     public function store(Request $request): RedirectResponse
 

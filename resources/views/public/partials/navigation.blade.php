@@ -110,7 +110,7 @@
                             @foreach($navEntry['groups'] as $navGroup)
                                 <section class="pz-mega-category">
                                     <a class="pz-mega-category-link" href="{{ route($navGroup['route'], isset($navGroup['param']) ? [$navGroup['param']] : []) }}">
-                                        <img src="{{ asset('images/agency/'.$navGroup['image'].'.webp') }}" alt="" width="900" height="600" loading="lazy" fetchpriority="low" decoding="async">
+                                        <img src="{{ asset('images/agency/'.$navGroup['image'].'.webp') }}" alt="Illustrative setting for {{ strtolower($navGroup['title']) }}" width="900" height="600" loading="lazy" fetchpriority="low" decoding="async">
                                         <span class="pz-mega-category-title">{{ $navGroup['title'] }}</span>
                                     </a>
                                     <ul>
@@ -121,7 +121,7 @@
                                 </section>
                             @endforeach
                         </div>
-                        <div class="pz-mega-footer"><a href="{{ route('contact') }}">Need help choosing? Talk to our team</a>@if($navKey === 'company')<small>Illustrative workplace photography</small>@endif</div>
+                        <div class="pz-mega-footer"><a href="{{ route('contact') }}">Ask about {{ strtolower($navEntry['label']) }}</a>@if($navKey === 'company')<small>Illustrative workplace photography</small>@endif</div>
                     </div>
                 </details>
             @endforeach

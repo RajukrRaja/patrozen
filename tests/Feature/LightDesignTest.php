@@ -10,13 +10,13 @@ class LightDesignTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_public_light_design_and_contact_paths_render(): void
+    public function test_public_homepage_design_and_contact_paths_render(): void
     {
         $this->get('/')
             ->assertOk()
-            ->assertSee('data-theme="light"', false)
-            ->assertSee('Build smarter.')
-            ->assertSee('Grow better.')
+            ->assertSee('data-theme="dark"', false)
+            ->assertSee('Build a better online experience')
+            ->assertSee('Get found by the right audience')
             ->assertSee('patrozen-logo-light.svg')
             ->assertSee('images/seo/automation.webp')
             ->assertSee('css/homepage.css')
@@ -35,6 +35,34 @@ class LightDesignTest extends TestCase
         $this->get('/contact')->assertOk()->assertSee('Request a callback')->assertSee('privacy policy');
         $this->get('/login')->assertOk()->assertSee('patrozen-logo-light.svg');
         $this->get('/register')->assertOk()->assertSee('patrozen-logo-light.svg');
+    }
+
+    public function test_homepage_has_search_metadata_and_descriptive_image_alts(): void
+    {
+        $response = $this->get('/')->assertOk();
+        $document = new \DOMDocument();
+        $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new \DOMXPath($document);
+        $this->assertSame(1, $xpath->query('//h1')->length);
+        $this->assertSame(0, $xpath->query('//img[not(@alt) or normalize-space(@alt)=""]')->length);
+        $this->assertSame(1, $xpath->query('//link[@rel="apple-touch-icon"]')->length);
+        $description = $xpath->query('//meta[@name="description"]')->item(0)->getAttribute('content');
+        $this->assertLessThanOrEqual(150, mb_strlen($description));
+        $this->assertGreaterThan(90, mb_strlen($description));
+        $this->assertFileExists(public_path('apple-touch-icon.png'));
+        $this->assertSame([180, 180], array_slice(getimagesize(public_path('apple-touch-icon.png')), 0, 2));
+        $this->assertGreaterThan(0, $xpath->query('//*[@data-pz-service-entry]/a[@href]')->length);
+    }
+
+    public function test_homepage_catalog_cache_is_invalidated_after_service_edits(): void
+    {
+        config(['cache.default' => 'array']);
+        $service = Service::create(['name' => 'Original service', 'slug' => 'cache-test-service', 'is_active' => true]);
+        $this->get('/')->assertOk()->assertSee('Original service');
+        $service->update(['name' => 'Updated service']);
+        $this->get('/')->assertOk()->assertSee('Updated service')->assertDontSee('Original service');
+        $service->delete();
+        $this->get('/')->assertOk()->assertDontSee('Updated service');
     }
 
     public function test_new_homepage_renders_active_catalog_and_pricing(): void

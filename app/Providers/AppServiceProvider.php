@@ -3,6 +3,9 @@
 namespace App\Providers;
 
 use Illuminate\Support\ServiceProvider;
+use App\Models\Service;
+use App\Models\PricingPlan;
+use App\Support\HomepageCatalog;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -22,6 +25,12 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        foreach ([Service::class, PricingPlan::class] as $model) {
+            $model::saved(static fn () => HomepageCatalog::invalidate());
+            $model::deleted(static fn () => HomepageCatalog::invalidate());
+            $model::restored(static fn () => HomepageCatalog::invalidate());
+        }
+
         RateLimiter::for('admin-login', function (Request $request) {
             $email = $request->input('email');
             $identity = hash('sha256', is_string($email) ? strtolower(trim($email)) : '');
