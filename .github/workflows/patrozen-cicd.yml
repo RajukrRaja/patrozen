@@ -40,6 +40,10 @@ jobs:
           composer audit --locked --no-interaction || status=$?
           npm audit --audit-level=high || status=$?
           exit ${status:-0}
+      - name: Test chat frontend
+        run: |
+          node --check public/js/homepage.js
+          node --test tests/Frontend/*.test.js
       - name: Build frontend
         run: npm run build
       - name: Prepare test database

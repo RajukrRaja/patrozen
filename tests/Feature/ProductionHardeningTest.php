@@ -92,6 +92,56 @@ class ProductionHardeningTest extends TestCase
         );
     }
 
+    public function test_gemini_returns_contextual_quick_replies_without_exposing_thoughts(): void
+    {
+        config(['services.gemini.key' => 'test-key', 'services.gemini.model' => 'gemini-3.5-flash-lite']);
+        Http::preventStrayRequests();
+        Http::fake(['https://generativelanguage.googleapis.com/*' => Http::response([
+            'candidates' => [[
+                'finishReason' => 'STOP',
+                'content' => ['parts' => [
+                    ['text' => 'Hidden internal thinking', 'thought' => true],
+                    ['text' => json_encode([
+                        'reply' => 'Great! Is this a new website or an existing one?',
+                        'suggestions' => ['New website', 'new website', '', 'https://example.com', 42, 'Existing website', 'Both', 'Another choice'],
+                    ])],
+                ]],
+            ]],
+        ])]);
+
+        $this->postJson('/ai/chat', ['messages' => [['role' => 'user', 'content' => 'I need a website']]])
+            ->assertOk()
+            ->assertExactJson([
+                'success' => true,
+                'reply' => 'Great! Is this a new website or an existing one?',
+                'suggestions' => ['New website', 'Existing website', 'Both'],
+            ]);
+
+        Http::assertSent(fn ($request) =>
+            $request['generationConfig']['responseMimeType'] === 'application/json'
+            && $request['generationConfig']['responseJsonSchema']['type'] === 'object'
+            && $request['generationConfig']['responseJsonSchema']['properties']['suggestions']['maxItems'] === 3
+            && str_contains($request['systemInstruction']['parts'][0]['text'], 'Ask at most one purposeful follow-up question')
+        );
+    }
+
+    public function test_incomplete_structured_response_is_not_rendered_as_chat_text(): void
+    {
+        config(['services.gemini.key' => 'test-key', 'services.gemini.model' => 'gemini-3.5-flash-lite']);
+        Http::preventStrayRequests();
+        Http::fake(['https://generativelanguage.googleapis.com/*' => Http::response([
+            'candidates' => [[
+                'finishReason' => 'MAX_TOKENS',
+                'content' => ['parts' => [['text' => '{"reply":"An incomplete']]],
+            ]],
+        ])]);
+
+        $this->postJson('/ai/chat', ['messages' => [['role' => 'user', 'content' => 'Hello']]])
+            ->assertStatus(502)
+            ->assertJson(['success' => false])
+            ->assertDontSee('An incomplete');
+    }
+
     public function test_missing_key_and_untrusted_model_name_do_not_send_requests(): void
     {
         Http::preventStrayRequests();

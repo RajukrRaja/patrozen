@@ -68,7 +68,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-10">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=7"></head>
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=7">
+<link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
+</head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
 <button type="button" class="pz-motion-accessible" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button>
@@ -288,14 +290,35 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   </section>
 </div>
 <button class="chat-fab" id="panChatFab" aria-controls="panChatPanel" aria-expanded="false" type="button"><span class="chat-icon" aria-hidden="true"></span> Chat with us</button>
-<section class="chat-panel" id="panChatPanel" aria-hidden="true" role="dialog" aria-label="Patrozen AI assistant" data-endpoint="{{ route('ai.chat') }}">
-  <header><div><strong>Patrozen AI</strong><small>Ask about our services</small></div><button class="close-button" id="panChatClose" type="button" aria-label="Close chat">×</button></header>
-  <div id="panChatMessages" role="log" aria-live="polite"><p class="chat-message assistant">Hi! How can we help with your website, software, automation or marketing project? Messages are processed by Google Gemini. Please don’t share passwords, payment details or confidential information.</p></div>
-  <form id="panChatForm"><label class="sr-only" for="panChatInput">Your message</label><textarea id="panChatInput" rows="2" maxlength="4000" required placeholder="Type your message…"></textarea><button class="btn btn-primary" type="submit" id="panChatSend">Send</button></form>
-  <small class="chat-disclaimer">AI may make mistakes. Please don't share sensitive information.</small>
+<section class="chat-panel" id="panChatPanel" aria-hidden="true" role="dialog" aria-labelledby="panChatTitle" data-endpoint="{{ route('ai.chat') }}">
+  <header class="chat-header">
+    <div class="chat-identity">
+      <span class="chat-avatar" aria-hidden="true">P</span>
+      <div>
+        <strong id="panChatTitle">Patrozen AI</strong>
+        <small>Your AI project consultant</small>
+      </div>
+    </div>
+    <button class="close-button" id="panChatClose" type="button" aria-label="Close chat">×</button>
+  </header>
+  <div id="panChatMessages" role="log" aria-live="off" aria-label="Chat conversation">
+    <p class="chat-message assistant">Hey! 👋 I’m here to help you plan your next digital project. What are you looking to build or improve?</p>
+  </div>
+  <div id="panChatStatus" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div class="chat-actions">
+    <div id="panChatSuggestions" class="chat-suggestions" role="group" aria-label="Suggested replies" hidden></div>
+    <button id="panChatSkip" class="chat-skip" type="button" hidden>Show full reply</button>
+    <a class="chat-contact-link" href="{{ route('contact') }}">Contact the team <span aria-hidden="true">↗</span></a>
+  </div>
+  <form id="panChatForm">
+    <label class="sr-only" for="panChatInput">Your message</label>
+    <textarea id="panChatInput" rows="2" maxlength="4000" required placeholder="Tell me about your project…"></textarea>
+    <button class="btn btn-primary" type="submit" id="panChatSend">Send <span aria-hidden="true">↑</span></button>
+  </form>
+  <small class="chat-disclaimer">Messages processed by Google Gemini. AI can make mistakes. Don’t share sensitive information.</small>
 </section>
 <script defer src="{{ asset('js/public-navigation.js') }}?v=4"></script>
-<script defer src="{{ asset('js/homepage.js') }}?v=2"></script>
+<script type="module" src="{{ asset('js/homepage.js') }}?v=3"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261220-10"></script>

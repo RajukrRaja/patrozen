@@ -23,7 +23,7 @@ Use `npm run dev` for frontend development and `php artisan test` for the regres
 
 Keep the real `.env` outside version control. Configure database access, SMTP, application URL, and cache/session/queue stores for your environment. For production, set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://patrozen.com`, and secure session cookies. Serve only the `public/` directory and ensure `storage/` and `bootstrap/cache/` are writable by the application user.
 
-The assistant uses the Google Gemini Developer API directly. Both chat routes return the same JSON response and share rate limits. Only active services and pricing plans are included in its bounded public catalog.
+The assistant uses the Google Gemini Developer API directly. Both chat routes return the same JSON response and share rate limits. Only active services and pricing plans are included in its bounded public catalog. The assistant uses conversational prompts and contextual quick replies; the browser reveals each answer two grapheme characters at a time, with a Show full reply control and reduced-motion support. Run the frontend tests with node --test tests/Frontend/*.test.js.
 
 Add the following settings to your local or production .env (never commit a real key):
 
