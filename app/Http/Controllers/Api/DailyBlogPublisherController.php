@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
 use App\Models\BlogPost;
+use App\Support\BlogPublisherLimits;
 use Illuminate\Contracts\Cache\LockTimeoutException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -14,17 +15,22 @@ use Illuminate\Validation\Rule;
 class DailyBlogPublisherController extends Controller
 {
     private const CATEGORIES = ['Development', 'Commerce', 'Marketing', 'Automation', 'AI'];
-    private const MANUAL_LIMIT = 4;
-    private const DAILY_LIMIT = 5;
 
     private function today(): string
     {
         return now('Asia/Kolkata')->toDateString();
     }
 
+    private function automaticToday(string $day)
+    {
+        return BlogPost::query()->where(fn ($query) => $query
+            ->where('slug', 'like', '%-daily-'.$day)
+            ->orWhere('slug', 'like', '%-auto-%-'.$day));
+    }
+
     private function existingToday(string $day)
     {
-        return BlogPost::query()->where('slug', 'like', '%-daily-'.$day)->first();
+        return $this->automaticToday($day)->orderBy('id')->first();
     }
 
     private function manualToday(string $day)
@@ -34,18 +40,7 @@ class DailyBlogPublisherController extends Controller
 
     private function quota(string $day): array
     {
-        $manual = $this->manualToday($day)->count();
-        $automatic = $this->existingToday($day) ? 1 : 0;
-
-        return [
-            'daily_limit' => self::DAILY_LIMIT,
-            'manual_limit' => self::MANUAL_LIMIT,
-            'published_today' => $manual + $automatic,
-            'remaining_today' => max(0, self::DAILY_LIMIT - $manual - $automatic),
-            'manual_published_today' => $manual,
-            'manual_remaining' => max(0, self::MANUAL_LIMIT - $manual),
-            'automatic_remaining' => 1 - $automatic,
-        ];
+        return BlogPublisherLimits::quota($day);
     }
 
     private function summary(BlogPost $post): array
@@ -79,8 +74,10 @@ class DailyBlogPublisherController extends Controller
             'timezone' => 'Asia/Kolkata',
             'daily_article' => $post ? $this->summary($post) : null,
             'categories' => self::CATEGORIES,
+            'automatic_articles' => $this->automaticToday($day)->orderBy('id')->get()->map(fn (BlogPost $post) => $this->summary($post))->values(),
             'manual_articles' => $this->manualToday($day)->orderBy('id')->get()->map(fn (BlogPost $post) => $this->summary($post))->values(),
             'quota' => $this->quota($day),
+            'settings_ready' => BlogPublisherLimits::storageReady(),
         ]);
     }
 
@@ -133,12 +130,9 @@ class DailyBlogPublisherController extends Controller
 
         try {
             // Serialize both routes, including retries spanning an IST date boundary.
-            return Cache::lock('patrozen-blog-publisher:write', 60)->block(5, function () use ($data, $manual) {
+            return Cache::lock(BlogPublisherLimits::LOCK, 60)->block(5, function () use ($data, $manual) {
                 $day = $this->today();
-                if (!$manual && ($post = $this->existingToday($day))) {
-                    // Preserve the existing automatic publisher's one-per-day retry contract.
-                    return response()->json(['created' => false, 'reason' => 'already_published_today', 'article' => $this->summary($post), 'quota' => $this->quota($day)]);
-                }
+                $quota = $this->quota($day);
 
                 $base = Str::slug($data['title']);
                 if (blank($base)) {
@@ -156,8 +150,28 @@ class DailyBlogPublisherController extends Controller
                     return response()->json(['created' => false, 'reason' => 'already_published_topic', 'article' => $this->summary($post), 'quota' => $this->quota($day)]);
                 }
 
-                if ($manual && $this->manualToday($day)->count() >= self::MANUAL_LIMIT) {
-                    return response()->json(['message' => 'The four manual publishing slots for today have been used.', 'reason' => 'manual_daily_limit_reached', 'quota' => $this->quota($day)], 429);
+                if (!$manual) {
+                    $previous = BlogPost::query()
+                        ->where(fn ($query) => $query->where('slug', 'like', '%-daily-%')
+                            ->orWhere('slug', 'like', '%-auto-'.$fingerprint.'-%'))
+                        ->whereRaw('LOWER(TRIM(title)) = ?', [$normalizedTitle])
+                        ->whereRaw('LOWER(TRIM(focus_keyword)) = ?', [$normalizedKeyword])
+                        ->first();
+                    if ($previous) {
+                        return response()->json(['created' => false, 'reason' => 'already_published_topic', 'article' => $this->summary($previous), 'quota' => $quota]);
+                    }
+                    // Backwards compatible for the original one-automatic-post configuration.
+                    if ($quota['automatic_limit'] === 1 && ($post = $this->existingToday($day))) {
+                        return response()->json(['created' => false, 'reason' => 'already_published_today', 'article' => $this->summary($post), 'quota' => $quota]);
+                    }
+                }
+                $remaining = $manual ? $quota['manual_remaining'] : $quota['automatic_remaining'];
+                if ($remaining === 0) {
+                    return response()->json([
+                        'message' => 'The configured '.($manual ? 'manual' : 'automatic').' publishing limit for today has been reached.',
+                        'reason' => $manual ? 'manual_daily_limit_reached' : 'automatic_daily_limit_reached',
+                        'quota' => $quota,
+                    ], 429);
                 }
                 $legacy = config('patrozen-seo.blogs', []);
                 $duplicateLegacy = array_key_exists($base, $legacy) || collect($legacy)->contains(fn ($entry) => Str::lower(trim($entry[0])) === $normalizedTitle);
@@ -180,7 +194,8 @@ class DailyBlogPublisherController extends Controller
                     default => 'development',
                 };
                 $image = 'images/seo/'.$group.'.webp';
-                $suffix = $manual ? '-manual-'.$fingerprint.'-'.$day : '-daily-'.$day;
+                $suffix = $manual ? '-manual-'.$fingerprint.'-'.$day :
+                    ($quota['automatic_published_today'] === 0 ? '-daily-'.$day : '-auto-'.$fingerprint.'-'.$day);
                 $slug = rtrim(Str::substr($base, 0, 180 - strlen($suffix)), '-').$suffix;
                 $post = BlogPost::create([
                     ...$data,
