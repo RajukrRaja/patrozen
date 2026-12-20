@@ -15,6 +15,7 @@ use App\Models\LeadPipelineStage;
 use App\Models\User;
 
 use Illuminate\Http\Request;
+use App\Support\WorkspaceTableSort;
 
 use Illuminate\Support\Facades\DB;
 
@@ -44,7 +45,15 @@ class LeadController extends Controller
 
         \App\Support\LeadFilters::apply($query, $request);
 
-        $query->latest();
+        if (!WorkspaceTableSort::apply($query, $request, [
+            'name' => 'first_name',
+            'company' => 'company_name',
+            'priority' => 'priority',
+            'value' => 'estimated_value',
+            'followup' => 'next_follow_up_at',
+        ])) {
+            $query->latest()->orderByDesc('id');
+        }
 
         $requestedPerPage = $request->input('per_page', '25');
         $perPage = $requestedPerPage === 'all' ? 500 : (is_scalar($requestedPerPage) ? (int) $requestedPerPage : 25);

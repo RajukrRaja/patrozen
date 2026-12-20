@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Models\{User, Project, Invoice, ProjectTask};
 use App\Support\WorkspaceAnalytics;
+use App\Support\WorkspaceTableSort;
 use Illuminate\Http\Request;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 
@@ -64,9 +65,16 @@ class DashboardController extends Controller
                 ->orWhereHas('project', fn ($project) => $project->where('name', 'like', '%'.$search.'%')));
         }
 
+        if (!WorkspaceTableSort::apply($query, $request, [
+            'title' => 'title',
+            'status' => 'status',
+            'due' => 'due_date',
+        ])) {
+            $query->orderByRaw('CASE WHEN due_date IS NULL THEN 1 ELSE 0 END')->orderBy('due_date')->orderBy('id');
+        }
+
         return view('dashboard.tasks', [
-            'tasks' => $query->orderByRaw('CASE WHEN due_date IS NULL THEN 1 ELSE 0 END')
-                ->orderBy('due_date')->orderBy('id')->paginate(25)->withQueryString(),
+            'tasks' => $query->paginate(25)->withQueryString(),
             'status' => $status,
             'search' => $search,
         ]);

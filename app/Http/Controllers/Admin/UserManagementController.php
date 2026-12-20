@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Support\WorkspaceTableSort;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -16,7 +17,7 @@ class UserManagementController extends Controller
         $role = in_array($request->query('role'), ['admin', 'manager', 'client', 'user'], true) ? $request->query('role') : '';
         $status = in_array($request->query('status'), ['active', 'inactive', 'suspended'], true) ? $request->query('status') : '';
 
-        $users = User::query()
+        $query = User::query()
             ->when($search !== '', function ($query) use ($search) {
                 $query->where(function ($query) use ($search) {
                     foreach (['name', 'email', 'phone', 'company_name'] as $column) {
@@ -25,10 +26,19 @@ class UserManagementController extends Controller
                 });
             })
             ->when($role !== '', fn ($query) => $query->where('role', $role))
-            ->when($status !== '', fn ($query) => $query->where('status', $status))
-            ->latest()
-            ->orderByDesc('id')
-            ->paginate(25)
+            ->when($status !== '', fn ($query) => $query->where('status', $status));
+
+        if (!WorkspaceTableSort::apply($query, $request, [
+            'name' => 'name',
+            'company' => 'company_name',
+            'role' => 'role',
+            'status' => 'status',
+            'login' => 'last_login_at',
+        ])) {
+            $query->latest()->orderByDesc('id');
+        }
+
+        $users = $query->paginate(25)
             ->withQueryString();
 
         return view('admin.users.index', compact('users', 'search', 'role', 'status'));

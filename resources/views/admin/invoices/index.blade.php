@@ -14,6 +14,7 @@
 <section class="crm-dataset" data-crm-dataset="invoices">
     <div class="crm-data-toolbar">
         <form method="GET" action="{{ route('admin.invoices.index') }}" class="crm-data-filter">
+            @include('partials.workspace-sort-inputs')
             <div class="crm-data-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="search" value="{{ request('search') }}" placeholder="Invoice or customer…" aria-label="Search invoices"></div>
             <select name="status" aria-label="Invoice status">
                 <option value="">All statuses</option>
@@ -36,14 +37,14 @@
                 <table class="crm-data-table" data-grid-table>
                     <thead>
                         <tr>
-                            <th scope="col" data-grid-fixed>Invoice</th>
-                            <th>Customer</th>
-                            <th>Issue Date</th>
-                            <th>Due Date</th>
-                            <th>Total</th>
-                            <th>Paid</th>
-                            <th>Balance</th>
-                            <th>Status</th>
+                            @include('partials.workspace-sort-heading', ['label' => 'Invoice', 'sortKey' => 'number', 'fixed' => true])
+                            @include('partials.workspace-sort-heading', ['label' => 'Customer', 'sortKey' => 'customer'])
+                            @include('partials.workspace-sort-heading', ['label' => 'Issue Date', 'sortKey' => 'issue'])
+                            @include('partials.workspace-sort-heading', ['label' => 'Due Date', 'sortKey' => 'due'])
+                            @include('partials.workspace-sort-heading', ['label' => 'Total', 'sortKey' => 'total'])
+                            @include('partials.workspace-sort-heading', ['label' => 'Paid', 'sortKey' => 'paid'])
+                            @include('partials.workspace-sort-heading', ['label' => 'Balance', 'sortKey' => 'balance'])
+                            @include('partials.workspace-sort-heading', ['label' => 'Status', 'sortKey' => 'status'])
                             <th scope="col" data-grid-action>Actions</th>
                         </tr>
                     </thead>

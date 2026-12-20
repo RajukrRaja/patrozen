@@ -10,6 +10,7 @@ use Illuminate\Validation\ValidationException;
 use App\Models\InvoicePayment;
 use App\Models\InvoiceStatusHistory;
 use Illuminate\Http\Request;
+use App\Support\WorkspaceTableSort;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -45,8 +46,20 @@ class InvoiceController extends Controller
             $query->whereDate('issue_date', '<=', $request->input('to_date'));
         }
 
+        if (!WorkspaceTableSort::apply($query, $request, [
+            'number' => 'invoice_number',
+            'customer' => 'customer_name',
+            'issue' => 'issue_date',
+            'due' => 'due_date',
+            'total' => 'total',
+            'paid' => 'amount_paid',
+            'balance' => 'balance_due',
+            'status' => 'status',
+        ])) {
+            $query->latest()->orderByDesc('id');
+        }
+
         $invoices = $query
-            ->latest()
             ->paginate(15)
             ->withQueryString();
 

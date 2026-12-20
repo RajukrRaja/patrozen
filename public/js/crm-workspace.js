@@ -30,8 +30,7 @@
         root.classList.toggle('crm-sidebar-visible', mobile.matches && open);
         toggle.setAttribute('aria-expanded', String(open));
         if (backdrop) backdrop.hidden = !(mobile.matches && open);
-        if (mobile.matches || !open) sidebar.inert = !open;
-        else sidebar.inert = false;
+        sidebar.inert = mobile.matches && !open;
         if (remember && !mobile.matches) write('sidebar', open);
     }
 
@@ -40,10 +39,12 @@
         toggle.addEventListener('click', () => {
             setNavigation(toggle.getAttribute('aria-expanded') !== 'true', true);
         });
-        backdrop?.addEventListener('click', () => {
+        function dismissNavigation() {
             setNavigation(false);
             toggle.focus();
-        });
+        }
+        backdrop?.addEventListener('click', dismissNavigation);
+        sidebar.querySelector('[data-nav-dismiss]')?.addEventListener('click', dismissNavigation);
         mobile.addEventListener('change', () => setNavigation(!mobile.matches && read('sidebar', true)));
     }
 
@@ -82,6 +83,14 @@
     const openState = savedGroups && typeof savedGroups === 'object' && !Array.isArray(savedGroups) ? savedGroups : {};
     groups.forEach(group => {
         if (group.hasAttribute('data-nav-active') || openState[group.dataset.navKey]) group.open = true;
+        group.querySelector('summary')?.addEventListener('click', event => {
+            if (!mobile.matches && root.classList.contains('crm-sidebar-closed')) {
+                event.preventDefault();
+                setNavigation(true, true);
+                group.open = true;
+                group.querySelector('summary')?.focus();
+            }
+        });
         group.addEventListener('toggle', () => {
             if (filter?.value.trim()) return;
             openState[group.dataset.navKey] = group.open;
@@ -95,6 +104,10 @@
             const query = filter.value.trim().toLocaleLowerCase();
             if (query && snapshot === null) snapshot = new Map(groups.map(group => [group, group.open]));
             let visible = 0;
+
+            document.querySelectorAll('[data-nav-section]').forEach(section => {
+                section.hidden = Boolean(query);
+            });
 
             document.querySelectorAll('[data-nav-group]').forEach(group => {
                 let matches = 0;

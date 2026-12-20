@@ -8,6 +8,7 @@
 <section class="crm-dataset" data-crm-dataset="projects">
     <div class="crm-data-toolbar">
         <form method="GET" action="{{ route('admin.projects.index') }}" class="crm-data-filter">
+            @include('partials.workspace-sort-inputs')
             <div class="crm-data-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="search" value="{{ request('search') }}" placeholder="Search projects…" aria-label="Search projects"></div>
             <select name="status" aria-label="Project status">
                 <option value="">All statuses</option>
@@ -30,13 +31,13 @@
             <table class="crm-data-table pm-table" data-grid-table>
                 <thead>
                     <tr>
-                        <th scope="col" data-grid-fixed>Project</th>
-                        <th>Client</th>
+                        @include('partials.workspace-sort-heading', ['label' => 'Project', 'sortKey' => 'name', 'fixed' => true])
+                        @include('partials.workspace-sort-heading', ['label' => 'Client', 'sortKey' => 'client'])
                         <th>Owner</th>
-                        <th>Status</th>
-                        <th>Priority</th>
-                        <th>Progress</th>
-                        <th>Due Date</th>
+                        @include('partials.workspace-sort-heading', ['label' => 'Status', 'sortKey' => 'status'])
+                        @include('partials.workspace-sort-heading', ['label' => 'Priority', 'sortKey' => 'priority'])
+                        @include('partials.workspace-sort-heading', ['label' => 'Progress', 'sortKey' => 'progress'])
+                        @include('partials.workspace-sort-heading', ['label' => 'Due Date', 'sortKey' => 'due'])
                         <th scope="col" data-grid-action>Actions</th>
                     </tr>
                 </thead>

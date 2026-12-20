@@ -7,6 +7,7 @@ use App\Models\Project;
 use App\Models\ProjectActivity;
 use App\Models\User;
 use Illuminate\Http\Request;
+use App\Support\WorkspaceTableSort;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -40,8 +41,18 @@ class ProjectController extends Controller
             $query->where('priority', $request->priority);
         }
 
+        if (!WorkspaceTableSort::apply($query, $request, [
+            'name' => 'name',
+            'client' => 'client_name',
+            'status' => 'status',
+            'priority' => 'priority',
+            'progress' => 'progress',
+            'due' => 'planned_end_date',
+        ])) {
+            $query->latest()->orderByDesc('id');
+        }
+
         $projects = $query
-            ->latest()
             ->paginate(15)
             ->withQueryString();
 

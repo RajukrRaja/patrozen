@@ -164,6 +164,7 @@
     <section class="crm-dataset" data-crm-dataset="leads" data-grid-native-selection>
         <div class="crm-data-toolbar">
             <form id="lead-filter-form" method="GET" action="{{ route('admin.leads.index') }}" class="crm-data-filter">
+            @include('partials.workspace-sort-inputs')
                 <div class="crm-data-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" name="search" id="lead-search" value="{{ request('search') }}" aria-label="Search leads" placeholder="Name, email, phone or company"></div>
                 <select name="status_id" id="status-filter" aria-label="Lead status">
                     <option value="">All statuses</option>
@@ -323,9 +324,9 @@
 
                                 </th>
 
-                                <th data-grid-fixed>Lead</th>
+                                @include('partials.workspace-sort-heading', ['label' => 'Lead', 'sortKey' => 'name', 'fixed' => true])
 
-                                <th>Company</th>
+                                @include('partials.workspace-sort-heading', ['label' => 'Company', 'sortKey' => 'company'])
 
                                 <th>Contact</th>
 
@@ -333,13 +334,13 @@
 
                                 <th>Source</th>
 
-                                <th>Priority</th>
+                                @include('partials.workspace-sort-heading', ['label' => 'Priority', 'sortKey' => 'priority'])
 
-                                <th>Value</th>
+                                @include('partials.workspace-sort-heading', ['label' => 'Value', 'sortKey' => 'value'])
 
                                 <th>Assigned To</th>
 
-                                <th>Follow-up</th>
+                                @include('partials.workspace-sort-heading', ['label' => 'Follow-up', 'sortKey' => 'followup'])
 
                                 <th data-grid-action>Actions</th>
 

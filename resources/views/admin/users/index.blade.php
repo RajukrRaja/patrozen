@@ -11,6 +11,7 @@
 <section class="crm-dataset" data-crm-dataset="users">
     <div class="crm-data-toolbar">
         <form method="GET" action="{{ route('admin.users.index') }}" class="crm-data-filter">
+            @include('partials.workspace-sort-inputs')
             <div class="crm-data-search">
                 <i class="bi bi-search" aria-hidden="true"></i>
                 <input type="search" name="search" aria-label="Search users" placeholder="Search name, email, company…" value="{{ $search }}" maxlength="150">
@@ -38,12 +39,12 @@
         <table class="crm-data-table" data-grid-table>
             <thead>
                 <tr>
-                    <th scope="col" data-grid-fixed>User</th>
-                    <th scope="col">Company</th>
+                    @include('partials.workspace-sort-heading', ['label' => 'User', 'sortKey' => 'name', 'fixed' => true])
+                    @include('partials.workspace-sort-heading', ['label' => 'Company', 'sortKey' => 'company'])
                     <th scope="col">Phone</th>
-                    <th scope="col">Role</th>
-                    <th scope="col">Status</th>
-                    <th scope="col">Last login</th>
+                    @include('partials.workspace-sort-heading', ['label' => 'Role', 'sortKey' => 'role'])
+                    @include('partials.workspace-sort-heading', ['label' => 'Status', 'sortKey' => 'status'])
+                    @include('partials.workspace-sort-heading', ['label' => 'Last login', 'sortKey' => 'login'])
                     <th scope="col" data-grid-action>Actions</th>
                 </tr>
             </thead>

@@ -1,6 +1,22 @@
 <div class="ws-table @if($dataGrid ?? false) crm-data-scroll @endif">
     <table @if($dataGrid ?? false) class="crm-data-table" data-grid-table @endif>
-        <thead><tr><th data-grid-fixed>Task</th><th>Project</th><th>Assignee</th><th>Status</th><th>Due date</th></tr></thead>
+        <thead>
+            <tr>
+                @if($dataGrid ?? false)
+                    @include('partials.workspace-sort-heading', ['label' => 'Task', 'sortKey' => 'title', 'fixed' => true])
+                    <th>Project</th>
+                    <th>Assignee</th>
+                    @include('partials.workspace-sort-heading', ['label' => 'Status', 'sortKey' => 'status'])
+                    @include('partials.workspace-sort-heading', ['label' => 'Due date', 'sortKey' => 'due'])
+                @else
+                    <th data-grid-fixed>Task</th>
+                    <th>Project</th>
+                    <th>Assignee</th>
+                    <th>Status</th>
+                    <th>Due date</th>
+                @endif
+            </tr>
+        </thead>
         <tbody>
             @forelse($taskRows as $task)
                 <tr>

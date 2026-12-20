@@ -241,7 +241,7 @@
                 if (!visible.length) return;
                 const data = indices.map(index => visible.map(column => {
                     const cell = column.cells[index];
-                    return (cell.innerText || cell.textContent || '').trim().replace(/\s+/g, ' ');
+                    return (cell.dataset.gridExportValue ?? (cell.innerText || cell.textContent || '')).trim().replace(/\s+/g, ' ');
                 }));
                 const csv = csvDocument(visible.map(column => column.label), data);
                 const url = URL.createObjectURL(new Blob(['\ufeff', csv], { type: 'text/csv;charset=utf-8' }));
