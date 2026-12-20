@@ -1005,6 +1005,12 @@ html.pz-js:not(.pz-interactive-ready) .pz-home .pz-gallery-controls button[hidde
 @media(max-width:900px){.pz-hero-reference-layout{width:calc(100% - 48px);grid-template-columns:1fr;gap:14px;padding-block:28px 12px}.pz-home .pz-hero-reference h1{font-size:clamp(34px,6vw,48px)}.pz-hero-reference-visual{min-height:152px;height:clamp(152px,25vw,202px)}.pz-hero-particle-field{height:32px}.pz-hero-services{width:calc(100% - 48px)}.pz-hero-clean-points{justify-content:flex-start;gap:0 22px}}
 @media(max-width:440px){.pz-home .pz-hero-reference h1{font-size:clamp(27px,7.5vw,33px);margin-bottom:12px}.pz-hero-reference-layout,.pz-hero-services{width:calc(100% - 32px)}.pz-hero-reference-layout{padding-block:24px 8px;gap:10px}.pz-hero-reference-visual{height:127px;min-height:127px}.pz-home .pz-hero-reference p.pz-hero-reference-sub{margin-bottom:14px}.pz-home .pz-hero-clean-actions .btn{flex:0 1 auto;min-height:44px;padding:9px 11px;font-size:13px}.pz-hero-clean-actions{gap:4px 8px}.pz-hero-clean-points{gap:0 16px}.pz-hero-clean-points a{min-height:44px;font-size:12px}}
 @media(max-width:350px){.pz-hero-reference-line .pz-hero-type-stage{display:grid;width:max-content;max-width:100%;text-align:left}}
+/* Keep the desktop hero at 700px, including its service strip. Allow content to grow if needed. */
+@media(min-width:901px){
+ .pz-home .pz-hero-reference{display:flex;flex-direction:column;min-height:700px;box-sizing:border-box}
+ .pz-hero-reference-layout{flex:1 0 auto;box-sizing:border-box}
+ .pz-hero-services{flex:none}
+}
 @media(min-width:901px) and (max-height:700px){.pz-hero-reference-layout{padding-block:26px}.pz-home .pz-hero-reference h1{font-size:clamp(35px,3.6vw,54px)}.pz-hero-reference-visual{min-height:246px}}
 @media(prefers-reduced-motion:reduce){.pz-hero-cursor{animation:none}}
 .pz-motion-paused .pz-hero-cursor{animation-play-state:paused}
