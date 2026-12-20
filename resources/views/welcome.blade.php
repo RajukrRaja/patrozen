@@ -67,7 +67,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-20">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=11">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=12">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
 @php $faqSchema=['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>collect($faqs)->map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]])->all()]; @endphp
 <script type="application/ld+json">{!! json_encode($faqSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>

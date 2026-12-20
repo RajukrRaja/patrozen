@@ -1,4 +1,15 @@
 @php
+    $pzMenuIcons = [
+        'home'=>'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',
+        'services'=>'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+        'collaboration'=>'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
+        'company'=>'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 11v5 M12 7h.01',
+        'resources'=>'M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h5',
+        'industries'=>'M3 21V10l7 4V8l7 4V3h4v18z M7 17h.01 M12 17h.01 M17 17h.01',
+        'work'=>'M3 7h18v13H3z M8 7V4h8v3 M3 12h18 M10 12v2h4v-2',
+        'pricing'=>'M3 3h8l10 10-8 8L3 11z M7.5 7.5h.01',
+        'contact'=>'M3 5h18v14H3z M3 6l9 7 9-7',
+    ];
     $pzNavigation = [
         'services' => [
             'label' => 'Services', 'route' => 'services.index', 'active' => ['services.*','service-categories.*'],
@@ -73,10 +84,10 @@
         <a class="pz-nav-brand" href="{{ route('home') }}" aria-label="Patrozen home"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121"></a>
         <button type="button" class="pz-nav-toggle" data-pz-nav-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
         <nav class="pz-main-nav" id="primary-navigation" aria-label="Primary navigation">
-            <a class="pz-nav-link{{ request()->routeIs('home') ? ' is-current' : '' }}" href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
+            <a class="pz-nav-link{{ request()->routeIs('home') ? ' is-current' : '' }}" href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif><svg class="pz-nav-item-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $pzMenuIcons['home'] }}"/></svg><span>Home</span></a>
             @foreach($pzNavigation as $navKey=>$navEntry)
                 <details class="pz-nav-group{{ request()->routeIs(...$navEntry['active']) ? ' is-current' : '' }}" data-pz-nav-group>
-                    <summary aria-controls="pz-nav-{{ $navKey }}">{{ $navEntry['label'] }} <span class="pz-nav-chevron" aria-hidden="true"></span></summary>
+                    <summary aria-controls="pz-nav-{{ $navKey }}"><svg class="pz-nav-item-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $pzMenuIcons[$navKey] }}"/></svg><span>{{ $navEntry['label'] }}</span></summary>
                     <div class="pz-mega{{ $navKey === 'services' ? ' pz-mega-services' : '' }}" id="pz-nav-{{ $navKey }}">
                         <div class="pz-mega-header">
                             <span class="pz-mega-heading">{{ $navEntry['heading'] }}</span>
@@ -114,8 +125,8 @@
                     </div>
                 </details>
             @endforeach
-            <a class="pz-nav-link{{ request()->routeIs('pricing') ? ' is-current' : '' }}" href="{{ route('pricing') }}" @if(request()->routeIs('pricing')) aria-current="page" @endif>Pricing</a>
-            <a class="pz-nav-link{{ request()->routeIs('contact') ? ' is-current' : '' }}" href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif>Contact</a>
+            <a class="pz-nav-link{{ request()->routeIs('pricing') ? ' is-current' : '' }}" href="{{ route('pricing') }}" @if(request()->routeIs('pricing')) aria-current="page" @endif><svg class="pz-nav-item-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $pzMenuIcons['pricing'] }}"/></svg><span>Pricing</span></a>
+            <a class="pz-nav-link{{ request()->routeIs('contact') ? ' is-current' : '' }}" href="{{ route('contact') }}" @if(request()->routeIs('contact')) aria-current="page" @endif><svg class="pz-nav-item-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="{{ $pzMenuIcons['contact'] }}"/></svg><span>Contact</span></a>
             <div class="pz-mobile-nav-actions">
                 @auth <a class="pz-nav-start" href="{{ route('dashboard') }}">Dashboard</a> @else <a href="{{ route('login') }}">Sign in</a><a class="pz-nav-start" href="{{ route('register') }}">Get started</a> @endauth
             </div>
