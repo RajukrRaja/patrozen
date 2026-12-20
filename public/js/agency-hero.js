@@ -4,10 +4,10 @@
  const slides=[...root.querySelectorAll('[data-pz-hero-slide]')],status=root.querySelector('[data-pz-hero-status]');
  if(slides.length<2||!status)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- let index=0,timer=0,focused=false,hovered=false,visible=true,touchStart=null,suppressClickUntil=0;
+ let started=false,index=0,timer=0,focused=false,hovered=false,visible=true,touchStart=null,suppressClickUntil=0;
  const paused=()=>reduced.matches||document.body.classList.contains('pz-motion-paused')||document.hidden||focused||hovered||Boolean(touchStart)||!visible;
- const preload=i=>{const img=slides[(i+slides.length)%slides.length].querySelector('img');if(img)img.loading='eager';};
- const schedule=()=>{clearTimeout(timer);if(!paused())timer=setTimeout(()=>show(index+1,false),3000);};
+ const preload=i=>{const img=slides[(i+slides.length)%slides.length].querySelector('img');if(img){img.fetchPriority='low';img.loading='eager';}};
+ const schedule=()=>{clearTimeout(timer);if(started&&!paused())timer=setTimeout(()=>show(index+1,false),3000);};
  function show(value,manual){
   const next=(value+slides.length)%slides.length;if(next===index){schedule();return;}
   const previous=slides[index],incoming=slides[next];
@@ -15,7 +15,7 @@
   previous.hidden=true;incoming.hidden=false;index=next;
   if(manual)status.textContent=incoming.getAttribute('aria-label');
   if(!reduced.matches&&!document.body.classList.contains('pz-motion-paused')&&typeof incoming.animate==='function')incoming.animate([{opacity:.4},{opacity:1}],{duration:420,easing:'ease-out'});
-  preload(index+1);schedule();
+  if(started)preload(index+1);schedule();
  }
  root.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hovered=true;schedule();}});
  root.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){hovered=false;schedule();}});
@@ -30,5 +30,7 @@
  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;schedule();},{threshold:.1}).observe(root);
  reduced.addEventListener?.('change',schedule);document.addEventListener('visibilitychange',schedule);
  document.querySelectorAll('[data-pz-motion-toggle]').forEach(button=>button.addEventListener('click',()=>requestAnimationFrame(schedule)));
- preload(1);schedule();
+ const start=()=>{started=true;preload(index+1);schedule();};
+ const afterLoad=()=>{if('requestIdleCallback' in window)requestIdleCallback(start,{timeout:2000});else setTimeout(start,400);};
+ if(document.readyState==='complete')afterLoad();else window.addEventListener('load',afterLoad,{once:true});
 })();

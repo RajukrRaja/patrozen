@@ -104,6 +104,8 @@ rsync -a --delete "$work/public/build/" public/build/
 php artisan config:clear && php artisan route:clear && php artisan view:clear
 php artisan config:cache
 php artisan view:cache
+# Compile route definitions when supported; fall back safely if any route cannot be cached.
+if ! php artisan route:cache; then php artisan route:clear; fi
 php artisan queue:restart
 php artisan up
 maintenance=0

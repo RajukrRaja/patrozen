@@ -940,3 +940,31 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 .pz-home .pz-service-index [data-pz-service-entry] > a{font-weight:700;text-decoration:none;overflow-wrap:anywhere}
 .pz-home .pz-service-index [data-pz-service-entry] > a:hover,.pz-home .pz-service-index [data-pz-service-entry] > a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .pz-home .pz-service-index [data-pz-service-entry]:focus-within{border-color:var(--pz-item-accent,#ff914d)}
+
+/* First-paint layout matches the enhanced layout; native no-JS content remains available. */
+html.pz-js:not(.pz-interactive-ready) .pz-home :is(#solution-panels,#showcase-panels,#workflow-demo-panels)>[data-pz-category]:not(:first-child){display:none!important}
+html.pz-js:not(.pz-interactive-ready) .pz-home [data-pz-filter][hidden]{display:flex!important}
+html.pz-js:not(.pz-interactive-ready) .pz-home #pz-service-results>[data-pz-service-entry]:nth-child(n+9){display:none!important}
+html.pz-js:not(.pz-interactive-ready) .pz-home [data-pz-show-more][hidden]{display:inline-flex!important}
+html.pz-js:not(.pz-interactive-ready) .pz-home .pz-gallery-controls button[hidden]{display:inline-flex!important}
+.pz-home [data-pz-search-status]{min-height:1.5em}
+.patrozen-public .pz-hero::before,.patrozen-public .pz-hero h1 em,.patrozen-public .pz-center h2 em{animation:none}
+.patrozen-public .pz-motion-canvas{display:none}
+.pz-home .pz-hero .pz-hero-banner{min-height:clamp(360px,27vw,440px)}
+@media(min-width:721px) and (max-width:1000px){.pz-home .pz-hero .pz-hero-banner{min-height:410px}}
+@media(max-width:720px){.pz-home .pz-hero .pz-hero-banner{min-height:0}.pz-home .pz-hero .pz-hero-banner-copy{min-height:280px}}
+@media(max-width:380px){.pz-home .pz-hero .pz-hero-banner-copy{min-height:315px}}
+/* Defer layout/paint of the distant sections, keeping normal native links and search. */
+@supports(content-visibility:auto){
+ .pz-home main>section:nth-of-type(n+6){content-visibility:auto;contain-intrinsic-size:auto 650px}
+ .pz-home main>section.pz-topic-section{contain-intrinsic-size:auto 1200px}
+ .pz-home main>section#service-directory{contain-intrinsic-size:auto 700px}
+ .pz-home main>section#pricing{contain-intrinsic-size:auto 850px}
+}
+
+/* Color accents remain available without assigning hundreds of inline styles. */
+.pz-home main>section:nth-of-type(5n+1){--pz-section-accent:#62c5ff}
+.pz-home main>section:nth-of-type(5n+2){--pz-section-accent:#ff914d}
+.pz-home main>section:nth-of-type(5n+3){--pz-section-accent:#50e3c2}
+.pz-home main>section:nth-of-type(5n+4){--pz-section-accent:#c6a0ff}
+.pz-home main>section:nth-of-type(5n){--pz-section-accent:#ffc857}

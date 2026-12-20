@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Cache;
 final class HomepageCatalog
 {
     private const KEY = 'patrozen.homepage.catalog.v2';
-    private const TTL = 120;
+    private const TTL = 900;
 
     public static function services(): Collection
     {
@@ -61,7 +61,7 @@ final class HomepageCatalog
             try {
                 Cache::store($store)->forget(self::KEY);
             } catch (\Exception $exception) {
-                // The short TTL bounds staleness if the cache is temporarily unavailable.
+                // The TTL bounds staleness if the cache is temporarily unavailable.
                 report($exception);
             }
         }

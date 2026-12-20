@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
+<script>document.documentElement.classList.add('pz-js');window.addEventListener('load',function(){if(!document.querySelector('.pz-nav-enhanced'))document.documentElement.classList.remove('pz-js');if(!document.documentElement.classList.contains('pz-interactive-ready'))document.documentElement.classList.remove('pz-js')},{once:true});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -25,6 +26,7 @@
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
+<link rel="preload" as="image" href="{{ asset('images/banners/corporate-website-development.webp') }}" imagesrcset="{{ asset('images/banners/corporate-website-development-640.webp') }} 640w, {{ asset('images/banners/corporate-website-development-960.webp') }} 960w, {{ asset('images/banners/corporate-website-development.webp') }} 1920w" imagesizes="(max-width: 1800px) 100vw, 1800px" fetchpriority="high">
 <link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=5">
 @php
     $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
@@ -53,7 +55,7 @@
     ];
 @endphp
 @if($googleTagId !== '')
-<script async src="https://www.googletagmanager.com/gtag/js?id={{ urlencode($googleTagId) }}"></script>
+<script>window.addEventListener('load',function(){var tag=document.createElement('script');tag.async=true;tag.src='https://www.googletagmanager.com/gtag/js?id={{ urlencode($googleTagId) }}';document.head.appendChild(tag)},{once:true});</script>
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){dataLayer.push(arguments);}
@@ -63,16 +65,16 @@ if(analyticsId)gtag('config',analyticsId);
 if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
-<link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-9">
-<link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=6"></head>
+<link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-10">
+<link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=7"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
 <button type="button" class="pz-motion-accessible" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button>
 @include('public.partials.navigation')
 <main id="main">
-  <section class="pz-hero pz-motion-scene" id="top"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>
+  <section class="pz-hero pz-motion-scene" id="top">
  <div class="pz-hero-grid pz-hero-full">
   <h1 class="pz-hero-sr-heading">Patrozen — Web Development, Apps, SEO &amp; Automation</h1>
   <div class="pz-hero-slider" tabindex="0" data-pz-hero-slider role="region" aria-roledescription="carousel" aria-label="Featured Patrozen services">
@@ -88,7 +90,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
    <div class="pz-hero-slide-stage" id="pz-hero-slides">
     @foreach($featuredHeroServices as $heroService)
     <article class="pz-hero-banner" data-pz-hero-slide id="pz-hero-slide-{{ $loop->iteration }}" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ count($featuredHeroServices) }}: {{ $heroService[1] }}" style="--pz-banner-accent:{{ $heroService[7] }};--pz-banner-secondary:{{ $heroService[8] }}" @unless($loop->first) hidden @endunless>
-     <img src="{{ asset('images/banners/'.$heroService[5].'.webp') }}" alt="{{ $heroService[6] }}" width="1920" height="640" @if($loop->first) fetchpriority="high" @else loading="lazy" @endif decoding="async">
+     <img src="{{ asset('images/banners/'.$heroService[5].'.webp') }}" alt="{{ $heroService[6] }}" width="1920" height="640" srcset="{{ asset('images/banners/'.$heroService[5].'-640.webp') }} 640w, {{ asset('images/banners/'.$heroService[5].'-960.webp') }} 960w, {{ asset('images/banners/'.$heroService[5].'.webp') }} 1920w" sizes="(max-width: 1800px) 100vw, 1800px" @if($loop->first) fetchpriority="high" @else loading="lazy" fetchpriority="low" @endif decoding="async">
      <div class="pz-hero-banner-copy">
       <p class="pz-hero-banner-label">{{ $heroService[1] }}</p>
       <h2>{{ $heroService[2] }}</h2>
@@ -149,7 +151,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   </section>
 
   @include('public.partials.home-expansion',['expansionPart'=>'build'])
- <section class="pz-feature pz-motion-scene" id="solution-showcase"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas><div class="shell">
+ <section class="pz-feature pz-motion-scene" id="solution-showcase"><div class="shell">
  <div class="pz-center"><h2>See what <em>we can build together</em></h2><p>Explore three solution paths based on your business needs.</p></div>
  <div class="pz-showcase-nav pz-filter" data-pz-filter="showcase-panels" hidden aria-label="Explore project types">
  <button type="button" data-value="commerce" aria-pressed="false">Commerce experiences</button><button type="button" data-value="automation" aria-pressed="false">Connected workflows</button><button type="button" data-value="development" aria-pressed="false">Custom applications</button>
@@ -292,12 +294,12 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <form id="panChatForm"><label class="sr-only" for="panChatInput">Your message</label><textarea id="panChatInput" rows="2" maxlength="4000" required placeholder="Type your message…"></textarea><button class="btn btn-primary" type="submit" id="panChatSend">Send</button></form>
   <small class="chat-disclaimer">AI may make mistakes. Please don't share sensitive information.</small>
 </section>
-<script defer src="{{ asset('js/public-navigation.js') }}?v=3"></script>
+<script defer src="{{ asset('js/public-navigation.js') }}?v=4"></script>
 <script defer src="{{ asset('js/homepage.js') }}?v=2"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-9"></script>
-<script defer src="{{ asset('js/agency-motion.js') }}?v=4"></script>
-<script defer src="{{ asset('js/agency-hero.js') }}?v=3"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-10"></script>
+<script defer src="{{ asset('js/agency-motion.js') }}?v=5"></script>
+<script defer src="{{ asset('js/agency-hero.js') }}?v=4"></script>
 </body>
 </html>

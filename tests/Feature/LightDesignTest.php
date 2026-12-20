@@ -113,6 +113,8 @@ class LightDesignTest extends TestCase
         $xpath = new \DOMXPath($document);
         $images = $xpath->query('//*[@data-pz-hero-slide]/img');
         $this->assertSame(5, $images->length);
+        $this->assertSame(0, $xpath->query('//canvas[@data-pz-canvas]')->length);
+        $this->assertSame(1, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
         $names = ['website-development', 'mobile-app-development', 'shopify-development', 'ai-automation', 'seo-digital-marketing'];
         $hashes = [];
         foreach ($names as $index => $name) {
@@ -125,6 +127,13 @@ class LightDesignTest extends TestCase
             $this->assertFileExists(public_path($path));
             $this->assertSame([1920, 640, IMAGETYPE_WEBP], array_slice(getimagesize(public_path($path)), 0, 3));
             $this->assertLessThan(100000, filesize(public_path($path)));
+            foreach ([640, 960] as $width) {
+                $variant = 'images/banners/corporate-'.$name.'-'.$width.'.webp';
+                $this->assertFileExists(public_path($variant));
+                $this->assertSame($width, getimagesize(public_path($variant))[0]);
+                $this->assertLessThan(30000, filesize(public_path($variant)));
+                $this->assertStringContainsString(asset($variant).' '.$width.'w', $image->getAttribute('srcset'));
+            }
             $hashes[] = hash_file('sha256', public_path($path));
             $this->assertSame($index === 0 ? 'high' : 'lazy', $image->getAttribute($index === 0 ? 'fetchpriority' : 'loading'));
         }

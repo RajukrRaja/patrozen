@@ -11,9 +11,9 @@
   const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
   const timers = new Map();
   const clear = group => { clearTimeout(timers.get(group)); timers.delete(group); };
-  const warmImages = group => group.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  const warmImages = group => group.querySelectorAll('img[loading="lazy"]').forEach(img => { img.fetchPriority = 'low'; img.loading = 'eager'; });
   const update = group => { group.querySelector('summary')?.setAttribute('aria-expanded', String(group.open)); if(group.open) warmImages(group); };
-  const closeGroups = except => groups.forEach(group => { if (group !== except) { clear(group); group.open = false; update(group); } });
+  const closeGroups = except => groups.forEach(group => { if (group !== except) { clear(group); if(group.open){group.open = false; update(group);} } });
   const setMobile = open => {
     nav.classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
@@ -21,8 +21,9 @@
     if (!open) closeGroups();
   };
   header.classList.add('pz-nav-enhanced');
-  const sizeHeader=()=>header.style.setProperty('--pz-header-height',header.offsetHeight+'px');
-  sizeHeader();if('ResizeObserver' in window)new ResizeObserver(sizeHeader).observe(header);else window.addEventListener('resize',sizeHeader,{passive:true});
+  let lastHeight=0;
+  const sizeHeader=entries=>{const height=Math.round(entries?.[0]?.borderBoxSize?.[0]?.blockSize||header.offsetHeight);if(height!==lastHeight){lastHeight=height;header.style.setProperty('--pz-header-height',height+'px');}};
+  if('ResizeObserver' in window)new ResizeObserver(sizeHeader).observe(header);else {sizeHeader();window.addEventListener('resize',()=>sizeHeader(),{passive:true});}
   toggle.addEventListener('click', () => setMobile(toggle.getAttribute('aria-expanded') !== 'true'));
   groups.forEach(group => {
     update(group);
@@ -33,7 +34,6 @@
     group.addEventListener('pointerenter', event => {
       if (!desktop.matches || !hover.matches || event.pointerType !== 'mouse') return;
       clear(group);
-      warmImages(group);
       if (group.open) return;
       timers.set(group, setTimeout(() => {
         if (!desktop.matches || !group.matches(':hover')) return;
@@ -58,10 +58,9 @@
         update(group);
       }
     });
-    group.querySelector('summary')?.addEventListener('focus', () => warmImages(group));
-    group.querySelector('summary')?.addEventListener('click', () => { clear(group); warmImages(group); });
+    group.querySelector('summary')?.addEventListener('click', () => clear(group));
   });
-  nav.querySelectorAll('a[href]').forEach(link => link.addEventListener('click', () => setMobile(false)));
+  nav.addEventListener('click',event=>{if(event.target.closest('a[href]'))setMobile(false);});
   document.addEventListener('pointerdown', event => {
     if (!header.contains(event.target)) setMobile(false);
   });

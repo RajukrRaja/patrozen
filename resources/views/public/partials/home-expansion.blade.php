@@ -34,13 +34,13 @@ $expansionContent = [
  <div class="pz-expanded-heading"><h2>Find the right digital service</h2><p>Search our service directory — from custom web development and Shopify to AI, CRM and search engine optimization.</p></div>
  <div class="pz-directory-tools" data-pz-directory data-pz-page-size="8">
   <label for="pz-service-search">Search services<input id="pz-service-search" type="search" data-pz-search placeholder="Try Laravel, Shopify or technical SEO" autocomplete="off"></label>
-  <p data-pz-search-status aria-live="polite"></p>
+  <p data-pz-search-status aria-live="polite">{{ min(8,count(config('patrozen-seo.services',[]))) }} of {{ count(config('patrozen-seo.services',[])) }} services</p>
   <div class="pz-service-index" id="pz-service-results">
    @foreach(config('patrozen-seo.services',[]) as $slug=>$entry)
    <article data-pz-service-entry data-pz-search-text="{{ $entry['title'] }} {{ $entry['description'] }}"><a href="{{ route('services.show',$slug) }}">{{ $entry['title'] }}</a><span>{{ \Illuminate\Support\Str::limit($entry['description'], 115, '…') }}</span></article>
    @endforeach
   </div>
-  <div class="pz-directory-more"><button type="button" class="btn btn-outline" data-pz-show-more aria-controls="pz-service-results" aria-expanded="false" hidden>Show all services</button></div>
+  <div class="pz-directory-more"><button type="button" class="btn btn-outline" data-pz-show-more aria-controls="pz-service-results" aria-expanded="false" hidden>Show all {{ count(config('patrozen-seo.services',[])) }} services</button></div>
  </div>
 </section>
 @endif
