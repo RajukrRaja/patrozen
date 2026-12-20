@@ -122,10 +122,14 @@ class LightDesignTest extends TestCase
         $images = $xpath->query('.//img', $hero->item(0));
         $this->assertSame(1, $images->length);
         $image = $images->item(0);
-        $this->assertSame(asset('images/banners/corporate-website-development.webp'), $image->getAttribute('src'));
+        $this->assertSame(asset('images/agency/hero-studio-960.webp'), $image->getAttribute('src'));
         $this->assertNotEmpty($image->getAttribute('alt'));
+        $this->assertStringContainsString('hero-studio-640.webp', $image->getAttribute('srcset'));
+        $this->assertStringContainsString('hero-studio-1536.webp', $image->getAttribute('srcset'));
+        $this->assertFileExists(public_path('images/agency/hero-studio-640.webp'));
+        $this->assertFileExists(public_path('images/agency/hero-studio-1536.webp'));
         $this->assertSame('high', $image->getAttribute('fetchpriority'));
-        $this->assertFileExists(public_path('images/banners/corporate-website-development.webp'));
+        $this->assertFileExists(public_path('images/agency/hero-studio-960.webp'));
         $this->assertSame(1, $xpath->query('//link[@rel="preload" and @as="image" and @fetchpriority="high"]')->length);
         $quote = $xpath->query('.//a[@data-open-lead]', $hero->item(0));
         $this->assertSame(1, $quote->length);
