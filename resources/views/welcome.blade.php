@@ -65,7 +65,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-19">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-20">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=10">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
@@ -79,6 +79,11 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <main id="main">
   <section class="pz-hero pz-hero-clean pz-hero-reference" id="top" aria-labelledby="pz-hero-title">
    <div class="shell pz-hero-reference-layout">
+    <div class="pz-hero-reference-visual">
+     <canvas class="pz-hero-space" data-pz-hero-space aria-hidden="true"></canvas>
+     <div class="pz-hero-particle-field"><canvas data-pz-hero-particles aria-hidden="true"></canvas></div>
+     <img class="pz-hero-support-image" src="{{ asset('images/agency/hero-support.webp') }}" alt="Illustration of a friendly customer support specialist with a headset and laptop" width="900" height="850" fetchpriority="high" decoding="async">
+    </div>
     <div class="pz-hero-reference-copy">
     <h1 id="pz-hero-title">
      <span class="pz-hero-reference-label">Website Development Company in Noida, India</span>
@@ -92,10 +97,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
      <a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="pz-hero-start">{{ auth()->check() ? 'Dashboard' : 'Get started' }}</a>
     </div>
     </div>
-    <div class="pz-hero-reference-visual" aria-hidden="true">
-     <canvas class="pz-hero-space" data-pz-hero-space aria-hidden="true"></canvas>
-     <div class="pz-hero-particle-field"><canvas data-pz-hero-particles aria-hidden="true"></canvas></div>
-    </div>
+
    </div>
    <div class="shell pz-hero-services">
     <ul class="pz-hero-clean-points" aria-label="Explore Patrozen services">
