@@ -47,21 +47,29 @@
             ],
         ],
     ];
+    $pzNavigation['collaboration'] = [
+        'label'=>'Business Collaboration','route'=>'contact','active'=>['contact','how-we-work'],'heading'=>'Start a project','intro'=>'',
+        'groups'=>[
+            ['title'=>'Start together','route'=>'contact','links'=>[['Start a project','contact'],['Request a consultation','contact'],['Discuss a budget','pricing'],['Our process','how-we-work']]],
+            ['title'=>'Work with us','route'=>'portfolio','links'=>[['Case studies','case-studies.index'],['Our portfolio','portfolio'],['Client feedback','testimonials'],['Meet our team','team.index'],['Partnership enquiry','contact']]],
+        ],
+    ];
+    $pzNavigation['company']['label'] = 'About Us';
+    $pzNavigation['resources']['label'] = 'Blogs';
+    $pzNavigation['work']['label'] = 'Portfolio';
+    $pzNavigation = collect(['services','collaboration','company','resources','industries','work'])->mapWithKeys(fn ($key) => [$key => $pzNavigation[$key]])->all();
 @endphp
 <header class="pz-global-header" id="patrozen-navigation" data-pz-navigation>
     <div class="pz-nav-width pz-nav-shell">
-        <a class="pz-nav-brand" href="{{ route('home') }}" aria-label="Patrozen home"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121"></a>
+        <a class="pz-nav-brand" href="{{ route('home') }}" aria-label="Patrozen home"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="620" height="121"></a>
         <button type="button" class="pz-nav-toggle" data-pz-nav-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
         <nav class="pz-main-nav" id="primary-navigation" aria-label="Primary navigation">
             <a class="pz-nav-link{{ request()->routeIs('home') ? ' is-current' : '' }}" href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
             @foreach($pzNavigation as $navKey=>$navEntry)
-                @if($navKey === 'resources')
-                    <a class="pz-nav-link{{ request()->routeIs('pricing') ? ' is-current' : '' }}" href="{{ route('pricing') }}" @if(request()->routeIs('pricing')) aria-current="page" @endif>Pricing</a>
-                @endif
                 <details class="pz-nav-group{{ request()->routeIs(...$navEntry['active']) ? ' is-current' : '' }}" data-pz-nav-group>
                     <summary aria-controls="pz-nav-{{ $navKey }}">{{ $navEntry['label'] }} <span class="pz-nav-chevron" aria-hidden="true"></span></summary>
                     <div class="pz-mega" id="pz-nav-{{ $navKey }}">
-                        <div class="pz-mega-header"><div><h2>{{ $navEntry['heading'] }}</h2><p>{{ $navEntry['intro'] }}</p></div><a class="pz-mega-all" href="{{ route($navEntry['route']) }}">Explore {{ strtolower($navEntry['label']) }}</a></div>
+                        <div class="pz-mega-header"><a class="pz-mega-all" href="{{ route($navEntry['route']) }}">Explore {{ strtolower($navEntry['label']) }}</a></div>
                         <div class="pz-mega-columns pz-mega-columns-{{ count($navEntry['groups']) }}">
                             @foreach($navEntry['groups'] as $navGroup)
                                 <section class="pz-mega-category">
@@ -76,16 +84,18 @@
                                 </section>
                             @endforeach
                         </div>
-                        <div class="pz-mega-footer"><a href="{{ route('contact') }}">Ask about {{ strtolower($navEntry['label']) }}</a></div>
+                        
                     </div>
                 </details>
             @endforeach
+            <a class="pz-nav-link{{ request()->routeIs('pricing') ? ' is-current' : '' }}" href="{{ route('pricing') }}">Pricing</a>
+            <a class="pz-nav-link{{ request()->routeIs('contact') ? ' is-current' : '' }}" href="{{ route('contact') }}">Contact</a>
             <div class="pz-mobile-nav-actions">
-                @auth <a href="{{ route('dashboard') }}">Dashboard</a> @else <a href="{{ route('login') }}">Client login</a> @endauth
+                @auth <a class="pz-nav-start" href="{{ route('dashboard') }}">Dashboard</a> @else <a href="{{ route('login') }}">Sign in</a><a class="pz-nav-start" href="{{ route('register') }}">Get started</a> @endauth
             </div>
         </nav>
         <div class="pz-nav-actions">
-            @auth <a class="pz-nav-login" href="{{ route('dashboard') }}">Dashboard</a> @else <a class="pz-nav-login" href="{{ route('login') }}">Client login</a> @endauth
+            @auth <a class="pz-nav-start" href="{{ route('dashboard') }}">Dashboard</a> @else <a class="pz-nav-login" href="{{ route('login') }}">Sign in</a><a class="pz-nav-start" href="{{ route('register') }}">Get started</a> @endauth
         </div>
     </div>
 </header>

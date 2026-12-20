@@ -26,7 +26,6 @@
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website development company in Noida, India offering website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.', 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
-<link rel="preload" as="image" href="{{ asset('images/agency/hero-studio-960.webp') }}" imagesrcset="{{ asset('images/agency/hero-studio-640.webp') }} 640w, {{ asset('images/agency/hero-studio-960.webp') }} 960w, {{ asset('images/agency/hero-studio-1536.webp') }} 1536w" imagesizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1400px) 48vw, 680px" fetchpriority="high">
 <link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=5">
 @php
     $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
@@ -66,9 +65,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-12">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-13">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=8">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=9">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
 @php $faqSchema=['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>collect($faqs)->map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]])->all()]; @endphp
 <script type="application/ld+json">{!! json_encode($faqSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
@@ -78,19 +77,25 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <button type="button" class="pz-motion-accessible" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button>
 @include('public.partials.navigation')
 <main id="main">
-  <section class="pz-hero pz-hero-clean" id="top" aria-labelledby="pz-hero-title">
-   <div class="shell pz-hero-clean-grid">
-    <div class="pz-hero-clean-copy">
-     <h1 id="pz-hero-title">Website Development Company in <em>Noida, India</em></h1>
-     <p class="pz-hero-clean-sub">Build a better digital business with custom websites, mobile apps, Shopify stores, CRM, AI automation and SEO.</p>
-     <div class="pz-hero-clean-actions">
-      <a href="{{ route('contact') }}" class="btn btn-primary" data-open-lead data-lead-purpose="Website development">Discuss your project</a>
-      <a href="{{ route('services.index') }}" class="btn btn-outline">View services</a>
-     </div>
+  <section class="pz-hero pz-hero-clean pz-hero-reference" id="top" aria-labelledby="pz-hero-title">
+   <canvas class="pz-hero-space" data-pz-hero-space aria-hidden="true"></canvas>
+   <div class="shell pz-hero-reference-copy">
+    <h1 id="pz-hero-title">
+     <span class="pz-hero-reference-label">Website Development Company in Noida, India</span>
+     Your business,<br>
+     <span class="pz-hero-reference-line">finally <span class="pz-hero-type-stage"><span class="pz-hero-type-size" aria-hidden="true">ready to grow.</span><span class="pz-hero-type" aria-hidden="true" data-pz-hero-words="in sync.|in focus.|in motion.|ready to grow.">in sync.<span class="pz-hero-cursor"></span></span><span class="sr-only">in sync.</span></span></span>
+    </h1>
+    <p class="pz-hero-reference-sub">Bring your website, client relationships, projects and business workflows into sync with custom software, mobile apps, ecommerce, AI automation and SEO.</p>
+    <div class="pz-hero-clean-actions">
+     <a href="{{ route('contact') }}" class="btn btn-primary" data-open-lead data-lead-purpose="Website development">Discuss your project <span aria-hidden="true">↗</span></a>
+     <a href="{{ route('services.index') }}" class="btn btn-outline">Explore services</a>
+     <a href="{{ auth()->check() ? route('dashboard') : route('register') }}" class="pz-hero-start">{{ auth()->check() ? 'Dashboard' : 'Get started' }}</a>
     </div>
-    <figure class="pz-hero-clean-visual">
-     <img src="{{ asset('images/agency/hero-studio-960.webp') }}" alt="Illustrative workspace with a responsive ecommerce design on a desktop monitor, laptop and phone" width="960" height="640" srcset="{{ asset('images/agency/hero-studio-640.webp') }} 640w, {{ asset('images/agency/hero-studio-960.webp') }} 960w, {{ asset('images/agency/hero-studio-1536.webp') }} 1536w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1400px) 48vw, 680px" fetchpriority="high" decoding="async">
-    </figure>
+    <div class="pz-hero-reference-proof"><strong>Built around your workflow</strong> <span>· Designed for everyday coordination</span></div>
+   </div>
+   <div class="shell pz-hero-particle-field">
+    <canvas data-pz-hero-particles aria-hidden="true"></canvas>
+    <span>Less friction · More focus · Better work</span>
    </div>
    <div class="shell pz-hero-services">
     <ul class="pz-hero-clean-points" aria-label="Explore Patrozen services">
@@ -308,6 +313,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <small class="chat-disclaimer">Messages processed by Google Gemini. AI can make mistakes. Don’t share sensitive information.</small>
 </section>
 <script defer src="{{ asset('js/public-navigation.js') }}?v=4"></script>
+<script defer src="{{ asset('js/patrozen-hero.js') }}?v=1"></script>
 <script type="module" src="{{ asset('js/homepage.js') }}?v=3"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
