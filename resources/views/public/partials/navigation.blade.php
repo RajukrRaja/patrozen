@@ -61,7 +61,7 @@
 @endphp
 <header class="pz-global-header" id="patrozen-navigation" data-pz-navigation>
     <div class="pz-nav-width pz-nav-shell">
-        <a class="pz-nav-brand" href="{{ route('home') }}" aria-label="Patrozen home"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="620" height="121"></a>
+        <a class="pz-nav-brand" href="{{ route('home') }}" aria-label="Patrozen home"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121"></a>
         <button type="button" class="pz-nav-toggle" data-pz-nav-toggle aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button>
         <nav class="pz-main-nav" id="primary-navigation" aria-label="Primary navigation">
             <a class="pz-nav-link{{ request()->routeIs('home') ? ' is-current' : '' }}" href="{{ route('home') }}" @if(request()->routeIs('home')) aria-current="page" @endif>Home</a>
