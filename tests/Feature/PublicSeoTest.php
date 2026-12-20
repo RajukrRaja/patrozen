@@ -32,7 +32,7 @@ class PublicSeoTest extends TestCase
 
     public function test_contact_page_and_submission(): void
     {
-        $this->get('/contact')->assertOk()->assertSee('Request a callback');
+        $this->get('/contact')->assertOk()->assertSee('Send project enquiry')->assertSee(route('instant-contact.store'));
         $this->postJson('/instant-contact', ['name' => 'Test Customer', 'phone' => '9876543210', 'service' => 'Technical SEO'])->assertOk();
         $this->assertDatabaseHas('leads', ['first_name' => 'Test Customer', 'capture_method' => 'website']);
     }
@@ -63,7 +63,12 @@ class PublicSeoTest extends TestCase
                 $paragraphs = collect($guide['sections'])->flatMap(fn ($section) => array_merge([$section['title']], $section['paragraphs']))->implode(' ');
                 $this->assertGreaterThanOrEqual(2000, count(preg_split('/\\s+/', trim($paragraphs))));
                 $this->assertFileExists(public_path('images/seo/' . $guide['group'] . '.webp'));
-                $this->get("/{$prefix}/{$slug}")->assertOk()->assertSee('How the work connects')->assertSee('Frequently asked questions')->assertSee('images/seo/' . $guide['group'] . '.webp');
+                $servicePhoto = 'images/agency/core-' . $slug . '.webp';
+                $hero = $prefix === 'services' && is_file(public_path($servicePhoto))
+                    ? $servicePhoto
+                    : 'images/seo/' . $guide['group'] . '.webp';
+                $this->assertFileExists(public_path($hero));
+                $this->get("/{$prefix}/{$slug}")->assertOk()->assertSee('How the work connects')->assertSee('Frequently asked questions')->assertSee($hero);
             }
         }
     }

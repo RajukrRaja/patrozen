@@ -32,7 +32,7 @@ class LightDesignTest extends TestCase
             ->assertDontSee('This demo form needs a Laravel endpoint');
 
         $this->get('/services')->assertOk()->assertSee('patrozen-logo-light.svg')->assertSee('Contact us');
-        $this->get('/contact')->assertOk()->assertSee('Request a callback')->assertSee('privacy policy');
+        $this->get('/contact')->assertOk()->assertSee('Send project enquiry')->assertSee('Privacy policy');
         $this->get('/login')->assertOk()->assertSee('patrozen-logo-light.svg');
         $this->get('/register')->assertOk()->assertSee('patrozen-logo-light.svg');
     }
