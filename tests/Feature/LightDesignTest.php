@@ -114,6 +114,8 @@ class LightDesignTest extends TestCase
             $this->assertSame(4, $xpath->query('//*[@id="pz-nav-services"]//*[contains(concat(" ", normalize-space(@class), " "), " pz-mega-category ")]')->length);
             $this->assertSame(1, $xpath->query('//*[@id="pz-nav-services"]//*[contains(concat(" ", normalize-space(@class), " "), " pz-mega-project-button ")]')->length);
             $this->assertSame(1, $xpath->query('//*[@id="pz-navigation-query" and @type="search"]')->length);
+            $this->assertSame(9, $xpath->query('//*[@id="primary-navigation"]//*[contains(concat(" ", normalize-space(@class), " "), " pz-nav-item-icon ")]')->length);
+            $this->assertSame(0, $xpath->query('//*[@id="primary-navigation"]//*[contains(concat(" ", normalize-space(@class), " "), " pz-nav-chevron ")]')->length);
             $this->assertGreaterThan(10, $xpath->query('//*[@data-pz-nav-results]//a')->length);
         }
         $this->assertStringContainsString('position:sticky', file_get_contents(public_path('css/patrozen-navigation.css')));
