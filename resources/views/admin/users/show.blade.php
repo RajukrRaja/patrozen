@@ -2,15 +2,12 @@
 @extends('layouts.admin')
 
 @section('title', 'User Details')
-@section('page-title', 'User Details')
-@section('page-subtitle', 'User Management')
 
 @section('content')
 <div class="space-y-6">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">User Details</h1>
-            <p class="mt-1 text-sm text-slate-500">View account profile and access information.</p>
         </div>
 
         <div class="flex flex-wrap gap-2">

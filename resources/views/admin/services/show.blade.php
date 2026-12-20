@@ -217,7 +217,6 @@
             </a>
 
             <h1 class="h3 fw-bold mt-2 mb-1">Service Details</h1>
-            <p class="muted mb-0">View service information and manage its pricing plans.</p>
         </div>
 
         <div class="action-group">

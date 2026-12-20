@@ -1,5 +1,5 @@
 <section class="ws-card crm-section">
-    <div class="crm-card-heading"><div><h2>Outstanding balances</h2><p>Unpaid sent invoices, by currency</p></div>
+    <div class="crm-card-heading"><div><h2>Outstanding balances</h2></div>
         <a class="crm-text-link" href="{{ auth()->user()->role === 'admin' ? route('admin.invoices.pending') : route('portal.invoices.index', ['status' => 'pending']) }}">View →</a>
     </div>
     <div class="crm-balance-list">

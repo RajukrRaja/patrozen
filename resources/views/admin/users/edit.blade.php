@@ -2,15 +2,12 @@
 @extends('layouts.admin')
 
 @section('title', 'Edit User')
-@section('page-title', 'Edit User')
-@section('page-subtitle', 'User Management')
 
 @section('content')
 <div class="mx-auto max-w-4xl space-y-6">
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">Edit User</h1>
-            <p class="mt-1 text-sm text-slate-500">Update account details for {{ $user->name }}.</p>
         </div>
         <a href="{{ url('/admin/users/'.$user->id) }}" class="inline-flex items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50">View User</a>
     </div>

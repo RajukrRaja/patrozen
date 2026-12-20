@@ -11,7 +11,6 @@
         <div>
             <a href="{{ route('admin.projects.show', $project) }}" class="pm-back">← {{ $project->name }}</a>
             <h1>Project Tasks</h1>
-            <p>Manage work, assignments and task progress.</p>
         </div>
         <a href="{{ route('admin.projects.tasks.create', $project) }}" class="pm-btn">+ Add Task</a>
     </div>

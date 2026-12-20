@@ -5,7 +5,6 @@
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
         <div>
             <h1 class="h3 mb-1">Services</h1>
-            <p class="text-muted mb-0">Manage your agency services.</p>
         </div>
         <a href="{{ route('admin.services.create') }}" class="btn btn-primary">Add Service</a>
     </div>

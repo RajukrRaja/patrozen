@@ -19,7 +19,8 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', $workspaceTitle) | Patrozen</title>
     <link rel="icon" href="{{ asset('favicon.ico') }}">
-    <script src="{{ asset('js/crm-theme.js') }}?v=1"></script>
+    <script src="{{ asset('js/crm-theme.js') }}?v=2"></script>
+    <script src="{{ asset('js/crm-appearance.js') }}?v=1"></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
@@ -29,6 +30,7 @@
     <link rel="stylesheet" href="{{ asset('css/patrozen-light.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/crm-workspace.css') }}?v=1">
     <link rel="stylesheet" href="{{ asset('css/crm-compact.css') }}?v=2">
+    <link rel="stylesheet" href="{{ asset('css/crm-polish.css') }}?v=1">
 </head>
 @php
     $workspaceUser = auth()->user();
@@ -45,12 +47,12 @@
         </div>
         <div class="crm-top-main">
             <div class="crm-top-left">
-                <a class="crm-home-label" href="{{ $workspaceHome }}">{{ $workspaceRole }} workspace</a>
+                <a class="crm-home-label" href="{{ $workspaceHome }}" aria-label="Dashboard" title="Dashboard"><i class="bi bi-house-door" aria-hidden="true"></i></a>
                 <i class="bi bi-chevron-right crm-crumb-divider" aria-hidden="true"></i>
                 <span class="crm-breadcrumb">@yield('title', $workspaceTitle)</span>
             </div>
             <div class="crm-top-actions">
-                <button type="button" class="crm-top-icon crm-nav-search-trigger" data-nav-search aria-label="Find a page"><i class="bi bi-search" aria-hidden="true"></i></button>
+                <button type="button" class="crm-top-icon crm-nav-search-trigger" data-nav-search aria-label="Find a page" aria-keyshortcuts="Control+K Meta+K" title="Find a page (Ctrl/Command + K)"><i class="bi bi-search" aria-hidden="true"></i></button>
                 @if($workspaceUser->role === 'admin')
                     <details class="crm-top-menu" data-top-menu>
                         <summary class="crm-quick-create"><i class="bi bi-plus-lg" aria-hidden="true"></i><span>Create</span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
@@ -62,6 +64,7 @@
                         </div>
                     </details>
                 @endif
+                @include('partials.workspace-appearance')
                 <button type="button" class="crm-top-icon crm-theme-switch" data-theme-toggle aria-label="Switch color theme"><i class="bi bi-moon-stars" aria-hidden="true"></i><span class="crm-sr-only" data-theme-label>Dark mode</span></button>
                 <span class="crm-top-divider"></span>
                 <details class="crm-top-menu crm-profile-menu" data-top-menu>
@@ -86,7 +89,7 @@
                 <div class="crm-nav-search">
                     <label for="crm-page-filter">Find a page</label>
                     <i class="bi bi-search" aria-hidden="true"></i>
-                    <input type="search" id="crm-page-filter" placeholder="Find a page…" autocomplete="off" data-nav-filter>
+                    <input type="search" id="crm-page-filter" placeholder="Search navigation…" autocomplete="off" data-nav-filter>
                 </div>
                 @include('partials.workspace-nav')
             </div>
@@ -115,8 +118,9 @@
     </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" defer></script>
     <script src="{{ asset('js/site-resilience.js') }}?v=2" defer></script>
-    <script src="{{ asset('js/crm-workspace.js') }}?v=2" defer></script>
+    <script src="{{ asset('js/crm-workspace.js') }}?v=3" defer></script>
     <noscript><style>.crm-compact .ws-sidebar{position:static!important;transform:none!important;visibility:visible!important;width:auto!important}.crm-compact .ws-shell{display:block!important;padding-top:0!important}.crm-compact .ws-main{margin:0!important}.crm-compact .crm-topbar{position:static!important}.crm-menu-toggle,.crm-nav-search,.crm-theme-switch,.crm-nav-search-trigger{display:none!important}</style></noscript>
+    <script src="{{ asset('js/crm-polish.js') }}?v=1" defer></script>
     @stack('scripts')
 </body>
 </html>

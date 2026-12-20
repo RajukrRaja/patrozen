@@ -10,7 +10,6 @@
     <div class="pm-heading">
         <div>
             <h1>Create Project</h1>
-            <p>Add a new project to your workspace.</p>
         </div>
         <a href="{{ route('admin.projects.index') }}" class="pm-btn light">Back</a>
     </div>

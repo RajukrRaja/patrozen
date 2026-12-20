@@ -8,7 +8,6 @@
     <div class="d-flex justify-content-between align-items-center mb-4">
         <div>
             <h2 class="mb-1">Invoice Management</h2>
-            <p class="text-muted mb-0">Manage your invoices and payments.</p>
         </div>
         <a href="{{ route('admin.invoices.create') }}" class="btn btn-primary">
             Create Invoice

@@ -1,10 +1,10 @@
 @extends('layouts.admin')
 @section('title', 'My account')
 @section('content')
-<header class="crm-page-heading"><div><h1>My account</h1><p>Manage your profile, email verification and password.</p></div></header>
+<header class="crm-page-heading"><div><h1>My account</h1></div></header>
 <div class="ws-grid">
     <section class="ws-card crm-section">
-        <div class="crm-card-heading"><div><h2>Profile</h2><p>Contact and company details</p></div></div>
+        <div class="crm-card-heading"><div><h2>Profile</h2></div></div>
         <form method="POST" action="{{ route('account.update') }}" class="ws-form">
             @csrf
             @method('PATCH')

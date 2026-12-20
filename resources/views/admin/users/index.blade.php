@@ -2,15 +2,12 @@
 @extends('layouts.admin')
 
 @section('title', 'All Users')
-@section('page-title', 'User Management')
-@section('page-subtitle', 'Master')
 
 @section('content')
 <div class="space-y-6">
     <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
             <h1 class="text-2xl font-bold tracking-tight text-slate-900">All Users</h1>
-            <p class="mt-1 text-sm text-slate-500">Manage user accounts, roles and account status.</p>
         </div>
         <a href="{{ url('/admin/users/create') }}" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700">
             <span class="mr-2 text-lg leading-none">+</span> Create User

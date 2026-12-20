@@ -8,7 +8,6 @@
 <div class="container-fluid py-4">
     <div class="mb-4">
         <h2>Edit Invoice {{ $invoice->invoice_number }}</h2>
-        <p class="text-muted mb-0">Update invoice details and items.</p>
     </div>
 
     <form action="{{ route('admin.invoices.update', $invoice) }}" method="POST">

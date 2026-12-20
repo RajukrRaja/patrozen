@@ -1,5 +1,5 @@
 <section class="ws-card crm-section crm-count-report" data-widget="{{ $widget }}">
-    <div class="crm-card-heading"><div><h2><i class="bi bi-{{ $icon }}" aria-hidden="true"></i> {{ $heading }}</h2><p>{{ $description }}</p></div><a class="crm-text-link" href="{{ $destination }}">View all <i class="bi bi-chevron-right" aria-hidden="true"></i></a></div>
+    <div class="crm-card-heading"><div><h2><i class="bi bi-{{ $icon }}" aria-hidden="true"></i> {{ $heading }}</h2></div><a class="crm-text-link" href="{{ $destination }}">View all <i class="bi bi-chevron-right" aria-hidden="true"></i></a></div>
     @php
         $reportTotal = array_sum($counts);
         $legendColors = ['#178b92', '#4b7acd', '#dba447', '#9277c5', '#50a585', '#c85c6d', '#8795ac'];

@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'My projects')
 @section('content')
-<header class="crm-page-heading"><div><h1>My projects</h1><p>Browse projects you own or have access to.</p></div>
+<header class="crm-page-heading"><div><h1>My projects</h1></div>
     <form class="crm-filter" method="GET">
         <label for="project-status">Status</label>
         <select id="project-status" name="status">

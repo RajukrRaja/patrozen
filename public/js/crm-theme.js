@@ -17,6 +17,7 @@
         });
         document.querySelectorAll('[data-theme-toggle]').forEach(button => {
             button.setAttribute('aria-pressed', String(value === 'dark'));
+            button.setAttribute('aria-label', value === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
         });
     }
 
@@ -27,6 +28,7 @@
         document.querySelectorAll('[data-theme-toggle]').forEach(button => {
             button.addEventListener('click', () => {
                 const next = root.dataset.crmTheme === 'dark' ? 'light' : 'dark';
+                preferred = next;
                 apply(next);
                 try {
                     localStorage.setItem('patrozen-crm-theme', next);
@@ -34,4 +36,16 @@
             });
         });
     });
+
+    if (typeof matchMedia === 'function') {
+        const media = matchMedia('(prefers-color-scheme: dark)');
+        media.addEventListener('change', event => {
+            if (preferred !== 'light' && preferred !== 'dark') apply(event.matches ? 'dark' : 'light');
+        });
+        window.addEventListener('storage', event => {
+            if (event.key !== 'patrozen-crm-theme' && event.key !== null) return;
+            preferred = event.key === null ? null : event.newValue;
+            apply(preferred === 'light' || preferred === 'dark' ? preferred : media.matches ? 'dark' : 'light');
+        });
+    }
 })();

@@ -2,7 +2,7 @@
 @section('title','Blog management')
 @section('page-title','Blog management')
 @section('content')
-<div class="ws-intro"><div><h2>Manage articles</h2><p>Create, schedule and optimize original resources.</p></div><a class="ws-btn" href="{{ route('admin.blog.create') }}">New article</a></div>
+<div class="ws-intro"><div><h2>Manage articles</h2></div><a class="ws-btn" href="{{ route('admin.blog.create') }}">New article</a></div>
 <div class="ws-metrics">@foreach($counts as $label=>$count)<section class="ws-card ws-metric"><span>{{ $label }}</span><strong>{{ $count }}</strong></section>@endforeach</div>
 <section class="ws-card"><form method="GET" action="{{ route('admin.blog.index') }}" class="ws-actions">
 <label for="article-search">Search</label><input id="article-search" name="q" value="{{ request('q') }}" placeholder="Title, slug or keyword" class="form-control" style="max-width:280px">

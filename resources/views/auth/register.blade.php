@@ -1,7 +1,7 @@
 @extends('layouts.auth')
 @section('title', 'Create your account')
 @section('content')
-    <div class="crm-auth-heading"><h1 id="auth-heading">Create your account</h1><p>Set up your client workspace to follow your projects and invoices.</p></div>
+    <div class="crm-auth-heading"><h1 id="auth-heading">Create your account</h1></div>
     @include('partials.auth.errors')
     <form method="POST" action="{{ route('register') }}" class="crm-auth-form">
         @csrf

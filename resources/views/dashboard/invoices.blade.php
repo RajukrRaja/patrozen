@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'My invoices')
 @section('content')
-<header class="crm-page-heading"><div><h1>My invoices</h1><p>View your verified billing records.</p></div>
+<header class="crm-page-heading"><div><h1>My invoices</h1></div>
     @if($user->hasVerifiedEmail())
         <form class="crm-filter" method="GET">
             <label for="invoice-status">Status</label>

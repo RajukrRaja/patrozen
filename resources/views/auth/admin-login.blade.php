@@ -1,9 +1,7 @@
 @extends('layouts.auth')
 @section('title', 'Administrator sign-in')
-@section('visual-title', 'Manage your business from one place.')
-@section('visual-copy', 'Coordinate customer relationships, delivery and invoicing in the Patrozen CRM.')
 @section('content')
-    <div class="crm-auth-heading"><h1 id="auth-heading">Administrator sign-in</h1><p>Access your authorized management workspace.</p></div>
+    <div class="crm-auth-heading"><h1 id="auth-heading">Administrator sign-in</h1></div>
     @if($signedIn)
         <div class="crm-auth-notice" role="status">You are signed in to another account. Sign out before attempting administrator access.</div>
         <form method="POST" action="{{ route('logout') }}" class="crm-auth-form">

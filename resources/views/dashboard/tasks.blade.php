@@ -1,7 +1,7 @@
 @extends('layouts.admin')
 @section('title', 'Tasks')
 @section('content')
-<header class="crm-page-heading"><div><h1>Tasks</h1><p>Manage work across all projects</p></div><a class="ws-btn secondary" href="{{ route('admin.projects.index') }}"><i class="bi bi-folder" aria-hidden="true"></i> Projects</a></header>
+<header class="crm-page-heading"><div><h1>Tasks</h1></div><a class="ws-btn secondary" href="{{ route('admin.projects.index') }}"><i class="bi bi-folder" aria-hidden="true"></i> Projects</a></header>
 <section class="ws-card crm-section">
     <form class="crm-task-filter" method="GET" action="{{ route('admin.tasks.index') }}">
         <label class="crm-sr-only" for="task-search">Search tasks</label><input type="search" id="task-search" name="search" value="{{ $search }}" placeholder="Search task, code or project…" maxlength="150">

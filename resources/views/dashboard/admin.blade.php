@@ -2,7 +2,7 @@
 @section('title', 'Business overview')
 @section('content')
 <header class="crm-page-heading crm-dashboard-heading">
-    <div><h1>Business overview</h1><p>{{ now()->format('D, d M Y') }} · Welcome back, {{ $user->name }}</p></div>
+    <div><h1>Business overview</h1><p>{{ now()->format('D, d M Y') }}</p></div>
     <div class="crm-dashboard-actions">
         @include('partials.workspace-report-filter')
         <details class="crm-top-menu crm-widget-menu" data-top-menu data-widget-settings>
@@ -24,9 +24,9 @@
         @include('partials.workspace-pipeline')
     </div>
     <div class="crm-report-grid crm-widget-row">
-        @include('partials.workspace-count-report', ['widget' => 'invoice-status', 'icon' => 'receipt', 'heading' => 'Invoice overview', 'description' => 'Current document status', 'counts' => $invoiceStatuses, 'destination' => route('admin.invoices.index')])
-        @include('partials.workspace-count-report', ['widget' => 'project-status', 'icon' => 'folder2-open', 'heading' => 'Projects overview', 'description' => 'Current delivery status', 'counts' => $projectStatuses, 'destination' => route('admin.projects.index')])
-        @include('partials.workspace-count-report', ['widget' => 'task-status', 'icon' => 'list-check', 'heading' => 'Tasks overview', 'description' => 'Current work status', 'counts' => $taskStatuses, 'destination' => route('admin.tasks.index')])
+        @include('partials.workspace-count-report', ['widget' => 'invoice-status', 'icon' => 'receipt', 'heading' => 'Invoice overview', 'counts' => $invoiceStatuses, 'destination' => route('admin.invoices.index')])
+        @include('partials.workspace-count-report', ['widget' => 'project-status', 'icon' => 'folder2-open', 'heading' => 'Projects overview', 'counts' => $projectStatuses, 'destination' => route('admin.projects.index')])
+        @include('partials.workspace-count-report', ['widget' => 'task-status', 'icon' => 'list-check', 'heading' => 'Tasks overview', 'counts' => $taskStatuses, 'destination' => route('admin.tasks.index')])
     </div>
     <div class="crm-main-grid crm-widget-row">
         @include('partials.workspace-lead-report')
@@ -57,7 +57,7 @@
     </div>
     <div class="crm-main-grid crm-widget-row">
         <section class="ws-card crm-section" data-widget="leads">
-            <div class="crm-card-heading"><div><h2><i class="bi bi-people" aria-hidden="true"></i> Recent leads</h2><p>Latest customer enquiries</p></div><a class="crm-text-link" href="{{ route('admin.leads.index') }}">View all <i class="bi bi-chevron-right" aria-hidden="true"></i></a></div>
+            <div class="crm-card-heading"><div><h2><i class="bi bi-people" aria-hidden="true"></i> Recent leads</h2></div><a class="crm-text-link" href="{{ route('admin.leads.index') }}">View all <i class="bi bi-chevron-right" aria-hidden="true"></i></a></div>
             <div class="ws-table"><table><thead><tr><th>Contact</th><th>Stage</th><th>Created</th></tr></thead><tbody>
                 @forelse($leads as $lead)
                     <tr><td><a href="{{ route('admin.leads.show', $lead) }}">{{ trim($lead->first_name.' '.$lead->last_name) ?: 'View lead' }}</a><small>{{ $lead->company_name ?: '—' }}</small></td><td>{{ $lead->status?->name ?? 'Unassigned' }}</td><td>{{ $lead->created_at?->format('d M Y') ?? '—' }}</td></tr>

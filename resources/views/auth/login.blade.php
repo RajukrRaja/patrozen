@@ -1,7 +1,7 @@
 @extends('layouts.auth')
 @section('title', 'Sign in')
 @section('content')
-    <div class="crm-auth-heading"><h1 id="auth-heading">Welcome back</h1><p>Sign in to your Patrozen workspace.</p></div>
+    <div class="crm-auth-heading"><h1 id="auth-heading">Sign in</h1></div>
     @include('partials.auth.errors')
     <form method="POST" action="{{ route('login') }}" class="crm-auth-form">
         @csrf

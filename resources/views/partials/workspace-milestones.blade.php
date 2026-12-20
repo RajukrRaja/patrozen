@@ -1,5 +1,5 @@
 <section class="ws-card crm-section">
-    <div class="crm-card-heading"><div><h2>Milestones</h2><p>Open milestones and upcoming target dates</p></div></div>
+    <div class="crm-card-heading"><div><h2>Milestones</h2></div></div>
     <div class="crm-timeline">
         @forelse($milestones as $milestone)
             <a class="crm-timeline-row" href="{{ route('portal.projects.show', $milestone->project) }}">

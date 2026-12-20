@@ -1,6 +1,6 @@
 <section class="ws-card crm-section">
     <div class="crm-card-heading">
-        <div><h2>Invoices</h2><p>Billing history and payment status</p></div>
+        <div><h2>Invoices</h2></div>
         @unless(request()->routeIs('portal.invoices.index'))
             <a class="crm-text-link" href="{{ route(auth()->user()->role === 'admin' ? 'admin.invoices.index' : 'portal.invoices.index') }}">View all →</a>
         @endunless

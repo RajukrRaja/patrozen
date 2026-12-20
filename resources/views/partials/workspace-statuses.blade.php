@@ -1,5 +1,5 @@
 <section class="ws-card crm-section">
-    <div class="crm-card-heading"><div><h2>Project distribution</h2><p>Current projects by status</p></div></div>
+    <div class="crm-card-heading"><div><h2>Project distribution</h2></div></div>
     @php($statusTotal = array_sum($projectStatuses))
     <div class="crm-distribution">
         <div class="crm-distribution-total"><strong>{{ number_format($statusTotal) }}</strong><span>Total projects</span></div>

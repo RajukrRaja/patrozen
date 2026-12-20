@@ -10,7 +10,6 @@
     <div class="pm-heading">
         <div>
             <h1>Projects</h1>
-            <p>Manage projects, budgets, timelines and delivery.</p>
         </div>
         <a href="{{ route('admin.projects.create') }}" class="pm-btn">
             + Create Project

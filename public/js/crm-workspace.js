@@ -50,13 +50,36 @@
     if (filter && searchTrigger) {
         searchTrigger.addEventListener('click', () => {
             setNavigation(true, true);
-            filter.focus();
+            sidebar.scrollTop = 0;
+            filter.focus({ preventScroll: true });
             filter.select();
+        });
+
+        document.addEventListener('keydown', event => {
+            if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+                event.preventDefault();
+                searchTrigger.click();
+            }
+        });
+
+        filter.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && filter.value) {
+                event.stopPropagation();
+                filter.value = '';
+                filter.dispatchEvent(new Event('input'));
+            } else if (event.key === 'ArrowDown') {
+                const first = Array.from(sidebar.querySelectorAll('[data-nav-link]')).find(link => !link.hidden && link.getClientRects().length);
+                if (first) {
+                    event.preventDefault();
+                    first.focus();
+                }
+            }
         });
     }
 
     const groups = Array.from(document.querySelectorAll('details[data-nav-group]'));
-    const openState = read('groups', {});
+    const savedGroups = read('groups', {});
+    const openState = savedGroups && typeof savedGroups === 'object' && !Array.isArray(savedGroups) ? savedGroups : {};
     groups.forEach(group => {
         if (group.hasAttribute('data-nav-active') || openState[group.dataset.navKey]) group.open = true;
         group.addEventListener('toggle', () => {
@@ -126,7 +149,8 @@
     if (settings) {
         const choices = Array.from(settings.querySelectorAll('[data-widget-choice]'));
         const widgets = Array.from(document.querySelectorAll('[data-widget]'));
-        let state = read('widgets', {});
+        const savedWidgets = read('widgets', {});
+        let state = savedWidgets && typeof savedWidgets === 'object' && !Array.isArray(savedWidgets) ? savedWidgets : {};
 
         function updateWidgets() {
             widgets.forEach(widget => {

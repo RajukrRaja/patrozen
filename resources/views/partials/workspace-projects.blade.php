@@ -1,6 +1,6 @@
 <section class="ws-card crm-section">
     <div class="crm-card-heading">
-        <div><h2>{{ $projectHeading ?? 'Projects' }}</h2><p>Delivery status and target dates</p></div>
+        <div><h2>{{ $projectHeading ?? 'Projects' }}</h2></div>
         @unless(request()->routeIs('portal.projects.index'))
             <a class="crm-text-link" href="{{ route(auth()->user()->role === 'admin' ? 'admin.projects.index' : 'portal.projects.index') }}">View all →</a>
         @endunless

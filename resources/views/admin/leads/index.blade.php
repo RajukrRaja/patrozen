@@ -12,7 +12,6 @@
 
             <h2 class="mb-1">Lead Management</h2>
 
-            <p class="text-muted mb-0">Manage leads, bulk actions, imports, exports and follow-ups.</p>
 
         </div>
 

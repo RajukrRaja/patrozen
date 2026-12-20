@@ -10,7 +10,6 @@
                 Services
             </a>
             <h1 class="h3 fw-bold mt-2 mb-0">Edit Service</h1>
-            <p class="text-muted mb-0 mt-1">Update service details and thumbnail image.</p>
         </div>
 
         <a href="{{ route('admin.services.show', $service) }}" class="btn btn-outline-secondary">

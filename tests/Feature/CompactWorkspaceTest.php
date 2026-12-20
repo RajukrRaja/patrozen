@@ -86,7 +86,9 @@ class CompactWorkspaceTest extends TestCase
         $this->actingAs($admin)->get(route('admin.dashboard'))
             ->assertOk()->assertViewHas('openTaskCount', 1)->assertViewHas('overdueTasks', 1)
             ->assertViewHas('wonLeads', 1)->assertViewHas('leadSources', fn ($sources) => $sources->contains(fn ($item) => $item['name'] === 'Partner referral' && $item['total'] === 1))
-            ->assertSee('Task deadlines')->assertSee('data-widget-settings', false);
+            ->assertSee('Task deadlines')->assertSee('data-widget-settings', false)
+            ->assertSee('data-appearance-panel', false)->assertSee('crm-polish.css')
+            ->assertSee('data-appearance-choice', false)->assertDontSee('Live stage distribution');
 
         $this->get(route('admin.tasks.index', ['status' => 'overdue']))
             ->assertOk()->assertSee('Past due task')->assertDontSee('Finished task');
