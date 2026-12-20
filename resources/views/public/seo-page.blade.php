@@ -41,7 +41,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
 <link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-7">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=4">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=5">
 </head>
 <body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
 <a class="pz-nav-skip" href="#main">Skip to content</a>

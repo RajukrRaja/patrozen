@@ -74,6 +74,23 @@ class LightDesignTest extends TestCase
         $this->assertStringContainsString('prefers-reduced-motion', file_get_contents(public_path('css/aos-presets.css')));
     }
 
+    public function test_homepage_omits_removed_home_sections_and_header_buttons(): void
+    {
+        $response = $this->get('/')->assertOk();
+        $document = new \DOMDocument();
+        $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+        $xpath = new \DOMXPath($document);
+        $this->assertSame(0, $xpath->query('//*[@id="industries" or @id="launch-checklist"]')->length);
+        foreach (['capability-strip', 'pz-service-marquee', 'pz-utility-actions', 'pz-nav-cta'] as $class) {
+            $this->assertSame(0, $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " '.$class.' ")]')->length);
+        }
+        $this->assertSame(5, $xpath->query('//*[@data-pz-hero-slide]')->length);
+        $this->assertSame(1, $xpath->query('//*[@id="project-quote"]')->length);
+        $this->assertSame(1, $xpath->query('//*[@data-pz-motion-toggle and contains(concat(" ", normalize-space(@class), " "), " pz-motion-accessible ")]')->length);
+        $this->get('/industries/retail-ecommerce')->assertOk();
+        $this->get('/blog/website-launch-checklist')->assertOk();
+    }
+
     public function test_homepage_uses_five_distinct_compact_webp_banners(): void
     {
         $response = $this->get('/')->assertOk();

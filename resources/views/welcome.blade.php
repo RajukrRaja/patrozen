@@ -25,7 +25,7 @@
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
 <script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
-<link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=4">
+<link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=5">
 @php
     $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
     $googleAdsId = trim((string) config('services.google_ads.conversion_id'));
@@ -66,9 +66,10 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
 <link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-7">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=4"></head>
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=5"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
+<button type="button" class="pz-motion-accessible" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button>
 @include('public.partials.navigation')
 <main id="main">
   <section class="pz-hero pz-motion-scene" id="top"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>
@@ -97,14 +98,6 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   </div>
  </div>
  </section>
-  <div class="capability-strip"><div class="shell capability-inner">
-    <a href="{{ route('services.show','website-development') }}">Websites &amp; apps</a>
-    <a href="{{ route('services.show','ecommerce-development') }}">Ecommerce</a>
-    <a href="{{ route('services.show','workflow-automation') }}">Automation &amp; AI</a>
-    <a href="{{ route('services.show','seo-services') }}">SEO &amp; marketing</a>
-  </div></div>
-  <div class="pz-service-marquee pz-marquee" data-pz-marquee aria-label="Service specialties"><div class="pz-marquee-track">@for($repeat=0;$repeat<2;$repeat++)<div class="pz-marquee-group" @if($repeat) aria-hidden="true" @endif>@foreach(['Website development','Mobile application development','Shopify','WordPress','Laravel','CRM software','AI integration','Technical SEO','Digital marketing'] as $term)<span>{{ $term }}</span>@endforeach</div>@endfor</div></div>
-
   <section class="shell pz-discovery" id="solution-finder">
  <div class="pz-center"><h2>Explore <em>our development services</em></h2><p>Choose a capability to discover the right solution.</p></div>
  <div class="pz-filter" data-pz-filter="solution-panels" hidden aria-label="Development service categories">@foreach($offerings as $offering)<button type="button" data-value="{{ $offering['image'] }}" aria-pressed="false"><span aria-hidden="true">{{ ['development'=>'⌘','commerce'=>'◈','automation'=>'✦','marketing'=>'◎'][$offering['image']] }}</span>{{ ['development'=>'Web & apps','commerce'=>'Ecommerce','automation'=>'Automation & AI','marketing'=>'Digital marketing'][$offering['image']] }}</button>@endforeach</div>
@@ -168,15 +161,6 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
         <li><span class="step">03</span><div><h3>Build &amp; validate</h3><p>Develop the solution, test key workflows and review its usability with you.</p></div></li>
         <li><span class="step">04</span><div><h3>Launch &amp; support</h3><p>Prepare for release, hand over the work and agree on ongoing support.</p></div></li>
       </ol>
-    </div>
-  </section>
-
-  <section class="section shell" id="industries">
-    <div class="section-heading"><div><p class="eyebrow">Industries</p><h2>Designed for real<br>business needs.</h2></div><p>Whether you're selling products, delivering services or training people, we shape the solution around your team.</p></div>
-    <div class="industry-list pz-industries">
-      @foreach(['retail-ecommerce'=>['Retail & ecommerce','Product discovery, checkout and order workflows.'],'professional-services'=>['Professional services','Enquiries, clients, projects and delivery.'],'education'=>['Education & training','Learning experiences and administrative systems.'],'small-business'=>['Small businesses','Connected tools, customer acquisition and everyday operations.']] as $slug => $industry)
-      <a href="{{ route('industries.show',$slug) }}"><span class="pz-industry-icon" aria-hidden="true">{{ ['retail-ecommerce'=>'◈','professional-services'=>'✦','education'=>'▤','small-business'=>'⌘'][$slug] }}</span><strong>{{ $industry[0] }}</strong><span>{{ $industry[1] }}</span></a>
-      @endforeach
     </div>
   </section>
 

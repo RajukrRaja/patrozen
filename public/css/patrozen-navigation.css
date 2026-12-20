@@ -198,3 +198,6 @@
 @media(max-width:820px){.pz-nav-utility .pz-utility-layout{flex-wrap:wrap;justify-content:space-between;gap:6px 12px;padding-block:7px}.pz-utility-announcement{flex:1 0 100%;justify-content:center;gap:7px}.pz-utility-socials{flex:0 1 auto;justify-content:flex-start}.pz-utility-actions{flex:1 1 auto}.pz-nav-utility .pz-social-button{width:34px;height:34px}}
 @media(max-width:480px){.pz-nav-width{width:calc(100% - 24px)}.pz-nav-utility .pz-utility-layout{gap:5px 8px}.pz-utility-announcement{font-size:11px;white-space:normal}.pz-nav-utility .pz-utility-planner{font-size:11px;padding:4px 6px}.pz-utility-socials{gap:4px}.pz-nav-utility .pz-social-button{width:30px;height:32px;border-radius:6px}.pz-social-button svg{width:17px;height:17px}.pz-utility-actions{gap:4px}.pz-utility-motion{font-size:10px;padding:5px}.pz-nav-utility .pz-utility-search{padding:5px 7px;min-width:34px}.pz-utility-search span{display:none}}
 @media(prefers-reduced-motion:reduce){.pz-nav-utility .pz-social-button,.pz-main-nav>.pz-nav-link,.pz-nav-group>summary,.patrozen-public .pz-nav-cta{transition:none}}
+
+/* Simplified utility row: announcement and social links only. */
+@media(max-width:820px){.pz-nav-utility .pz-utility-layout{justify-content:center}.pz-nav-utility .pz-utility-socials{justify-content:center}}

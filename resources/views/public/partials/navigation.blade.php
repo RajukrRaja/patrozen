@@ -87,10 +87,6 @@
                     @if($socialHref)</a>@else</span>@endif
                 @endforeach
             </div>
-            <div class="pz-utility-actions">
-                @if(request()->routeIs('home'))<button type="button" class="pz-utility-motion" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button>@endif
-                <a class="pz-utility-search" href="{{ route('home') }}#service-directory" aria-label="Find a service"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Find a service</span></a>
-            </div>
         </div>
     </div>
     <div class="pz-nav-width pz-nav-shell">
@@ -127,12 +123,10 @@
             @endforeach
             <div class="pz-mobile-nav-actions">
                 @auth <a href="{{ route('dashboard') }}">Dashboard</a> @else <a href="{{ route('login') }}">Client login</a> @endauth
-                <a class="pz-nav-cta" href="{{ route('contact') }}" @if(request()->routeIs('home')) data-open-lead @endif>Let's talk</a>
             </div>
         </nav>
         <div class="pz-nav-actions">
             @auth <a class="pz-nav-login" href="{{ route('dashboard') }}">Dashboard</a> @else <a class="pz-nav-login" href="{{ route('login') }}">Client login</a> @endauth
-            <a class="pz-nav-cta" href="{{ route('contact') }}" @if(request()->routeIs('home')) data-open-lead @endif>Let's talk</a>
         </div>
     </div>
 </header>
