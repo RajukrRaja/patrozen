@@ -23,7 +23,26 @@ Use `npm run dev` for frontend development and `php artisan test` for the regres
 
 Keep the real `.env` outside version control. Configure database access, SMTP, application URL, and cache/session/queue stores for your environment. For production, set `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://patrozen.com`, and secure session cookies. Serve only the `public/` directory and ensure `storage/` and `bootstrap/cache/` are writable by the application user.
 
-The assistant uses `AI_CHAT_API_URL` (HTTPS), `AI_CHAT_TIMEOUT`, and `AI_CHAT_CONNECT_TIMEOUT`. Both chat routes return the same JSON response and share rate limits. Only active services and pricing plans are included in its bounded public catalog.
+The assistant uses the Google Gemini Developer API directly. Both chat routes return the same JSON response and share rate limits. Only active services and pricing plans are included in its bounded public catalog.
+
+Add the following settings to your local or production .env (never commit a real key):
+
+```dotenv
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-3.5-flash-lite
+GEMINI_MAX_OUTPUT_TOKENS=1024
+AI_CHAT_TIMEOUT=30
+AI_CHAT_CONNECT_TIMEOUT=5
+```
+
+Generate an API key in Google AI Studio and set GEMINI_API_KEY in the server environment. The key is sent only in an HTTPS header to Google's fixed API host. The old AI_CHAT_API_URL setting is no longer used. Rebuild the Laravel configuration cache after changing the environment:
+
+```bash
+php artisan config:clear
+php artisan config:cache
+```
+
+The chatbot returns an unavailable response until a key is configured. Set the production key before deploying this revision, test a real enquiry after deployment, and revoke any previously exposed key.
 
 CSV lead imports accept up to 10 MB and process the first 10,000 data rows; split larger files before importing. Spreadsheet-sensitive exported text is prefixed with an apostrophe for safety. Lead listings are capped at 500 per page; CSV export uses the same filters.
 

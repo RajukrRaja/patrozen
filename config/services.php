@@ -30,21 +30,12 @@ return [
         ],
     ],
 
-    /*
-    |--------------------------------------------------------------------------
-    | Patrozen AI Chat Service
-    |--------------------------------------------------------------------------
-    */
-
-    'ai_chat' => [
-        'url' => env(
-            'AI_CHAT_API_URL',
-            'https://vaionex19.com/api/chat'
-        ),
-
+    'gemini' => [
+        'key' => env('GEMINI_API_KEY'),
+        'model' => env('GEMINI_MODEL', 'gemini-3.5-flash-lite'),
         'timeout' => (int) env('AI_CHAT_TIMEOUT', 30),
-
         'connect_timeout' => (int) env('AI_CHAT_CONNECT_TIMEOUT', 5),
+        'max_output_tokens' => (int) env('GEMINI_MAX_OUTPUT_TOKENS', 1024),
     ],
 
 ];

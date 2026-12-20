@@ -56,7 +56,7 @@
     form.setAttribute('aria-busy', 'true');
     addMessage('user', content);
     const loading = addMessage('assistant', 'Thinking…');
-    const requestMessages = [...history.slice(-5), {role:'user', content}];
+    const requestMessages = [...history.slice(-4), {role:'user', content}];
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 50000);
     try {

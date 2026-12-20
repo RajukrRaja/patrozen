@@ -290,7 +290,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <button class="chat-fab" id="panChatFab" aria-controls="panChatPanel" aria-expanded="false" type="button"><span class="chat-icon" aria-hidden="true"></span> Chat with us</button>
 <section class="chat-panel" id="panChatPanel" aria-hidden="true" role="dialog" aria-label="Patrozen AI assistant" data-endpoint="{{ route('ai.chat') }}">
   <header><div><strong>Patrozen AI</strong><small>Ask about our services</small></div><button class="close-button" id="panChatClose" type="button" aria-label="Close chat">×</button></header>
-  <div id="panChatMessages" role="log" aria-live="polite"><p class="chat-message assistant">Hi! How can we help with your website, software, automation or marketing project?</p></div>
+  <div id="panChatMessages" role="log" aria-live="polite"><p class="chat-message assistant">Hi! How can we help with your website, software, automation or marketing project? Messages are processed by Google Gemini. Please don’t share passwords, payment details or confidential information.</p></div>
   <form id="panChatForm"><label class="sr-only" for="panChatInput">Your message</label><textarea id="panChatInput" rows="2" maxlength="4000" required placeholder="Type your message…"></textarea><button class="btn btn-primary" type="submit" id="panChatSend">Send</button></form>
   <small class="chat-disclaimer">AI may make mistakes. Please don't share sensitive information.</small>
 </section>
