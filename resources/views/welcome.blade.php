@@ -64,9 +64,9 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-8">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-9">
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=5"></head>
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=6"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
 <button type="button" class="pz-motion-accessible" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button>
@@ -257,7 +257,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </main>
 <footer class="home-footer"><div class="shell">
   <div class="footer-grid">
-    <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch</a></div>
+    <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch</a>@include('public.partials.social-links')</div>
     @foreach([
       'Explore services'=>['services.index'=>'All services','service-categories.index'=>'Service categories','industries.index'=>'Industries','pricing'=>'Pricing & plans','how-we-work'=>'How we work'],
       'About Patrozen'=>['about'=>'About us','portfolio'=>'Portfolio','case-studies.index'=>'Case studies','team.index'=>'Our team','testimonials'=>'Testimonials','careers'=>'Careers'],

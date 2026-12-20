@@ -81,7 +81,7 @@ class LightDesignTest extends TestCase
         $document->loadHTML($response->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
         $xpath = new \DOMXPath($document);
         $this->assertSame(0, $xpath->query('//*[@id="industries" or @id="launch-checklist"]')->length);
-        foreach (['capability-strip', 'pz-service-marquee', 'pz-utility-actions', 'pz-nav-cta'] as $class) {
+        foreach (['capability-strip', 'pz-service-marquee', 'pz-nav-utility', 'pz-utility-actions', 'pz-nav-cta'] as $class) {
             $this->assertSame(0, $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " '.$class.' ")]')->length);
         }
         $this->assertSame(5, $xpath->query('//*[@data-pz-hero-slide]')->length);
@@ -89,6 +89,20 @@ class LightDesignTest extends TestCase
         $this->assertSame(1, $xpath->query('//*[@data-pz-motion-toggle and contains(concat(" ", normalize-space(@class), " "), " pz-motion-accessible ")]')->length);
         $this->get('/industries/retail-ecommerce')->assertOk();
         $this->get('/blog/website-launch-checklist')->assertOk();
+    }
+
+    public function test_social_links_are_in_footer_and_not_in_the_header(): void
+    {
+        config(['patrozen-navigation.social.instagram' => 'https://example.com/instagram-test']);
+        foreach (['/', '/services'] as $path) {
+            $document = new \DOMDocument();
+            $document->loadHTML($this->get($path)->assertOk()->getContent(), LIBXML_NOERROR | LIBXML_NOWARNING);
+            $xpath = new \DOMXPath($document);
+            $this->assertSame(0, $xpath->query('//header//*[contains(concat(" ", normalize-space(@class), " "), " pz-social-button ")]')->length);
+            $this->assertSame(0, $xpath->query('//*[contains(concat(" ", normalize-space(@class), " "), " pz-nav-utility ")]')->length);
+            $this->assertGreaterThanOrEqual(4, $xpath->query('//footer//*[contains(concat(" ", normalize-space(@class), " "), " pz-social-button ")]')->length);
+            $this->assertSame(1, $xpath->query('//footer//a[@href="https://example.com/instagram-test"]')->length);
+        }
     }
 
     public function test_homepage_uses_five_distinct_compact_webp_banners(): void
