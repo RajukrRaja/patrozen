@@ -42,6 +42,37 @@ class LightDesignTest extends TestCase
         $this->get('/register')->assertOk()->assertSee('patrozen-logo-light.svg');
     }
 
+    public function test_public_scroll_motion_uses_aos_with_one_hundred_distinct_profiles(): void
+    {
+        foreach (['/', '/services', '/contact'] as $path) {
+            $this->get($path)->assertOk()
+                ->assertSee('vendor/aos/aos.js', false)
+                ->assertSee('css/aos-presets.css', false)
+                ->assertSee('js/agency-motion.js', false)
+                ->assertDontSee('vendor/gsap/', false)
+                ->assertDontSee('agency-gsap.js', false);
+        }
+
+        $this->assertFileDoesNotExist(public_path('js/agency-gsap.js'));
+        $this->assertDirectoryDoesNotExist(public_path('vendor/gsap'));
+
+        $controller = file_get_contents(public_path('js/agency-motion.js'));
+        $this->assertSame(1, preg_match('/const presets = (\[[\s\S]*?\]);/', $controller, $matches));
+        $presets = json_decode($matches[1], true, 512, JSON_THROW_ON_ERROR);
+        $this->assertCount(100, $presets);
+        $this->assertCount(100, array_unique(array_column($presets, 'name')));
+        $signatures = array_map(static function (array $preset): string {
+            unset($preset['name']);
+            return json_encode($preset, JSON_THROW_ON_ERROR);
+        }, $presets);
+        $this->assertCount(100, array_unique($signatures));
+        $this->assertStringContainsString('AOS.init(', $controller);
+        $this->assertStringNotContainsString('window.gsap', $controller);
+        $this->assertStringNotContainsString('window.gsap', file_get_contents(public_path('js/agency-public.js')));
+        $this->assertStringNotContainsString('window.Flip', file_get_contents(public_path('js/agency-public.js')));
+        $this->assertStringContainsString('prefers-reduced-motion', file_get_contents(public_path('css/aos-presets.css')));
+    }
+
     public function test_homepage_has_search_metadata_and_descriptive_image_alts(): void
     {
         $response = $this->get('/')->assertOk();

@@ -52,7 +52,7 @@ $expansionContent = [
   <div class="pz-topic-collection">
    @foreach($expansionContent as $idx=>$block)
    @if($block[0] === $expansionPart)
-   <article id="{{ $block[1] }}" class="pz-topic" data-aos="fade-up" data-aos-duration="650">
+   <article id="{{ $block[1] }}" class="pz-topic">
     <figure class="pz-topic-photo"><img src="{{ asset('images/agency/'.$block[1].'.webp') }}" alt="Illustrative concept for {{ strtolower($block[2]) }}" width="900" height="600" loading="lazy" decoding="async"></figure>
     <div class="pz-topic-copy"><p class="pz-kicker">{{ $block[2] }}</p><h3>{{ $block[3] }}</h3><p>{{ $block[4] }}</p>
     <a class="text-link pz-topic-link" href="{{ $block[5] === 'how-we-work' ? route('how-we-work') : route('services.show',$block[5]) }}">Explore {{ $block[2] }}</a>

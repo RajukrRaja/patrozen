@@ -64,7 +64,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-4">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-5">
+<link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=3"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -134,7 +135,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
         ['ai-integration','AI & automation','automation','Connect tools and automate repetitive processes.','AI'],
         ['seo-services','SEO and digital marketing services','marketing','Improve search visibility and reach relevant customers.','Growth']
       ] as $serviceEntry)
-      <article class="pz-service-row" data-aos="fade-up">
+      <article class="pz-service-row">
         <figure class="pz-service-row-image"><img src="{{ asset('images/agency/core-'.$serviceEntry[0].'.webp') }}" alt="Illustrative workspace for {{ strtolower($serviceEntry[1]) }}" width="1200" height="800" loading="lazy" decoding="async"></figure>
         <div class="pz-service-row-copy"><p class="pz-kicker">{{ $serviceEntry[4] }}</p><h3><a href="{{ route('services.show',$serviceEntry[0]) }}">{{ $serviceEntry[1] }}</a></h3><p>{{ $serviceEntry[3] }}</p></div>
         <a class="pz-service-row-link" href="{{ route('services.show',$serviceEntry[0]) }}">Explore {{ strtolower($serviceEntry[1]) }}</a>
@@ -181,8 +182,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 
   <section class="pz-workplace pz-expanded-section" id="our-approach"><div class="shell">
  <div class="pz-workplace-grid">
- <div class="pz-workplace-copy" data-aos="fade-up"><p class="pz-kicker">How we collaborate</p><h2>Good software begins with people.</h2><p>We approach each engagement as a collaboration: discuss requirements, define a practical scope, then build, test and review the solution together.</p><ul><li>Clear project milestones and deliverables</li><li>Purposeful design and engineering</li><li>Communication throughout delivery</li></ul><a class="btn btn-primary" href="{{ route('contact') }}">Talk through your requirements</a></div>
- <div class="pz-workplace-photos" data-aos="fade-up" data-aos-delay="90"><figure><img src="{{ asset('images/agency/team.webp') }}" alt="Stock photograph of people collaborating around a desk" width="900" height="600" loading="lazy" decoding="async"></figure><figure><img src="{{ asset('images/agency/office.webp') }}" alt="Stock photograph of a modern office meeting space" width="900" height="675" loading="lazy" decoding="async"></figure></div>
+ <div class="pz-workplace-copy"><p class="pz-kicker">How we collaborate</p><h2>Good software begins with people.</h2><p>We approach each engagement as a collaboration: discuss requirements, define a practical scope, then build, test and review the solution together.</p><ul><li>Clear project milestones and deliverables</li><li>Purposeful design and engineering</li><li>Communication throughout delivery</li></ul><a class="btn btn-primary" href="{{ route('contact') }}">Talk through your requirements</a></div>
+ <div class="pz-workplace-photos"><figure><img src="{{ asset('images/agency/team.webp') }}" alt="Stock photograph of people collaborating around a desk" width="900" height="600" loading="lazy" decoding="async"></figure><figure><img src="{{ asset('images/agency/office.webp') }}" alt="Stock photograph of a modern office meeting space" width="900" height="675" loading="lazy" decoding="async"></figure></div>
  </div><p class="pz-image-disclosure">Illustrative workplace photography; not photographs of Patrozen personnel or premises.</p></div></section>
   <section class="shell pz-expanded-section pz-motion-gallery" id="project-gallery">
     <div class="section-heading"><div><p class="eyebrow">Digital possibilities</p><h2>Explore what we can build.</h2></div><p>Illustrative project imagery, not client case studies.</p></div>
@@ -246,7 +247,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <div class="section-heading"><div><p class="eyebrow">Insights</p><h2>Ideas you can<br>put to work.</h2></div><a class="text-link" href="{{ route('blog.index') }}">Read all articles</a></div>
     <div class="pz-editorial-publications">
       @foreach([['website-launch-checklist','development','Development','A practical website launch checklist'],['map-your-workflow','automation','Automation','How to map your business workflow'],['seo-audit-priorities','marketing','SEO','What to prioritize in an SEO audit']] as $article)
-      <article class="pz-publication" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 75 }}"><a href="{{ route('blog.show',$article[0]) }}"><img src="{{ asset('images/agency/insight-'.$article[0].'.webp') }}" alt="Illustration for {{ strtolower($article[3]) }}" width="1200" height="800" loading="lazy" decoding="async"><div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><span class="pz-publication-action">Read article</span></div></a></article>
+      <article class="pz-publication"><a href="{{ route('blog.show',$article[0]) }}"><img src="{{ asset('images/agency/insight-'.$article[0].'.webp') }}" alt="Illustration for {{ strtolower($article[3]) }}" width="1200" height="800" loading="lazy" decoding="async"><div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><span class="pz-publication-action">Read article</span></div></a></article>
       @endforeach
     </div>
   </section>
@@ -301,20 +302,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script defer src="{{ asset('js/homepage.js') }}?v=2"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
-<script defer src="{{ asset('vendor/gsap/gsap.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/ScrollTrigger.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/SplitText.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/Flip.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/Draggable.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/InertiaPlugin.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/MorphSVGPlugin.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/DrawSVGPlugin.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/MotionPathPlugin.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/ScrambleTextPlugin.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('vendor/gsap/Observer.min.js') }}?v=3.13.0"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-8"></script>
-<script defer src="{{ asset('js/agency-motion.js') }}?v=3"></script>
-<script defer src="{{ asset('js/agency-gsap.js') }}?v=2"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-9"></script>
+<script defer src="{{ asset('js/agency-motion.js') }}?v=4"></script>
 <script defer src="{{ asset('js/agency-hero.js') }}?v=2"></script>
 </body>
 </html>

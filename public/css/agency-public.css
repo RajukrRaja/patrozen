@@ -665,7 +665,6 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 .pz-directory-tools>label{max-width:600px;margin:0 auto 18px}
 .pz-directory-tools input:focus{outline:2px solid #65b7ff;outline-offset:2px}
 .pz-directory-tools>p{margin:0 0 15px;color:#b9c9e0}
-.patrozen-public [data-aos="pz-custom"]{opacity:1;transform:none;pointer-events:auto!important}
 .pz-home .pz-service-index [data-pz-service-entry]:nth-child(48n+1){--pz-item-accent:#ff914d}
 .pz-home .pz-service-index [data-pz-service-entry]:nth-child(48n+2){--pz-item-accent:#58a6ff}
 .pz-home .pz-service-index [data-pz-service-entry]:nth-child(48n+3){--pz-item-accent:#ffc857}
@@ -721,7 +720,6 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 @media(prefers-reduced-motion:reduce){.pz-home .pz-service-index [data-pz-service-entry]{transition:none}}
 
 /* Advanced motion gallery, scroll affordances and interactive effects. */
-.pz-scroll-progress{position:fixed;z-index:10000;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#58a6ff,#a99aff,#ff914d);transform-origin:left;transform:scaleX(0);pointer-events:none}
 .pz-motion-gallery{position:relative;min-width:0}
 .pz-gallery-controls{display:flex;justify-content:flex-end;gap:10px;margin:0 0 14px}
 .pz-gallery-controls button{background:#1b2638;color:#f2f6ff;border:1px solid #526789;border-radius:8px;padding:9px 16px;cursor:pointer}
@@ -734,7 +732,6 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 .pz-gallery-slide>a{display:block;text-decoration:none;color:#fff}
 .pz-gallery-slide img{display:block;width:100%;height:auto;aspect-ratio:1.7;object-fit:cover;border-radius:10px}
 .pz-gallery-slide h3,.pz-gallery-slide .pz-gallery-title{display:block;font-weight:700;font-size:clamp(18px,2vw,26px);line-height:1.2;margin:14px 0}
-.pz-gallery-pinned .pz-gallery-viewport{overflow:hidden;scroll-snap-type:none}
 .pz-image-comparison{--pz-compare:50%;position:relative;max-width:860px;margin:auto;aspect-ratio:2.05;overflow:hidden;border:1px solid #48566d;border-radius:14px;cursor:ew-resize;touch-action:pan-y}
 .pz-image-comparison img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pz-comparison-overlay{clip-path:inset(0 calc(100% - var(--pz-compare)) 0 0)}
@@ -753,14 +750,11 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 .pz-service-row:after,.pz-service-index>[data-pz-service-entry]:after,.pz-catalog-editorial>a:after,.pz-gallery-slide:after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(circle at var(--pz-spot-x,50%) var(--pz-spot-y,50%),#6ba8ff20,transparent 130px);opacity:0;transition:opacity .2s}
 .pz-service-row:hover:after,.pz-service-index>[data-pz-service-entry]:hover:after,.pz-catalog-editorial>a:hover:after,.pz-gallery-slide:hover:after{opacity:1}
 .patrozen-public .btn-primary,.patrozen-public .button,.pz-filter button{position:relative;overflow:hidden}
-.pz-ripple{position:absolute;display:block;width:24px;height:24px;transform:translate(-50%,-50%);border-radius:50%;background:#fff;pointer-events:none}
-.pz-image-pending{background:linear-gradient(100deg,#151b2a 20%,#263549 50%,#151b2a 80%);background-size:200% 100%;animation:pz-sheen 1.4s linear infinite}
-@keyframes pz-sheen{to{background-position:-200% 0}}
 .pz-hero h1 em,.pz-center h2 em{background-size:180% 100%;animation:pz-gradient-flow 7s ease-in-out infinite alternate}
 @keyframes pz-gradient-flow{from{background-position:0 50%}to{background-position:100% 50%}}
 @media(max-width:640px){.pz-gallery-slide{width:82vw;max-width:390px}.pz-image-comparison{aspect-ratio:1.45}.pz-gallery-controls{justify-content:flex-start}.pz-comparison-label{gap:10px}}
-@media(prefers-reduced-motion:reduce){.pz-image-pending,.pz-hero h1 em,.pz-center h2 em{animation:none}.pz-scroll-progress{display:none}.pz-service-row:after,.pz-service-index>[data-pz-service-entry]:after,.pz-catalog-editorial>a:after{transition:none}}
-.pz-motion-paused .pz-image-pending,.pz-motion-paused .pz-hero h1 em,.pz-motion-paused .pz-center h2 em{animation:none}
+@media(prefers-reduced-motion:reduce){.pz-hero h1 em,.pz-center h2 em{animation:none}.pz-service-row:after,.pz-service-index>[data-pz-service-entry]:after,.pz-catalog-editorial>a:after{transition:none}}
+.pz-motion-paused .pz-hero h1 em,.pz-motion-paused .pz-center h2 em{animation:none}
 
 .pz-tags span{transition:transform .25s,color .25s}
 .pz-tags span:hover{transform:translateY(-3px);color:#ffb37b}
