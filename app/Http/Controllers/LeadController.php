@@ -634,198 +634,181 @@ class LeadController extends Controller
 
 
 
-    /*
-
-     * Feature 5: Find possible duplicates by email and/or phone.
-
-     * Route: GET /admin/leads/duplicate-check?email=...&phone=...
-
+    /**
+     * Browser requests render the duplicate checker. JSON clients retain the
+     * original API shape and validation rules.
      */
-
     public function duplicateCheck(Request $request)
-
     {
+        $input = $request->only(['email', 'phone', 'exclude_id']);
 
-        $validated = $request->validate([
-
-            'email' => ['nullable', 'email', 'max:191', 'required_without:phone'],
-
-            'phone' => ['nullable', 'string', 'max:30', 'required_without:email'],
-
-            'exclude_id' => ['nullable', 'integer', Rule::exists('leads', 'id')],
-
-        ]);
-
-
-
-        $query = Lead::query()->with(['status', 'source', 'assignee']);
-
-        if (!empty($validated['exclude_id'])) {
-
-            $query->where('id', '!=', $validated['exclude_id']);
-
+        // Existing links passed the main lead search as "search". Recognize an
+        // email or phone, but don't treat arbitrary names as duplicate criteria.
+        if (!$request->expectsJson() && !$request->hasAny(['email', 'phone'])) {
+            $search = $request->query('search');
+            if (is_string($search)) {
+                $search = trim($search);
+                if (filter_var($search, FILTER_VALIDATE_EMAIL)) {
+                    $input['email'] = $search;
+                } elseif (preg_match('/^[+0-9().\\s-]+$/D', $search)
+                    && strlen(preg_replace('/\\D/', '', $search)) >= 7) {
+                    $input['phone'] = $search;
+                }
+            }
         }
 
-        $query->where(function ($q) use ($validated) {
+        $lookupErrors = [];
+        $criteria = [
+            'email' => is_string($input['email'] ?? null) ? $input['email'] : '',
+            'phone' => is_string($input['phone'] ?? null) ? $input['phone'] : '',
+            'exclude_id' => is_scalar($input['exclude_id'] ?? null) && ctype_digit((string) $input['exclude_id'])
+                ? (string) $input['exclude_id'] : '',
+        ];
+        $results = ['has_duplicates' => false, 'count' => 0, 'leads' => collect()];
+        $searched = false;
+        $status = 200;
 
-            if (!empty($validated['email'])) {
+        if ($request->expectsJson() || array_key_exists('email', $input) || array_key_exists('phone', $input)) {
+            $validator = Validator::make($input, [
+                'email' => ['nullable', 'email', 'max:191', 'required_without:phone'],
+                'phone' => ['nullable', 'string', 'max:30', 'required_without:email'],
+                'exclude_id' => ['nullable', 'integer', Rule::exists('leads', 'id')],
+            ]);
 
-                $q->orWhere('email', trim($validated['email']));
-
+            if ($request->expectsJson()) {
+                $validated = $validator->validate();
+            } elseif ($validator->fails()) {
+                $validated = null;
+                $lookupErrors = $validator->errors()->all();
+                $status = 422;
+            } else {
+                $validated = $validator->validated();
             }
 
-            if (!empty($validated['phone'])) {
+            if ($validated !== null) {
+                $query = Lead::query()->with(['status', 'source', 'assignee']);
+                if (!empty($validated['exclude_id'])) {
+                    $query->where('id', '!=', $validated['exclude_id']);
+                }
 
-                $q->orWhere('phone', trim($validated['phone']));
+                $query->where(function ($q) use ($validated) {
+                    if (!empty($validated['email'])) {
+                        $q->orWhere('email', trim($validated['email']));
+                    }
+                    if (!empty($validated['phone'])) {
+                        $q->orWhere('phone', trim($validated['phone']));
+                    }
+                });
 
+                $count = (clone $query)->count();
+                $results = [
+                    'has_duplicates' => $count > 0,
+                    'count' => $count,
+                    'leads' => $query->orderByDesc('id')->limit(20)->get(),
+                ];
+                $searched = true;
             }
+        }
 
-        });
-
-
-
-        return response()->json([
-
-            'has_duplicates' => (clone $query)->exists(),
-
-            'count' => (clone $query)->count(),
-
-            'leads' => $query->limit(20)->get(),
-
-        ]);
-
+        return $this->leadPage($request, 'admin.leads.duplicates', compact(
+            'criteria', 'results', 'searched', 'lookupErrors'
+        ), $results, $status);
     }
 
-
-
-    /*
-
-     * Feature 6: Lead dashboard statistics.
-
-     * Route: GET /admin/leads/stats
-
+    /**
+     * GET /admin/leads/stats
      */
-
-    public function stats()
-
+    public function stats(Request $request)
     {
-
         $today = now()->toDateString();
-
-
-
-        return response()->json([
-
+        $stats = [
             'total' => Lead::count(),
-
             'created_today' => Lead::whereDate('created_at', $today)->count(),
-
             'high_priority' => Lead::whereIn('priority', ['high', 'urgent'])->count(),
-
             'unassigned' => Lead::whereNull('assigned_to')->count(),
-
             'overdue_follow_ups' => Lead::whereNotNull('next_follow_up_at')
-
                 ->where('next_follow_up_at', '<', now())->count(),
-
             'by_status' => Lead::query()
-
                 ->leftJoin('lead_statuses', 'leads.status_id', '=', 'lead_statuses.id')
-
                 ->selectRaw('leads.status_id, lead_statuses.name as status_name, COUNT(leads.id) as total')
-
                 ->groupBy('leads.status_id', 'lead_statuses.name')
-
                 ->orderByDesc('total')->get(),
-
             'by_priority' => Lead::selectRaw('priority, COUNT(*) as total')
-
                 ->groupBy('priority')->orderByDesc('total')->get(),
+        ];
 
-        ]);
-
+        return $this->leadPage($request, 'admin.leads.stats', compact('stats'), $stats);
     }
-
-
-
-    /*
-
-     * Feature 7: List upcoming follow-ups.
-
-     * Route: GET /admin/leads/follow-ups/upcoming?days=7
-
-     */
 
     public function upcomingFollowUps(Request $request)
-
     {
-
-        $validated = $request->validate([
-
-            'days' => ['nullable', 'integer', 'min:1', 'max:90'],
-
-            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
-
-        ]);
-
-        $days = (int) ($validated['days'] ?? 7);
-
-
-
-        $leads = Lead::with(['status', 'source', 'assignee'])
-
-            ->whereNotNull('next_follow_up_at')
-
-            ->whereBetween('next_follow_up_at', [now(), now()->copy()->addDays($days)->endOfDay()])
-
-            ->orderBy('next_follow_up_at')
-
-            ->paginate((int) ($validated['per_page'] ?? 20));
-
-
-
-        return response()->json($leads);
-
+        return $this->followUpList($request, true);
     }
-
-
-
-    /*
-
-     * Feature 8: List overdue follow-ups.
-
-     * Route: GET /admin/leads/follow-ups/overdue
-
-     */
 
     public function overdueFollowUps(Request $request)
-
     {
-
-        $validated = $request->validate([
-
-            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
-
-        ]);
-
-
-
-        $leads = Lead::with(['status', 'source', 'assignee'])
-
-            ->whereNotNull('next_follow_up_at')
-
-            ->where('next_follow_up_at', '<', now())
-
-            ->orderBy('next_follow_up_at')
-
-            ->paginate((int) ($validated['per_page'] ?? 20));
-
-
-
-        return response()->json($leads);
-
+        return $this->followUpList($request, false);
     }
 
+    private function followUpList(Request $request, bool $upcoming)
+    {
+        $rules = ['per_page' => ['nullable', 'integer', 'min:1', 'max:100']];
+        if ($upcoming) {
+            $rules['days'] = ['nullable', 'integer', 'min:1', 'max:90'];
+        }
+
+        $validator = Validator::make($request->only(array_keys($rules)), $rules);
+        $filterErrors = [];
+        $status = 200;
+
+        if ($request->expectsJson()) {
+            $validated = $validator->validate();
+        } elseif ($validator->fails()) {
+            // Keep malformed browser filter requests on the HTML page rather
+            // than redirecting to a broken or unrelated URL.
+            $validated = [];
+            $filterErrors = $validator->errors()->all();
+            $status = 422;
+        } else {
+            $validated = $validator->validated();
+        }
+
+        $days = (int) ($validated['days'] ?? 7);
+        $perPage = (int) ($validated['per_page'] ?? 20);
+        $now = now();
+        $query = Lead::with(['status', 'source', 'assignee'])
+            ->whereNotNull('next_follow_up_at');
+
+        if ($upcoming) {
+            $query->whereBetween('next_follow_up_at', [$now, $now->copy()->addDays($days)->endOfDay()]);
+        } else {
+            $query->where('next_follow_up_at', '<', $now);
+        }
+
+        $leads = $query->orderBy('next_follow_up_at')->orderBy('id')
+            ->paginate($perPage)->appends($validated);
+        $title = $upcoming ? 'Upcoming follow-ups' : 'Overdue follow-ups';
+
+        return $this->leadPage($request, 'admin.leads.follow-ups', compact(
+            'leads', 'upcoming', 'title', 'days', 'perPage', 'filterErrors'
+        ), $leads, $status);
+    }
+
+    /**
+     * These authenticated GET routes serve both browser pages and existing
+     * AJAX/API consumers. Explicit JSON requests receive the original data.
+     */
+    private function leadPage(Request $request, string $view, array $viewData, mixed $jsonData, int $status = 200)
+    {
+        $response = $request->expectsJson()
+            ? response()->json($jsonData, $status)
+            : response()->view($view, $viewData, $status);
+
+        $response->setVary(['Accept', 'X-Requested-With'], false);
+        $response->headers->set('Cache-Control', 'private, no-store');
+
+        return $response;
+    }
 
 
     /*

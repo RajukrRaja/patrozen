@@ -12,6 +12,8 @@
             ['New lead', 'admin.leads.create', ['admin.leads.create']],
             ['Upcoming follow-ups', 'admin.leads.upcoming-follow-ups', ['admin.leads.upcoming-follow-ups']],
             ['Overdue follow-ups', 'admin.leads.overdue-follow-ups', ['admin.leads.overdue-follow-ups']],
+            ['Lead statistics', 'admin.leads.stats', ['admin.leads.stats']],
+            ['Duplicate checker', 'admin.leads.duplicate-check', ['admin.leads.duplicate-check']],
         ]],
         ['section' => 'Delivery', 'label' => 'Projects', 'icon' => 'folder2', 'children' => [
             ['All projects', 'admin.projects.index', ['admin.projects.index', 'admin.projects.show', 'admin.projects.edit']],

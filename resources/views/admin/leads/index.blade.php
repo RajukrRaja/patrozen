@@ -70,6 +70,8 @@
 
                     </li>
 
+                    <li><a class="dropdown-item" href="{{ route('admin.leads.stats') }}">Lead statistics</a></li>
+                    <li><a class="dropdown-item" href="{{ route('admin.leads.duplicate-check') }}">Duplicate checker</a></li>
                 </ul>
 
             </div>
@@ -198,8 +200,8 @@
         @if(request()->hasAny(['source_id','state','industry','contact_filter','follow_up_filter','priority','date_filter','date_from','date_to']))
             <div class="crm-data-active">Additional URL filters are active. <a href="{{ route('admin.leads.index') }}">Clear all</a></div>
         @endif
-        @if(request()->filled('search'))
-            <div class="crm-data-active"><a href="{{ route('admin.leads.duplicate-check', ['search' => request('search')]) }}">Check duplicates for this search</a></div>
+        @if(request()->filled('search') && is_string(request('search')))
+            <div class="crm-data-active"><a href="{{ route('admin.leads.duplicate-check', ['search' => request('search')]) }}">Check duplicates by email or phone</a></div>
         @endif
     <form id="bulk-leads-form" method="POST" action="{{ route('admin.leads.bulk-assign') }}">
 
