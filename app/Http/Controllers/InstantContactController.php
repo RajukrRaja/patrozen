@@ -45,7 +45,7 @@ class InstantContactController extends Controller
                     ->exists();
 
                 if (!$duplicate) {
-                    Lead::create([
+                    $lead = Lead::create([
                         'first_name' => $data['name'],
                         'phone' => $phone,
                         'email' => $email,
@@ -58,13 +58,14 @@ class InstantContactController extends Controller
                             'service' => $data['service'], 'budget' => $data['budget'] ?? null, 'message' => $data['message'] ?? null],
                     ]);
                 }
-                return !$duplicate;
+                return $duplicate ? false : $lead;
             });
         } catch (LockTimeoutException) {
             abort(429, 'Please retry your enquiry shortly.');
         }
 
         if ($created) {
+            try { \App\Services\LeadNotifier::newLead($created); } catch (\Throwable $e) { report($e); }
             try {
                 app(\App\Services\Analytics\VisitorTracker::class)->lead($request);
             } catch (\Throwable $exception) {
@@ -74,7 +75,7 @@ class InstantContactController extends Controller
 
         $message = 'Thank you! Your enquiry has been received.';
         return $request->expectsJson()
-            ? response()->json(['message' => $message, 'created' => $created])
+            ? response()->json(['message' => $message, 'created' => (bool) $created])
             : redirect()->route('contact')->with('success', $message);
     }
 }

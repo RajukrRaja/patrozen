@@ -92,6 +92,8 @@ Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.
 Route::post('/admin/login', [AdminAuthController::class, 'store'])
     ->middleware('throttle:admin-login')->name('admin.login.store');
 Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::post('/admin/notifications/read-all', function () { auth()->user()->unreadNotifications->markAsRead(); return back(); })->name('admin.notifications.read-all');
+
     Route::redirect('/admin', '/admin/dashboard');
     Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
     Route::get('/admin/reports', [DashboardController::class, 'reports'])->name('admin.reports.index');

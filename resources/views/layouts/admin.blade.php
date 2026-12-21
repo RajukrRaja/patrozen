@@ -71,6 +71,17 @@
                 @include('partials.workspace-appearance')
                 <button type="button" class="crm-top-icon crm-theme-switch" data-theme-toggle aria-label="Switch color theme"><i class="bi bi-moon-stars" aria-hidden="true"></i><span class="crm-sr-only" data-theme-label>Dark mode</span></button>
                 <span class="crm-top-divider"></span>
+                <details class="crm-top-menu" data-top-menu>
+                    <summary class="crm-top-icon pz-notif-bell" aria-label="Notifications"><i class="bi bi-bell" aria-hidden="true"></i>@if(auth()->user() && auth()->user()->unreadNotifications->count())<span style="background:#dc2626;color:#fff;border-radius:999px;padding:0 6px;font-size:11px;">{{ auth()->user()->unreadNotifications->count() }}</span>@endif</summary>
+                    <div class="crm-top-dropdown" style="min-width:300px;max-height:380px;overflow:auto;">
+                        @forelse(auth()->user()->notifications()->latest()->limit(10)->get() as $n)
+                            <a href="{{ $n->data['url'] ?? '#' }}" style="{{ $n->read_at ? 'opacity:.6' : 'font-weight:600' }}">{{ $n->data['message'] ?? 'Notification' }} — {{ $n->data['name'] ?? '' }}<br><small>{{ $n->created_at->diffForHumans() }}</small></a>
+                        @empty
+                            <span class="crm-profile-info">No notifications yet</span>
+                        @endforelse
+                        <form method="POST" action="{{ route('admin.notifications.read-all') }}">@csrf<button type="submit">Mark all read</button></form>
+                    </div>
+                </details>
                 <details class="crm-top-menu crm-profile-menu" data-top-menu>
                     <summary>
                         <span class="crm-avatar">{{ $initials }}</span>

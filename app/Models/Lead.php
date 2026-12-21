@@ -14,6 +14,15 @@ class Lead extends Model
 
     protected $table = 'leads';
 
+    protected static function booted(): void
+    {
+        static::updated(function (Lead $lead) {
+            if ($lead->wasChanged('status_id') && $lead->getOriginal('status_id') !== null) {
+                try { \App\Services\LeadNotifier::statusChanged($lead); } catch (\Throwable $e) { report($e); }
+            }
+        });
+    }
+
     protected $fillable = [
         'first_name',
         'last_name',
