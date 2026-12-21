@@ -558,7 +558,15 @@
   // Stagger cards within each parent so grids cascade, each card different.
   const byParent=new Map();
   cards.forEach(el=>{const k=el.parentElement;byParent.set(k,(byParent.get(k)||0)+1);el._pzStagger=byParent.get(k)-1;});
-  cards.forEach((el,i)=>add(el,cardAnims[i%cardAnims.length],(el._pzStagger%6)*110,780));
+  // 50+ distinct card animations: 14 signature + 100 preset profiles interleaved, varied duration.
+  const allCardAnims=[];const _seenAnim=new Set();
+  for(let k=0;k<Math.max(cardAnims.length,presets.length);k++){
+    [cardAnims[k%cardAnims.length],presets[(k*37+11)%presets.length],presets[(k*53+7)%presets.length]].forEach(a=>{
+      if(a&&!_seenAnim.has(a.name)){_seenAnim.add(a.name);allCardAnims.push(a);}
+    });
+  }
+  window.__pzCardAnimCount=allCardAnims.length;
+  cards.forEach((el,i)=>add(el,allCardAnims[i%allCardAnims.length],(el._pzStagger%6)*110,640+(i%7)*70));
   const bounds=targets.map(el=>el.getBoundingClientRect().top);
   targets.forEach((el,i)=>{if(bounds[i]<innerHeight+40)el.classList.add('pz-aos-complete');});
   try{

@@ -1,0 +1,17 @@
+/* Patrozen additive 3D layer — added 2026-12-21. Additive only: no existing styles changed. */
+:root{--pz3d-glow:rgba(124,92,255,.35);--pz3d-glow2:rgba(56,189,248,.28)}
+.patrozen-public .pz-service-panel,.patrozen-public .pz-quote-benefits>div,.patrozen-public .pz-choices a,.patrozen-public [class*="card"],.patrozen-public .pz-hero-clean-points a{transform-style:preserve-3d;will-change:transform}
+.patrozen-public .pz-tilt{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease;position:relative}
+.patrozen-public .pz-tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s ease;background:radial-gradient(420px circle at var(--pz-mx,50%) var(--pz-my,50%),rgba(255,255,255,.14),transparent 55%)}
+.patrozen-public .pz-tilt:hover::after{opacity:1}
+.patrozen-public .pz-tilt:hover{box-shadow:0 24px 48px -18px rgba(0,0,0,.55),0 0 0 1px var(--pz3d-glow),0 8px 32px -8px var(--pz3d-glow2)}
+.patrozen-public .btn,.patrozen-public .button{transition:transform .25s ease,box-shadow .25s ease}
+.patrozen-public .btn:hover,.patrozen-public .button:hover{transform:translateY(-2px);box-shadow:0 14px 30px -10px var(--pz3d-glow),0 4px 14px -4px var(--pz3d-glow2)}
+.patrozen-public .btn:active,.patrozen-public .button:active{transform:translateY(0) scale(.98)}
+.patrozen-public .pz-hero-reference-visual{perspective:1200px}
+.patrozen-public .pz-hero-support-image{transition:transform .5s cubic-bezier(.2,.7,.2,1);filter:drop-shadow(0 30px 50px rgba(0,0,0,.45))}
+.patrozen-public section{position:relative}
+.patrozen-public .pz-orb{position:absolute;border-radius:50%;pointer-events:none;filter:blur(60px);opacity:.35;z-index:0;animation:pzFloat 9s ease-in-out infinite alternate}
+@keyframes pzFloat{from{transform:translateY(0) translateX(0)}to{transform:translateY(-26px) translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.patrozen-public .pz-tilt,.patrozen-public .btn,.patrozen-public .pz-hero-support-image{transition:none}.patrozen-public .pz-orb{animation:none}}
+@media (hover:none){.patrozen-public .pz-tilt:hover{box-shadow:none}}

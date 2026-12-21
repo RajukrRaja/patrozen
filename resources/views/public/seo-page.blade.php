@@ -53,6 +53,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('css/public-engagement.css') }}?v=1">
 @include('public.partials.motion-assets')
 <link rel="stylesheet" href="{{ asset('css/public-responsive.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/pz-3d.css') }}?v=1" media="print" onload="this.media='all'">
 </head>
 <body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
 <a class="pz-nav-skip" href="#main">Skip to content</a>
@@ -301,7 +302,8 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <script defer src="{{ asset('js/public-engagement.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261220-11"></script>
-<script defer src="{{ asset('js/agency-motion.js') }}?v=6"></script>
+<script defer src="{{ asset('js/agency-motion.js') }}?v=7"></script>
 @isset($projectWorksheet)<script defer src="{{ asset('js/project-worksheet.js') }}?v=1"></script>@endisset
+<script defer src="{{ asset('js/pz-3d.js') }}?v=1"></script>
 </body>
 </html>
