@@ -41,7 +41,7 @@ $breadcrumbItems = [['@type'=>'ListItem','position'=>1,'name'=>'Home','item'=>ro
 if(isset($parent)) $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,'name'=>$parent['title'],'item'=>$parent['url']];
 $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,'name'=>$title,'item'=>$canonical];
 @endphp
-<script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$breadcrumbItems], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
+<script type="application/ld+json">{!! json_encode(['@'.'context'=>'https://schema.org','@type'=>'BreadcrumbList','itemListElement'=>$breadcrumbItems], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 @endunless
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>

@@ -23,9 +23,9 @@
 <meta name="twitter:description" content="Build a website or online store with Patrozen. Connect enquiries to your CRM, automate follow-ups and compare project plans for businesses in India.">
 <meta name="twitter:image" content="{{ asset('images/seo/automation.webp') }}">
 <script type="application/ld+json">
-{!! json_encode(['@context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website development company in Noida, India offering website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.', 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
+{!! json_encode(['@'.'context' => 'https://schema.org', '@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website development company in Noida, India offering website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.', 'email' => config('patrozen.email'), 'sameAs' => config('patrozen.same_as', []), 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
-<script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
+<script type="application/ld+json">{!! json_encode(['@'.'context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 <link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=5">
 @php
     $offerings = [
@@ -62,7 +62,7 @@
 <link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=3" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=13">
 <link rel="stylesheet" href="{{ asset('css/chat-widget.css') }}?v=1">
-@php $faqSchema=['@context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>collect($faqs)->map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]])->all()]; @endphp
+@php $faqSchema=['@'.'context'=>'https://schema.org','@type'=>'FAQPage','mainEntity'=>collect($faqs)->map(fn($f)=>['@type'=>'Question','name'=>$f[0],'acceptedAnswer'=>['@type'=>'Answer','text'=>$f[1]]])->all()]; @endphp
 <script type="application/ld+json">{!! json_encode($faqSchema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 <link rel="stylesheet" href="{{ asset('css/public-engagement.css') }}?v=1">
 @include('public.partials.motion-assets')

@@ -1,0 +1,28 @@
+# Patrozen
+
+> Patrozen is a website development company in Noida, India, offering website and mobile app development, Shopify and WordPress stores, custom Laravel software, CRM solutions, workflow automation, AI integrations, SEO and digital marketing for businesses in Noida, Delhi NCR and across India.
+
+Contact: info@patrozen.com
+
+## Key pages
+
+- [Home](https://patrozen.com/): Website development company in Noida, India — services, pricing plans and project enquiry.
+- [Services](https://patrozen.com/services): All Patrozen services with details and starting prices.
+- [Website Development Company in Noida](https://patrozen.com/website-development-company-in-noida): Local Noida/Delhi NCR website development services, pricing and FAQs.
+- [Pricing](https://patrozen.com/pricing): Published project plans and pricing.
+- [About](https://patrozen.com/about): About Patrozen and how projects are delivered.
+- [Blog](https://patrozen.com/blog): Guides on website cost, development, SEO and automation in India.
+- [Contact](https://patrozen.com/contact): Start a project or request a quote.
+
+## Services
+
+- [Website Development](https://patrozen.com/services/website-development)
+- [Mobile App Development](https://patrozen.com/services/mobile-app-development)
+- [Shopify Development](https://patrozen.com/services/shopify-development)
+- [SEO Services](https://patrozen.com/services/seo-services)
+- [CRM Solutions](https://patrozen.com/services/crm-solutions)
+- [AI Integration](https://patrozen.com/services/ai-integration)
+
+## Optional
+
+- [Sitemap](https://patrozen.com/sitemap.xml): Full list of public pages.
