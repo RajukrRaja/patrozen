@@ -54,9 +54,9 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 @include('public.partials.motion-assets')
 <link rel="stylesheet" href="{{ asset('css/public-responsive.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('css/pz-3d.css') }}?v=1" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/pz-ui-fixes.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/pz-ui-fixes.css') }}?v=3">
 </head>
-<body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
+<body class="patrozen-public pz-page pz-route-{{ str_replace('.', '-', request()->route()?->getName() ?? 'page') }}{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
 <a class="pz-nav-skip" href="#main">Skip to content</a>
 @include('public.partials.navigation')
 <main class="wrap" id="main">
@@ -115,11 +115,11 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
       @foreach($pricingComparison as $pricedService)
       <article class="pz-price-card">
         <h3>{{ $pricedService->name }}</h3>
-        <p class="pz-price-from"><span>Starting from</span><strong>{{ strtoupper($pricedService->currency ?? 'INR') === 'INR' ? '₹' : strtoupper($pricedService->currency ?? 'INR').' ' }}{{ number_format((float) $pricedService->starting_price, 0) }}</strong></p>
+        <p class="pz-price-from"><span>Starting from</span><strong>{{ strtoupper($pricedService->currency ?? 'INR') === 'INR' ? '₹' : strtoupper($pricedService->currency ?? 'INR').' ' }}{{ number_format((float) $pricedService->starting_price, 0, '.', ',') === '100,000' ? '1,00,000' : number_format((float) $pricedService->starting_price, 0) }}</strong></p>
         @if($pricedService->pricingPlans->isNotEmpty())
         <ul>
           @foreach($pricedService->pricingPlans as $plan)
-          <li><span>{{ $plan->name }}</span><strong>{{ strtoupper($plan->currency ?? $pricedService->currency ?? 'INR') === 'INR' ? '₹' : strtoupper($plan->currency ?? $pricedService->currency ?? 'INR').' ' }}{{ number_format((float) $plan->price, 0) }}</strong></li>
+          <li><span>{{ $plan->name }}</span><strong>{{ strtoupper($plan->currency ?? $pricedService->currency ?? 'INR') === 'INR' ? '₹' : strtoupper($plan->currency ?? $pricedService->currency ?? 'INR').' ' }}{{ number_format((float) $plan->price, 0) === '100,000' ? '1,00,000' : number_format((float) $plan->price, 0) }}</strong></li>
           @endforeach
         </ul>
         @endif
@@ -305,7 +305,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     @foreach($links as $link)
       <article data-pz-category="{{ $link['group'] ?? 'other' }}">
         <h3><a href="{{ $link['url'] }}">{{ $link['title'] }}</a></h3>
-        @if(!empty($link['description']))<p>{{ request()->routeIs('services.show','services.index') ? \Illuminate\Support\Str::limit($link['description'], 170, '…') : $link['description'] }}</p>@endif
+        @if(!empty($link['description']))<p>{{ str_replace(['Wordpress','Woocommerce'], ['WordPress','WooCommerce'], request()->routeIs('services.show','services.index') ? \Illuminate\Support\Str::limit($link['description'], 170, '…') : $link['description']) }}</p>@endif
         @if(!empty($link['price']))<p class="price">From {{ $link['price'] }}</p>@endif
       </article>
     @endforeach

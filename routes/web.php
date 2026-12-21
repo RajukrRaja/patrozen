@@ -50,6 +50,7 @@ Route::controller(PublicSeoController::class)->middleware('public-cache')->group
 
     Route::get('/website-development-company-in-noida', 'noida')->name('noida');
     Route::redirect('/locations/noida', '/website-development-company-in-noida', 301);
+    Route::redirect('/website-development-company-noida', '/website-development-company-in-noida', 301);
     Route::get('/about', 'page')->name('about');
     Route::get('/contact', 'page')->name('contact');
     Route::get('/pricing', 'page')->name('pricing');

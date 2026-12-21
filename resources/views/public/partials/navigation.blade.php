@@ -59,7 +59,7 @@
         ],
     ];
     $pzNavigation['collaboration'] = [
-        'label'=>'Collaboration','route'=>'contact','active'=>['how-we-work'],'heading'=>'Start a project','intro'=>'',
+        'label'=>'Collaboration','route'=>'contact','active'=>[],'heading'=>'Start a project','intro'=>'',
         'groups'=>[
             ['title'=>'Start together','route'=>'contact','links'=>[['Start a project','contact'],['Request a consultation','contact'],['Discuss a budget','pricing'],['Our process','how-we-work']]],
             ['title'=>'Work with us','route'=>'portfolio','links'=>[['Project examples','portfolio'],['Planning guides','project-guides.index'],['Meet our team','team.index'],['Partnership enquiry','contact']]],

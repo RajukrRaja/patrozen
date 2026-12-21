@@ -95,3 +95,26 @@ body.patrozen-public{background-color:#080912;background-image:radial-gradient(1
   .pz-page .breadcrumbs{padding-block:14px 4px}
   .blog-chips{gap:7px}
 }
+
+/* Round 3 desktop polish */
+/* Reserve right-side clearance so floating chat/WhatsApp never cover hero links, promo, forms, footer or mega-menu footer. */
+@media(min-width:721px){
+  .pz-hero-clean-points{padding-right:235px}
+  .pz-eng-strip-inner{padding-right:235px}
+  .pz-page .contact-layout,.pz-home .pz-quote-layout{padding-right:190px}
+  .footer{padding-right:190px}
+  .pz-mega-footer{padding-right:190px}
+  .pz-price-grid{align-items:stretch}
+  .pz-price-card{height:100%}
+}
+@media(min-width:1101px){
+  .pz-page .pz-catalog-editorial{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+.pz-page .pz-catalog-editorial img{width:100%;max-width:100%;object-position:center}
+/* About: tighter rhythm, no stray double dividers/voids. */
+.pz-route-about .section{padding-block:clamp(20px,3vw,36px)}
+.pz-route-about .section+.section{border-top:0}
+.pz-route-about hr{display:none}
+.pz-route-about .final-cta{margin-top:10px}
+/* Single active indicator only. */
+.pz-global-header .pz-nav-group:not(.is-current)>summary::after,.pz-global-header .pz-main-nav>.pz-nav-link:not(.is-current)::after{content:none}

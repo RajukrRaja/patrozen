@@ -68,7 +68,7 @@
 @include('public.partials.motion-assets')
 <link rel="stylesheet" href="{{ asset('css/public-responsive.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('css/pz-3d.css') }}?v=1" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="{{ asset('css/pz-ui-fixes.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/pz-ui-fixes.css') }}?v=3">
 </head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
