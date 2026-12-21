@@ -1,8 +1,12 @@
 # Patrozen SEO keyword inventory
 
-- `keywords.csv`: 251 unique case-insensitive candidate queries, including 191 newly imported from the supplied Patrozen Keyword Research report. Existing 60 rows are preserved.
+- `keywords.csv`: 476 unique case-insensitive candidate queries as of 2026-12-21; includes 50 international buyer/query and editorial-question candidates added in this batch. Earlier rows are preserved.
 - `keyword-research-2026-12-20.json`: original structured research lists, source references, compound query patterns, negative keywords, and distinct volume / difficulty / CPC observations. These are reported observations, not independently verified Keyword Planner measurements.
 
 Each CSV row maps a concrete query to a proposed existing canonical service or location page. For informational queries, this mapping is the related commercial destination for a future original editorial guide, not a requirement to put every phrase on that page. Do not create a separate URL for every variation or use hidden keyword lists. Consolidate terms that share search intent. Check service capability and location before publishing location, hiring, partnership, or pricing claims. Negative terms are kept as research exclusions, not SEO targets. No new search-volume figures were invented. Where evidence is missing, the entry is a candidate and its volume is unknown.
 
 Before selecting content: verify keyword demand and actual SERP intent; use relevant Search Console data when available; avoid cannibalization; write helpful original content and internal links; verify indexability and public HTTP status. Existing public content is not automatically altered by CSV changes.
+
+## International acquisition batch — 2026-12-21
+
+Target markets: USA, UK, Canada and Australia, plus relevant global English-language searches. UAE is a candidate for subsequent localized research, not verified in this batch. The 50 new rows cover 42 commercial service phrases and eight proposed buyer-oriented editorial questions. Priorities reflect buyer relevance, not measured search demand or competition. Source URLs are representative results for the corresponding search-intent clusters, not proof of exact phrase volume or national rankings. Actual SERP intent must be reconfirmed for each exact query before publishing. Do not imply local offices, existing foreign clients, dedicated staffing availability, white-label terms, platform partnerships or international payment arrangements without verification. Service paths are proposed canonical destinations; reuse matching pages and use future articles to answer genuinely different questions. No new public pages, schema, keyword tags or ranking claims are created by this inventory update.
