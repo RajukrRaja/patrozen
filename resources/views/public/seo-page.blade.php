@@ -48,7 +48,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261220-10">
-<link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=2" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ asset('css/aos-presets.css') }}?v=3" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=13">
 <link rel="stylesheet" href="{{ asset('css/public-engagement.css') }}?v=1">
 @include('public.partials.motion-assets')
@@ -301,7 +301,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <script defer src="{{ asset('js/public-engagement.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261220-11"></script>
-<script defer src="{{ asset('js/agency-motion.js') }}?v=5"></script>
+<script defer src="{{ asset('js/agency-motion.js') }}?v=6"></script>
 @isset($projectWorksheet)<script defer src="{{ asset('js/project-worksheet.js') }}?v=1"></script>@endisset
 </body>
 </html>

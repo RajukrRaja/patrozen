@@ -2,8 +2,8 @@
    No pre-animation opacity hiding: delayed scripts cannot leave blank sections. */
 .patrozen-public [data-aos^="pz-"]{pointer-events:auto!important}
 .patrozen-public.pz-aos-ready:not(.pz-motion-paused) [data-aos^="pz-"].aos-animate:not(.pz-aos-complete):not(:focus-within){
- transform-origin:var(--pz-aos-origin,center);animation:pz-aos-reveal 450ms cubic-bezier(.19,1,.34,1) backwards;
+ transform-origin:var(--pz-aos-origin,center);animation:pz-aos-reveal var(--pz-aos-duration,700ms) cubic-bezier(.19,1,.34,1) var(--pz-aos-delay,0ms) backwards;
 }
-@keyframes pz-aos-reveal{from{opacity:.45;transform:var(--pz-aos-from,none)}to{opacity:1;transform:none}}
+@keyframes pz-aos-reveal{from{opacity:0;transform:var(--pz-aos-from,none)}to{opacity:1;transform:none}}
 .patrozen-public.pz-motion-paused [data-aos^="pz-"],.patrozen-public [data-aos^="pz-"]:focus-within,.patrozen-public [data-aos^="pz-"].pz-aos-complete{opacity:1!important;animation:none!important;transition:none!important;pointer-events:auto!important}
 @media(prefers-reduced-motion:reduce){.patrozen-public [data-aos^="pz-"]{opacity:1!important;animation:none!important;transition:none!important;pointer-events:auto!important}}

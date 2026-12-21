@@ -508,32 +508,61 @@
 ];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const paused=()=>reduced.matches||document.body.classList.contains('pz-motion-paused');
+ // Varied per-card animations: every card gets a different effect, staggered.
+ const cardAnims=[
+  {name:'fade-up',transform:'translate3d(0,56px,0)',origin:'center'},
+  {name:'fade-left',transform:'translate3d(64px,0,0)',origin:'center'},
+  {name:'zoom-in',transform:'scale(.78)',origin:'center'},
+  {name:'fade-right',transform:'translate3d(-64px,0,0)',origin:'center'},
+  {name:'flip-left',transform:'perspective(900px) rotateY(-72deg)',origin:'left center'},
+  {name:'fade-down',transform:'translate3d(0,-56px,0)',origin:'center'},
+  {name:'zoom-in-up',transform:'translate3d(0,64px,0) scale(.85)',origin:'center bottom'},
+  {name:'flip-right',transform:'perspective(900px) rotateY(72deg)',origin:'right center'},
+  {name:'slide-up',transform:'translate3d(0,96px,0)',origin:'center'},
+  {name:'fade-up-right',transform:'translate3d(-52px,52px,0)',origin:'center'},
+  {name:'zoom-out',transform:'scale(1.18)',origin:'center'},
+  {name:'rotate-in',transform:'rotate(-7deg) scale(.9)',origin:'center'},
+  {name:'fade-up-left',transform:'translate3d(52px,52px,0)',origin:'center'},
+  {name:'flip-up',transform:'perspective(900px) rotateX(64deg)',origin:'center bottom'}
+ ];
  let initialized=false;
  const start=()=>{
   if(initialized||paused()||!window.AOS)return;
   initialized=true;
   const AOS=window.AOS;
-  const selector=document.body.classList.contains('pz-home')?'section:not(.pz-hero)':'section,.pz-service-row,.pz-catalog-grid>a,.guide-section';
-  // Select non-overlapping targets; never enumerate every card and descendant on initial load.
-  const candidates=[...root.querySelectorAll(selector)].filter(el=>!el.closest('[hidden],[role="dialog"],[aria-hidden="true"],form,.intro,.pz-hero'));
+  const isHome=document.body.classList.contains('pz-home');
+  const sectionSelector=isHome?'section:not(.pz-hero)':'section,.guide-section';
+  const cardSelector='.pz-service-panel,.pz-service-row,.pz-showcase-panel,.pz-gallery-slide,.pricing-item,.process-list>li,.pz-quote-benefits>div,.pz-catalog-grid>a,.blog-grid>article,.blog-grid>a,.pz-workplace-photos>figure,.pz-choices>a,main article[class*="card"],main [class*="-card"]';
+  const headingSelector='.pz-center,.section-heading,.pz-expanded-heading';
+  const usable=el=>!el.closest('[hidden],[role="dialog"],[aria-hidden="true"],form,.intro,.pz-hero,.pz-marquee');
+  const sections=[...root.querySelectorAll(sectionSelector)].filter(usable)
+   .filter((el,i,arr)=>!arr.some((o,j)=>j!==i&&o.contains(el)));
+  const seen=new Set();
+  const cards=[...root.querySelectorAll(cardSelector)].filter(el=>usable(el)&&!seen.has(el)&&seen.add(el))
+   .filter((el,i,arr)=>!arr.some((o,j)=>j!==i&&o.contains(el)));
+  const headings=[...root.querySelectorAll(headingSelector)].filter(usable);
+  const limit=matchMedia('(max-width:720px)').matches?70:140;
   const targets=[];
-  const limit=matchMedia('(max-width:720px)').matches?30:60;
-  for(const el of candidates){
-   if(targets.length>=limit)break;
-   if(!targets.some(other=>other.contains(el)||el.contains(other)))targets.push(el);
-  }
-  // All geometry reads occur together before any style updates.
-  const bounds=targets.map(el=>el.getBoundingClientRect().top);
-  targets.forEach((el,index)=>{
-   const preset=presets[(index*37)%presets.length];
-   el.dataset.pzAosPreset='pz-'+preset.name;
+  const add=(el,anim,delay,duration)=>{
+   if(targets.length>=limit||el.dataset.aos)return;
+   el.dataset.pzAosPreset='pz-'+anim.name;
    el.dataset.aos=el.dataset.pzAosPreset;
-   el.style.setProperty('--pz-aos-from',preset.transform);
-   el.style.setProperty('--pz-aos-origin',preset.origin);
-   if(bounds[index]<innerHeight+40)el.classList.add('pz-aos-complete');
-  });
+   el.style.setProperty('--pz-aos-from',anim.transform);
+   el.style.setProperty('--pz-aos-origin',anim.origin);
+   el.style.setProperty('--pz-aos-delay',delay+'ms');
+   el.style.setProperty('--pz-aos-duration',duration+'ms');
+   targets.push(el);
+  };
+  sections.forEach((el,i)=>add(el,presets[(i*37)%presets.length],0,550));
+  headings.forEach((el,i)=>add(el,cardAnims[(i*3+5)%cardAnims.length],0,650));
+  // Stagger cards within each parent so grids cascade, each card different.
+  const byParent=new Map();
+  cards.forEach(el=>{const k=el.parentElement;byParent.set(k,(byParent.get(k)||0)+1);el._pzStagger=byParent.get(k)-1;});
+  cards.forEach((el,i)=>add(el,cardAnims[i%cardAnims.length],(el._pzStagger%6)*110,780));
+  const bounds=targets.map(el=>el.getBoundingClientRect().top);
+  targets.forEach((el,i)=>{if(bounds[i]<innerHeight+40)el.classList.add('pz-aos-complete');});
   try{
-   AOS.init({once:true,offset:16,duration:450,delay:0,easing:'ease-out',disableMutationObserver:true,throttleDelay:120,debounceDelay:180});
+   AOS.init({once:true,offset:80,duration:700,delay:0,easing:'ease-out-cubic',disableMutationObserver:true,throttleDelay:99,debounceDelay:120});
    document.body.classList.add('pz-aos-ready');
   }catch(error){targets.forEach(el=>el.removeAttribute('data-aos'));return;}
   root.addEventListener('animationend',event=>{if(event.animationName==='pz-aos-reveal')event.target.classList.add('pz-aos-complete');});
