@@ -156,9 +156,20 @@
         update(group);
       }
     });
-    group.querySelector('summary')?.addEventListener('click', () => clear(group));
+    group.querySelector('summary')?.addEventListener('click', event => {
+      clear(group);
+      // On hover-capable desktops the menu is already open from hover; a mouse
+      // click should not immediately toggle it closed (the old two-click bug).
+      if (desktop.matches && hover.matches && event.detail > 0) {
+        event.preventDefault();
+        closeSearch();
+        closeGroups(group);
+        group.open = true;
+        update(group);
+      }
+    });
   });
-  nav.addEventListener('click', event => { if (event.target.closest('a[href]')) setMobile(false, true, false); });
+  nav.addEventListener('click', event => { const link = event.target.closest('a[href]'); if (!link) return; if (link.target === '_blank' || link.hasAttribute('download')) { setMobile(false, true, false); return; } /* Let navigation start before closing the drawer; closing/moving the nav synchronously cancels Explore-link navigation on mobile. */ setTimeout(() => setMobile(false, true, false), 350); });
   document.addEventListener('pointerdown', event => {
     if (!header.contains(event.target) && !drawer?.open) { setMobile(false, true, false); closeSearch(); }
   });

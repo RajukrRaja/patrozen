@@ -54,6 +54,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 @include('public.partials.motion-assets')
 <link rel="stylesheet" href="{{ asset('css/public-responsive.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('css/pz-3d.css') }}?v=1" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ asset('css/pz-ui-fixes.css') }}?v=2">
 </head>
 <body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
 <a class="pz-nav-skip" href="#main">Skip to content</a>
@@ -106,13 +107,35 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
       @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ filled($heroAlt) ? $heroAlt : $title }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
     @endif
   </section>
+  @if(request()->routeIs('pricing') && !empty($pricingComparison))
+  <section class="section pz-price-compare" aria-labelledby="pz-price-compare-title">
+    <h2 id="pz-price-compare-title">Compare starting prices</h2>
+    <p>Published starting prices for our most requested builds. Your written quote confirms the final scope and total before work begins.</p>
+    <div class="pz-price-grid">
+      @foreach($pricingComparison as $pricedService)
+      <article class="pz-price-card">
+        <h3>{{ $pricedService->name }}</h3>
+        <p class="pz-price-from"><span>Starting from</span><strong>{{ strtoupper($pricedService->currency ?? 'INR') === 'INR' ? '₹' : strtoupper($pricedService->currency ?? 'INR').' ' }}{{ number_format((float) $pricedService->starting_price, 0) }}</strong></p>
+        @if($pricedService->pricingPlans->isNotEmpty())
+        <ul>
+          @foreach($pricedService->pricingPlans as $plan)
+          <li><span>{{ $plan->name }}</span><strong>{{ strtoupper($plan->currency ?? $pricedService->currency ?? 'INR') === 'INR' ? '₹' : strtoupper($plan->currency ?? $pricedService->currency ?? 'INR').' ' }}{{ number_format((float) $plan->price, 0) }}</strong></li>
+          @endforeach
+        </ul>
+        @endif
+        <a class="button" href="{{ route('contact') }}">Request a quote</a>
+      </article>
+      @endforeach
+    </div>
+  </section>
+  @endif
   @if(request()->routeIs('pricing','noida') || (request()->routeIs('services.show') && request()->route('slug') === 'website-development'))
   <section class="section"><h2>Plan your website budget</h2>
     <p>For a service business, start with the pages buyers need to compare your work and request a quote. For an online store, include your product count, shipping areas and payment options in the brief.</p>
     <a class="button" href="{{ route('home') }}#pricing">Compare plans and estimate costs</a>
   </section>
   @endif
-  @if($contactForm)<div class="pz-contact-options"><a href="#project-enquiry"><strong>Project quotation</strong><span>Share your requirements with our team.</span></a><a href="{{ route('services.index') }}"><strong>Explore our expertise</strong><span>Find the right solution for your business.</span></a><a href="{{ route('login') }}"><strong>Existing clients</strong><span>Access your client workspace.</span></a></div>@endif
+  @if($contactForm)<div class="pz-contact-options"><a href="#project-enquiry"><strong>Project quotation</strong><span>Share your requirements with our team.</span></a><a href="{{ route('services.index') }}"><strong>Explore our expertise</strong><span>Find the right solution for your business.</span></a><a href="{{ route('login') }}"><strong>Existing clients</strong><span>Access your client workspace.</span></a><a href="mailto:{{ config('patrozen.email', 'info@patrozen.com') }}"><strong>Email us</strong><span>{{ config('patrozen.email', 'info@patrozen.com') }}</span></a><a href="tel:+917903185457"><strong>Call / WhatsApp</strong><span>+91 79031 85457</span></a></div>@endif
   @if(request()->routeIs('services.index'))
   <section class="section pz-catalog-overview"><h2>Discover the right service</h2><div class="pz-catalog-grid pz-catalog-editorial">
     @foreach(['development'=>['Web & software engineering','Websites, mobile apps and custom software.'],'commerce'=>['Ecommerce','Shopify, online stores and product experiences.'],'automation'=>['Automation & AI','CRM, connected workflows and integrations.'],'marketing'=>['Digital growth','SEO, content and customer acquisition.']] as $key=>$category)
@@ -126,10 +149,16 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     @endforeach
   </div></section>
   @endif
+  @php
+    $pzTagLabel = static function ($tag) {
+        $label = \Illuminate\Support\Str::headline((string) $tag);
+        return preg_replace_callback('/\b(Aeo|Ai|Api|Crm|Css|Devtools|Geo|Html|Lcp|Php|Seo|Ui|Ux|Wordpress|Woocommerce)\b/i', static fn ($m) => ['aeo'=>'AEO','ai'=>'AI','api'=>'API','crm'=>'CRM','css'=>'CSS','devtools'=>'DevTools','geo'=>'GEO','html'=>'HTML','lcp'=>'LCP','php'=>'PHP','seo'=>'SEO','ui'=>'UI','ux'=>'UX','wordpress'=>'WordPress','woocommerce'=>'WooCommerce'][strtolower($m[1])], $label);
+    };
+  @endphp
   @isset($blogListing)
   <section class="section blog-tools">
     <form method="GET" action="{{ url()->current() }}" class="blog-search"><label for="blog-query">Search articles</label><input id="blog-query" name="q" value="{{ $blogQuery }}" maxlength="150" placeholder="Search resources"><button class="button">Search</button></form>
-    <nav class="blog-chips" aria-label="Article categories"><a href="{{ route('blog.index') }}">All articles</a>@foreach($blogCategories as $category)<a href="{{ route('blog.category',$category->category_slug) }}">{{ $category->category }}</a>@endforeach @foreach($blogTags as $tag)<a href="{{ route('blog.tag',$tag) }}">{{ \Illuminate\Support\Str::headline($tag) }}</a>@endforeach</nav>
+    <nav class="blog-chips" aria-label="Article categories"><a href="{{ route('blog.index') }}">All articles</a>@foreach($blogCategories as $category)<a href="{{ route('blog.category',$category->category_slug) }}">{{ $pzTagLabel($category->category) }}</a>@endforeach @foreach(array_slice($blogTags, 0, 4) as $tag)<a href="{{ route('blog.tag',$tag) }}">{{ $pzTagLabel($tag) }}</a>@endforeach @if(count($blogTags) > 4)<details class="pz-more-tags"><summary>More topics</summary><span>@foreach(array_slice($blogTags, 4) as $tag)<a href="{{ route('blog.tag',$tag) }}">{{ $pzTagLabel($tag) }}</a>@endforeach</span></details>@endif</nav>
   </section>
   @if($blogPosts)
   <div class="blog-grid pz-publication-list">@foreach($blogPosts as $post)
@@ -141,7 +170,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   @endif
   @endisset
   @isset($blogArticle)
-  <nav class="blog-chips" aria-label="Article topics"><a href="{{ route('blog.category',$blogArticle->category_slug) }}">{{ $blogArticle->category }}</a>@foreach($blogArticle->tags??[] as $tag)<a href="{{ route('blog.tag',$tag) }}">{{ \Illuminate\Support\Str::headline($tag) }}</a>@endforeach <span>{{ $blogArticle->published_at->format('d M Y') }}</span></nav>
+  <nav class="blog-chips" aria-label="Article topics"><a href="{{ route('blog.category',$blogArticle->category_slug) }}">{{ $pzTagLabel($blogArticle->category) }}</a>@foreach($blogArticle->tags??[] as $tag)<a href="{{ route('blog.tag',$tag) }}">{{ $pzTagLabel($tag) }}</a>@endforeach <span>{{ $blogArticle->published_at->format('d M Y') }}</span></nav>
   @php
     $articleBody = str_replace(
         'href="'.e(route('home')).'">Discuss your website project with Patrozen',
@@ -294,14 +323,14 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   </div></section>
 </main>
 <footer class="wrap footer">
-  <div><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology for ambitious businesses.</p><span>© {{ now()->year }} Patrozen</span>@include('public.partials.social-links')</div>
+  <div><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology for ambitious businesses.</p><address class="pz-footer-contact"><a href="mailto:{{ config('patrozen.email', 'info@patrozen.com') }}">{{ config('patrozen.email', 'info@patrozen.com') }}</a><a href="tel:+917903185457">+91 79031 85457</a></address><span>© {{ now()->year }} Patrozen</span>@include('public.partials.social-links')</div>
   <nav aria-label="Footer"><a href="{{ route('portfolio') }}">Project examples</a><a href="{{ route('blog.index') }}">Blog</a><a href="{{ route('about') }}">About</a><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
 </footer>
 @include('public.partials.engagement')
-<script defer src="{{ asset('js/public-navigation.js') }}?v=6"></script>
+<script defer src="{{ asset('js/public-navigation.js') }}?v=8"></script>
 <script defer src="{{ asset('js/public-engagement.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-11"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261221-1"></script>
 <script defer src="{{ asset('js/agency-motion.js') }}?v=7"></script>
 @isset($projectWorksheet)<script defer src="{{ asset('js/project-worksheet.js') }}?v=1"></script>@endisset
 <script defer src="{{ asset('js/pz-3d.js') }}?v=1"></script>

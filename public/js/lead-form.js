@@ -10,7 +10,7 @@
  backdrop.addEventListener('click',e=>{if(e.target===backdrop)close();});
  document.addEventListener('keydown',e=>{if(!backdrop.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='Tab'){const items=[...backdrop.querySelectorAll('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled])')];if(!items.length)return;const first=items[0],last=items[items.length-1];if(e.shiftKey&&(document.activeElement===first||!backdrop.contains(document.activeElement))){e.preventDefault();last.focus();}else if(!e.shiftKey&&(document.activeElement===last||!backdrop.contains(document.activeElement))){e.preventDefault();first.focus();}}});
  form.addEventListener('submit',async e=>{
-  e.preventDefault();if(busy||!form.reportValidity())return;busy=true;
+  e.preventDefault();form.classList.add('pz-submitted');if(busy||!form.reportValidity())return;busy=true;
   const original=btn.innerHTML;btn.disabled=true;btn.textContent='Sending request…';form.setAttribute('aria-busy','true');status.classList.remove('show','error');status.textContent='';
   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
   try{const response=await fetch(form.action,{method:'POST',credentials:'same-origin',headers:{Accept:'application/json','X-Requested-With':'XMLHttpRequest','X-CSRF-TOKEN':form.querySelector('[name="_token"]').value},body:new FormData(form),signal:controller.signal});const data=await response.json().catch(()=>null);

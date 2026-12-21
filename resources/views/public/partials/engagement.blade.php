@@ -26,7 +26,6 @@
 <div class="pz-eng-strip-actions pz-eng-footer-actions"><button type="button" data-pz-eng-open-planner><svg aria-hidden="true"><use href="#pz-eng-icon-plan"/></svg> Plan your project</button><button type="button" class="pz-eng-offer-trigger" data-pz-eng-open-offer><svg aria-hidden="true"><use href="#pz-eng-icon-gift"/></svg> New Year · 30% off</button></div>
 @endunless
 <div class="pz-contact-dock" aria-label="Contact Patrozen">
-    <a class="pz-dock-call" data-pz-eng-contact href="tel:{{ $pzEngPhone }}" aria-label="Call Patrozen at 7903185457"><svg aria-hidden="true"><use href="#pz-eng-icon-phone"/></svg><span>Call now</span></a>
     <a class="pz-dock-whatsapp" data-pz-eng-contact href="{{ $pzEngWhatsApp }}?text={{ rawurlencode('Hello Patrozen, I would like to discuss a project.') }}" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#pz-eng-icon-message"/></svg><span>WhatsApp</span></a>
 </div>
 <dialog id="pz-new-year-offer" class="pz-eng-dialog pz-offer-dialog" aria-labelledby="pz-offer-title" data-pz-offer>

@@ -208,7 +208,10 @@
         status.setAttribute('role', 'status');
 
         panel.append(heading, description, link, controls, status);
-        document.body.append(preference, panel);
+        const footer = document.querySelector('footer');
+        if (footer) footer.appendChild(preference);
+        else document.body.appendChild(preference);
+        document.body.appendChild(panel);
     }
 
     async function choose(choice) {

@@ -14,7 +14,7 @@
               $currencyCode = strtoupper($tier->currency ?? $item->currency ?? 'INR');
               $period = \Illuminate\Support\Str::headline($tier->billing_type ?: 'one-time');
             @endphp
-            <option value="{{ $tier->price }}" data-plan="{{ $tier->name }}" data-unit="{{ $currencyCode }}" data-period="{{ $period }}">{{ $tier->name }} · {{ $currencyCode }} {{ number_format((float) $tier->price) }} · {{ $period }}</option>
+            <option value="{{ $tier->price }}" data-plan="{{ $tier->name }}" data-unit="{{ $currencyCode }}" data-period="{{ $period }}">{{ $tier->name }} · {{ $currencyCode === 'INR' ? '₹' : $currencyCode.' ' }}{{ number_format((float) $tier->price) }} · {{ $period }}</option>
           @endforeach
         </select>
       </label>

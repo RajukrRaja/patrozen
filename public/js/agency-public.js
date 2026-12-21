@@ -17,7 +17,7 @@ document.querySelectorAll('form[data-pz-enquiry]').forEach(form=>{
  if(!status||!button)return;
  let busy=false;
  form.addEventListener('submit',async(event)=>{
-  event.preventDefault();if(busy||!form.reportValidity())return;
+  event.preventDefault();form.classList.add('pz-submitted');if(busy||!form.reportValidity())return;
   busy=true;button.disabled=true;const original=button.textContent;button.textContent='Sending…';status.textContent='';status.removeAttribute('data-error');
   try{
    const response=await fetch(form.action,{method:'POST',credentials:'same-origin',headers:{Accept:'application/json','X-Requested-With':'XMLHttpRequest'},body:new FormData(form)});

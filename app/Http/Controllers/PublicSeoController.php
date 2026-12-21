@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Support\ProjectGuideLibrary;
 use App\Models\BlogPost;
+use App\Models\Service;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Str;
 
@@ -65,7 +66,7 @@ class PublicSeoController extends Controller
             'group' => $entry['group'] ?? null,
             'description' => $entry['description'] ?? $entry[1],
             'url' => route($route, $slug),
-            'price' => isset($entry['price']) ? ($entry['currency'] . ' ' . number_format((float) $entry['price'])) : null,
+            'price' => isset($entry['price']) ? ((strtoupper((string) ($entry['currency'] ?? 'INR')) === 'INR' ? '₹' : strtoupper((string) $entry['currency']) . ' ') . number_format((float) $entry['price'])) : null,
         ])->values()->all();
     }
 
@@ -107,7 +108,7 @@ class PublicSeoController extends Controller
                 'Working together' => ['Share your current requirements and intended outcome.', 'Agree the scope, delivery milestones and acceptance criteria before work begins.'],
             ]),
             'links' => array_slice($this->links($related, 'services.show'), 0, 6),
-            'price' => isset($entry['price']) ? $entry['currency'] . ' ' . number_format((float) $entry['price']) : null,
+            'price' => isset($entry['price']) ? (strtoupper((string) ($entry['currency'] ?? 'INR')) === 'INR' ? '₹' : strtoupper((string) $entry['currency']) . ' ') . number_format((float) $entry['price']) : null,
             'schema' => ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => $entry['title'], 'description' => $entry['description'], 'url' => $canonical, 'provider' => ['@type' => 'ProfessionalService', 'name' => 'Patrozen', 'url' => route('home')], 'areaServed' => [['@type'=>'City','name'=>'Noida'],['@type'=>'AdministrativeArea','name'=>'Delhi NCR'],['@type'=>'Country','name'=>'India']]],
             'parent' => ['title' => 'Services', 'url' => route('services.index')],
         ], $photoOptions));
@@ -272,6 +273,12 @@ class PublicSeoController extends Controller
         ];
         if ($slug === 'pricing') {
             $options['links'] = $this->links($this->catalog(), 'services.show');
+            $options['pricingComparison'] = Service::query()
+                ->whereIn('slug', ['website-development', 'app-development', 'shopify-development', 'wordpress-development'])
+                ->where('is_active', true)
+                ->with(['pricingPlans' => fn ($query) => $query->orderBy('price')])
+                ->orderBy('sort_order')
+                ->get();
         }
         return $this->renderPage($entry[0], $entry[1], url('/' . $slug), $options);
     }

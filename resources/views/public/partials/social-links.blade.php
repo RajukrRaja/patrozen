@@ -1,7 +1,7 @@
 @php
     $pzShareUrl = rawurlencode(route('home'));
     $pzSocials = [
-        ['facebook', 'Facebook', 'https://www.facebook.com/sharer/sharer.php?u='.$pzShareUrl],
+        ['facebook', 'Facebook', 'https://www.facebook.com/profile.php?id=61597245783999'],
         ['instagram', 'Instagram', null],
         ['linkedin', 'LinkedIn', 'https://www.linkedin.com/sharing/share-offsite/?url='.$pzShareUrl],
         ['youtube', 'YouTube', null],

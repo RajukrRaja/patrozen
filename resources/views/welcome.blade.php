@@ -68,6 +68,7 @@
 @include('public.partials.motion-assets')
 <link rel="stylesheet" href="{{ asset('css/public-responsive.css') }}?v=1">
 <link rel="stylesheet" href="{{ asset('css/pz-3d.css') }}?v=1" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{{ asset('css/pz-ui-fixes.css') }}?v=2">
 </head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -203,13 +204,13 @@
     <div class="pricing-list">
     @foreach($servicesWithPricing as $service)
       <details class="pricing-item">
-        <summary><strong>{{ $service->name }}</strong><span class="pricing-from">@php $starting = $service->starting_price ?? $service->pricingPlans->min('price'); @endphp @if($starting !== null)From {{ strtoupper($service->currency ?? 'INR') }} {{ number_format((float) $starting, 0) }}@else Request pricing @endif</span><span class="plus" aria-hidden="true"></span></summary>
+        <summary><strong>{{ $service->name }}</strong><span class="pricing-from">@php $starting = $service->starting_price ?? $service->pricingPlans->min('price'); @endphp @if($starting !== null)From {{ strtoupper($service->currency ?? 'INR') === 'INR' ? '₹' : strtoupper($service->currency ?? 'INR').' ' }}{{ number_format((float) $starting, 0) }}@else Request pricing @endif</span><span class="plus" aria-hidden="true"></span></summary>
         <div class="pricing-body">
           @if($service->pricingPlans->isNotEmpty())
           <div class="plan-grid">
           @foreach($service->pricingPlans as $plan)
           <article class="plan"><h3>{{ $service->name }} — {{ $plan->name }}</h3>
-          <strong class="plan-price">{{ strtoupper($plan->currency ?? $service->currency ?? 'INR') }} {{ number_format((float) $plan->price, 0) }}</strong>
+          <strong class="plan-price">{{ strtoupper($plan->currency ?? $service->currency ?? 'INR') === 'INR' ? '₹' : strtoupper($plan->currency ?? $service->currency ?? 'INR').' ' }}{{ number_format((float) $plan->price, 0) }}</strong>
           <p>{{ \Illuminate\Support\Str::headline($plan->billing_type ?? 'one-time') }}</p>
           <p>Delivery: {{ $plan->delivery_days ? $plan->delivery_days . ' days estimated' : 'To be agreed' }}<br>Revisions: {{ $plan->unlimited_revisions ? 'Unlimited' : ($plan->revision_limit ?? 'To be agreed') }}</p>
           @if($plan->description)<p>{{ $plan->description }}</p>@endif
@@ -260,7 +261,7 @@
 </main>
 <footer class="home-footer"><div class="shell">
   <div class="footer-grid">
-    <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch</a>@include('public.partials.social-links')</div>
+    <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch</a><address class="pz-footer-contact"><a href="mailto:{{ config('patrozen.email', 'info@patrozen.com') }}">{{ config('patrozen.email', 'info@patrozen.com') }}</a><a href="tel:+917903185457">+91 79031 85457</a></address>@include('public.partials.social-links')</div>
     @foreach([
       'Explore services'=>['services.index'=>'All services','service-categories.index'=>'Service categories','industries.index'=>'Industries','pricing'=>'Pricing & plans','how-we-work'=>'How we work'],
       'About Patrozen'=>['about'=>'About us','portfolio'=>'Project examples','how-we-work'=>'How we work','team.index'=>'Our team','project-guides.index'=>'Project guides','careers'=>'Careers'],
@@ -317,7 +318,7 @@
   <small class="chat-disclaimer">Messages processed by Google Gemini. AI can make mistakes. Don’t share sensitive information.</small>
 </section>
 @include('public.partials.engagement')
-<script defer src="{{ asset('js/public-navigation.js') }}?v=6"></script>
+<script defer src="{{ asset('js/public-navigation.js') }}?v=8"></script>
 <script defer src="{{ asset('js/public-engagement.js') }}?v=2"></script>
 <script defer src="{{ asset('js/patrozen-hero.js') }}?v=3"></script>
 @php
@@ -333,9 +334,9 @@
 <script type="module" src="{{ $heroThreeAsset }}" data-pz-three-module></script>
 @endif
 <script type="module" src="{{ asset('js/homepage.js') }}?v=3"></script>
-<script defer src="{{ asset('js/lead-form.js') }}?v=4"></script>
+<script defer src="{{ asset('js/lead-form.js') }}?v=5"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261220-11"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261221-1"></script>
 <script defer src="{{ asset('js/agency-motion.js') }}?v=7"></script>
 <script defer src="{{ asset('js/pz-3d.js') }}?v=1"></script>
 </body>

@@ -1,0 +1,97 @@
+/* Visitor-review UI fixes: floating actions, sticky header offset, spacing. */
+html{scroll-padding-top:104px}
+body.patrozen-public{padding-bottom:86px}
+.patrozen-public :is(section[id],div[id],h1,h2,h3){scroll-margin-top:104px}
+
+/* One primary floating contact action (WhatsApp), bottom-right. */
+.pz-contact-dock{left:auto;right:max(16px,env(safe-area-inset-right,0px));transform:none;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+.pz-contact-dock>a{min-height:48px;padding:10px 18px;box-shadow:0 10px 30px #0009}
+.pz-home .pz-contact-dock{left:auto;right:max(16px,env(safe-area-inset-right,0px))}
+/* AI chat sits in the same right-hand stack, above WhatsApp. */
+.patrozen-public .chat-fab{right:max(16px,env(safe-area-inset-right,0px));bottom:76px;min-height:44px}
+.patrozen-public .chat-panel{right:max(16px,env(safe-area-inset-right,0px));bottom:130px;max-height:calc(100dvh - 150px)}
+.pz-eng-footer-actions{padding-bottom:28px}
+
+/* Privacy choices now lives in the footer, not floating over content. */
+footer .pz-analytics-preferences{position:static;display:inline-flex;margin:16px 0 4px;box-shadow:none}
+.pz-analytics-consent{bottom:76px}
+
+/* Compact sticky header; mega-menu stays inside the viewport and scrolls. */
+.pz-global-header{padding:7px 0 5px}
+.pz-nav-shell{min-height:58px;gap:12px}
+.pz-main-nav{height:56px;gap:clamp(6px,.6vw,12px)}
+.pz-nav-brand img{width:clamp(140px,11vw,172px)}
+.pz-nav-item-icon{flex-basis:14px;width:14px;height:14px}
+.pz-global-header .pz-mega{top:calc(100% + 6px);max-height:calc(100dvh - 92px);overflow:auto}
+
+/* Inner pages: less oversized hero / blank-gap feel. */
+.pz-page .intro{padding-block:clamp(26px,4vw,46px)}
+.pz-page .intro.pz-banner{min-height:0;padding-block:clamp(30px,4vw,48px)}
+.pz-page .intro-visual .hero-figure img,.pz-page .pz-motion-figure img{max-height:400px;width:100%;object-fit:cover}
+.pz-page .section{padding-block:clamp(30px,4.5vw,54px)}
+.pz-page .final-cta{margin-block:18px;padding:clamp(22px,3.5vw,40px)}
+.pz-page .footer{padding-bottom:18px}
+
+/* Footer / contact details */
+.pz-footer-contact{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-style:normal}
+.pz-footer-contact a{color:#a9e8cf;text-decoration:none;font-weight:650}
+.pz-footer-contact a:hover{text-decoration:underline}
+.pz-contact-options{flex-wrap:wrap}
+
+/* Pricing comparison */
+.pz-price-compare>p{max-width:70ch}
+.pz-price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:22px}
+.pz-price-card{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid #51465f;border-radius:14px;background:#171729}
+.pz-price-card h3{margin:0}
+.pz-price-from{display:grid;gap:2px;margin:0}
+.pz-price-from span{font-size:13px;opacity:.75}
+.pz-price-from strong{font-size:30px;line-height:1.1}
+.pz-price-card ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pz-price-card li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff14;padding-top:8px}
+.pz-price-card .button{margin-top:auto;text-align:center}
+
+/* Blog topics: capped pills with an expandable remainder. */
+.pz-more-tags{display:inline-block}
+.pz-more-tags summary{cursor:pointer;display:inline-flex;padding:7px 12px;border:1px solid var(--line,#51465f);border-radius:999px}
+.pz-more-tags span{display:inline-flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+
+/* No premature invalid styling before the visitor submits. */
+.patrozen-public form:not(.pz-submitted) :is(input,select,textarea):invalid{border-color:inherit;box-shadow:none;outline:none}
+.patrozen-public form.pz-submitted :is(input,select,textarea):user-invalid{border-color:#e0655f}
+
+@media(max-width:720px){
+  html{scroll-padding-top:88px}
+  .patrozen-public :is(section[id],div[id],h1,h2,h3){scroll-margin-top:88px}
+  .pz-contact-dock>a{padding:9px 14px}
+  .patrozen-public .chat-fab{bottom:72px}
+  .patrozen-public .chat-panel{bottom:124px}
+}
+@media print{.pz-contact-dock,.chat-fab,.pz-analytics-preferences{display:none!important}body.patrozen-public{padding-bottom:0}}
+
+/* Round 2 mobile fixes */
+/* Seamless page background (soft gradients, no hard vertical seam). */
+body.patrozen-public{background-color:#080912;background-image:radial-gradient(120% 70% at 15% 0%,#20163659,transparent 70%),radial-gradient(120% 70% at 90% 45%,#1b24513d,transparent 72%);background-repeat:no-repeat}
+/* Opaque sticky header: no text ghosting through while scrolling. */
+.pz-global-header{background:#080912;padding-top:7px}
+.pz-nav-shell{background:linear-gradient(110deg,#183030,#151825 50%,#221d3e);backdrop-filter:none}
+/* Floating stack: WhatsApp pill fully visible, chat clear above it. */
+.pz-contact-dock{z-index:69;max-width:calc(100vw - 24px)}
+.pz-contact-dock>a{max-width:100%}
+.patrozen-public .chat-fab{z-index:71;bottom:82px}
+.pz-nav-search-panel{padding-bottom:96px}
+@media(max-width:720px){
+  body.patrozen-public{padding-bottom:150px}
+  .pz-contact-dock{right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px))}
+  .pz-contact-dock>a{min-height:46px;padding:9px 16px;font-size:14px}
+  .patrozen-public .chat-fab{right:12px;bottom:70px;min-height:44px;padding:0 15px}
+  .patrozen-public .chat-panel{right:12px;bottom:122px}
+  /* Inner-page heroes: H1/key info above the fold on mobile. */
+  .pz-page .intro{padding-block:20px 26px}
+  .pz-page .intro-visual,.pz-page .intro.pz-banner{display:flex;flex-direction:column}
+  .pz-page .intro-copy{order:1}
+  .pz-page .intro .hero-figure,.pz-page .intro .pz-motion-figure{order:2;margin-top:16px}
+  .pz-page .intro-visual .hero-figure img,.pz-page .pz-motion-figure img,.pz-page .intro .hero-figure img{max-height:190px;object-fit:cover}
+  .pz-page .section{padding-block:26px}
+  .pz-page .breadcrumbs{padding-block:14px 4px}
+  .blog-chips{gap:7px}
+}
